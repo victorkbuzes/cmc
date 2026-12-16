@@ -2,7 +2,7 @@
 const route = useRoute()
 const { data: methods } = await useFetch('/api/auth/methods')
 const { fetch } = useUserSession()
-const name = ref('')
+const username = ref('')
 const password = ref('')
 const busy = ref(false)
 const err = ref(
@@ -11,10 +11,10 @@ const err = ref(
 )
 async function login() {
   err.value = ''
-  if (!name.value.trim() || !password.value) { err.value = 'Enter your name and the password'; return }
+  if (!username.value.trim() || !password.value) { err.value = 'Enter your username and password'; return }
   busy.value = true
   try {
-    await $fetch('/api/auth/login', { method: 'POST', body: { name: name.value, password: password.value } })
+    await $fetch('/api/auth/login', { method: 'POST', body: { username: username.value, password: password.value } })
     await fetch()
     await navigateTo('/')
   }
@@ -29,11 +29,11 @@ async function login() {
       <h1>Websites dashboard</h1>
       <p class="muted">Staff only. Log in to edit the websites, publish changes and read form entries.</p>
       <div v-if="err" class="notice err" role="alert">{{ err }}</div>
-      <p v-if="methods?.devLogin" class="notice warn">Running on your computer: log in with any name and the password <strong>dev</strong>.</p>
+      <p v-if="methods?.devLogin" class="notice warn">Running on your computer: username <strong>admin</strong>, password <strong>admin</strong>.</p>
       <a v-if="methods?.google" href="/auth/google" class="btn primary wide">Sign in with Google</a>
       <p v-if="methods?.google && methods?.password" class="or muted">or</p>
       <form v-if="methods?.password" @submit.prevent="login">
-        <div class="field"><label for="n">Your name</label><input id="n" v-model="name" autocomplete="name"></div>
+        <div class="field"><label for="n">Username</label><input id="n" v-model="username" autocomplete="username" autocapitalize="none"></div>
         <div class="field"><label for="p">Password</label><input id="p" v-model="password" type="password" autocomplete="current-password"></div>
         <button class="btn primary wide" :disabled="busy">{{ busy ? 'Logging in…' : 'Log in' }}</button>
       </form>

@@ -28,7 +28,9 @@ export default defineNuxtConfig({
     dashboardEditors: '',
     // Who may also publish to the live websites. NUXT_DASHBOARD_PUBLISHERS
     dashboardPublishers: '',
-    // Optional password login (an admin, e.g. before Google is set up). NUXT_DASHBOARD_PASSWORD
+    // Optional username + password login for the administrator (e.g. before Google is set up).
+    // NUXT_DASHBOARD_USERNAME (default "admin") and NUXT_DASHBOARD_PASSWORD. No password = turned off.
+    dashboardUsername: 'admin',
     dashboardPassword: '',
     // GitHub: to show changes waiting and publish them. NUXT_GITHUB_TOKEN (Contents: read & write)
     githubToken: '',

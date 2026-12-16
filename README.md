@@ -40,12 +40,12 @@ That one command starts both:
 
 | Address | What it is |
 |---|---|
-| **http://localhost:4000** | The staff dashboard. Locally, log in with any name and the password **dev** |
+| **http://localhost:4000** | The staff dashboard. Log in with username **admin**, password **admin** |
 | **http://localhost:3000** | The JoyWo website, with the editor button in the bottom-left corner |
 
 On the dashboard, **Edit content**, **Preview staging** and **View live** open your local copy. Edits save straight into `joywo/content/`. Stop both with Ctrl+C.
 
-The "dev" password only exists on your computer. A deployed dashboard refuses it and uses Google sign-in or `NUXT_DASHBOARD_PASSWORD`.
+The **admin / admin** login only exists on your computer. A deployed dashboard refuses it: there, staff use Google sign-in, or the administrator logs in with `NUXT_DASHBOARD_USERNAME` and `NUXT_DASHBOARD_PASSWORD` from its settings.
 
 | Other commands | |
 |---|---|
