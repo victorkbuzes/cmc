@@ -1,0 +1,96 @@
+:root {
+  --brand: #e2622d;
+  --brand-dark: #b8461a;
+  --brand-soft: #fdf0ea;
+  --green: #2f7d32;
+  --green-soft: #eaf4ea;
+  --ink: #1f1d1b;
+  --muted: #5f5b57;
+  --line: #e8e3de;
+  --bg: #ffffff;
+  --bg-alt: #faf7f4;
+  --radius: 14px;
+  --max: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--brand-dark); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+
+.container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+.section { padding: clamp(48px, 7vw, 88px) 0; }
+.section.alt { background: var(--bg-alt); }
+.eyebrow {
+  display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--brand-dark); margin-bottom: .6rem;
+}
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem;
+  border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent;
+  cursor: pointer; font: inherit; font-weight: 600; transition: background .15s, color .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-ghost { border-color: currentColor; color: var(--brand-dark); background: transparent; }
+.btn-ghost:hover { background: var(--brand-soft); }
+.btn-white { background: #fff; color: var(--brand-dark); }
+
+.grid { display: grid; gap: 20px; }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.card-body p { color: var(--muted); font-size: .95rem; margin: 0; }
+.card a.stretch { text-decoration: none; color: inherit; }
+.tag {
+  display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--green); background: var(--green-soft);
+  padding: .2rem .6rem; border-radius: 999px; align-self: flex-start;
+}
+
+.stat { background: var(--brand-soft); border-radius: var(--radius); padding: 20px; }
+.stat strong { display: block; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--brand-dark); line-height: 1.2; }
+.stat span { color: var(--muted); font-size: .92rem; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field label { font-weight: 500; font-size: .92rem; }
+.field input, .field select, .field textarea {
+  font: inherit; padding: .75rem .9rem; border: 1px solid #cfc8c1; border-radius: 10px; background: #fff;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--brand-soft); border-color: var(--brand); }
+.field .error { color: #b3261e; font-size: .85rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; margin-bottom: 16px; }
+.check input { margin-top: .3rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notice { border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.notice.ok { background: var(--green-soft); color: #1d5420; }
+.notice.err { background: #fdecea; color: #8c1d18; }
+
+.page-hero { background: var(--brand-soft); padding: clamp(40px, 6vw, 72px) 0; }
+.prose { max-width: 72ch; }
+.prose h2 { margin-top: 1.6em; }
+.prose img { border-radius: var(--radius); margin: 1.2em 0; }
+
+@media (max-width: 640px) {
+  .btn { width: 100%; justify-content: center; }
+}

@@ -12,7 +12,9 @@ cp .env.example .env        # fill in NUXT_MONGODB_URI, NUXT_INBOX_PASSWORD, NUX
 npm run dev                 # http://localhost:3000
 ```
 
-In development, Studio shows a floating edit button at the bottom left. Edits are written straight to the files in `content/`.
+**To open the editor (CMS):** click the small square button in the **bottom-left corner** of any page. The editor panel opens on the left with Programmes, News, Pages, Stories and Settings. Edits save straight to the files in `content/` (no login needed on your own computer).
+
+On the live site, go to `/editor` (e.g. `staging.joywo.org/editor`), sign in with Google, and the same button appears.
 
 **Copy from your current project before going live:** `public/joywo/logo.png`, `favicon.png` and `patron.jpg` (the logo and favicon here are placeholders).
 
@@ -30,11 +32,10 @@ In development, Studio shows a floating edit button at the bottom left. Edits ar
 ## Going live: one-time setup
 
 ### 1. GitHub
-Create a repository (e.g. `joywo/joywo-website`), push this project, and create a branch named `staging`.
+The code lives in [victorkbuzes/cmc](https://github.com/victorkbuzes/cmc). Studio needs two branches: `main` (live) and `staging` (review). Create `staging` once:
 
 ```bash
-git init && git add . && git commit -m "JoyWo website with Nuxt Studio"
-git branch -M main && git remote add origin git@github.com:joywo/joywo-website.git && git push -u origin main
+git clone https://github.com/victorkbuzes/cmc.git && cd cmc
 git checkout -b staging && git push -u origin staging
 ```
 
@@ -60,7 +61,7 @@ All the other variables in `.env.example` are set on both. Protect staging with 
 2. Authorised redirect URI: `https://staging.joywo.org/__nuxt_studio/auth/google`
 3. Copy the client ID and secret into `NUXT_STUDIO_AUTH_GOOGLE_CLIENT_ID` and `NUXT_STUDIO_AUTH_GOOGLE_CLIENT_SECRET`.
 4. List the staff emails allowed to edit in `NUXT_STUDIO_AUTH_GOOGLE_MODERATORS`.
-5. GitHub → Settings → Developer settings → **Fine-grained token**, limited to this repository, permission *Contents: Read and write*. Put it in `NUXT_STUDIO_GIT_GITHUB_TOKEN`. Studio uses it to save staff edits as commits.
+5. GitHub → Settings → Developer settings → **Fine-grained token**, limited to `victorkbuzes/cmc`, permission *Contents: Read and write*. Put it in `NUXT_STUDIO_GIT_GITHUB_TOKEN`. Studio uses it to save staff edits as commits.
 6. Set `NUXT_STUDIO_AUTH_SESSION_SECRET` and `NUXT_APP_SECRET` to random strings (`openssl rand -base64 32`).
 
 ## Day-to-day workflow
@@ -91,4 +92,3 @@ All the other variables in `.env.example` are set on both. Protect staging with 
 - Summaries for the 8 hidden member stories.
 - Facebook and Instagram links in `settings.yml`.
 - The privacy policy wording.
-# cmc
