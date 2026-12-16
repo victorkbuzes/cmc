@@ -26,7 +26,7 @@ const children = apps.map(({ name, color, args, env }) => {
 })
 
 setTimeout(() => {
-  console.log('\n  Dashboard:  http://localhost:4000   (local login: any name, password "dev")')
+  console.log('\n  Dashboard:  http://localhost:4000   (login: admin / admin)')
   console.log(`  Website:    http://localhost:${sitePort}   (editor button bottom-left)\n`)
 }, 4000)
 
