@@ -17,13 +17,14 @@ ARG ENABLE_EDITOR=false
 ARG STUDIO_REPOSITORY_PROVIDER=gitlab
 ARG STUDIO_REPOSITORY_OWNER=victorkbuzes
 ARG STUDIO_REPOSITORY_REPO=cmc
-ARG STUDIO_REPOSITORY_BRANCH=staging
+ARG STUDIO_REPOSITORY_BRANCH=
 ENV ENABLE_EDITOR=$ENABLE_EDITOR \
     STUDIO_REPOSITORY_PROVIDER=$STUDIO_REPOSITORY_PROVIDER \
     STUDIO_REPOSITORY_OWNER=$STUDIO_REPOSITORY_OWNER \
-    STUDIO_REPOSITORY_REPO=$STUDIO_REPOSITORY_REPO \
-    STUDIO_REPOSITORY_BRANCH=$STUDIO_REPOSITORY_BRANCH
-RUN npx nuxt prepare "$APP" && npx nuxt build "$APP" && cp -a "$APP/.output" /out
+    STUDIO_REPOSITORY_REPO=$STUDIO_REPOSITORY_REPO
+# Each site's editor saves to its own branch: staging-<app>
+RUN export STUDIO_REPOSITORY_BRANCH="${STUDIO_REPOSITORY_BRANCH:-staging-$APP}" \
+ && npx nuxt prepare "$APP" && npx nuxt build "$APP" && cp -a "$APP/.output" /out
 
 # ── Run stage: only the built app (no source code, no build tools)
 FROM node:22-bookworm-slim

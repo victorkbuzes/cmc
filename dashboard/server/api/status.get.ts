@@ -1,4 +1,4 @@
-// Dashboard home: the websites, new form entries per site, and changes waiting to go live.
+// Dashboard home: the websites, new form entries per site, and each site's changes waiting to go live.
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event)
   const sites = getSites()
@@ -12,10 +12,13 @@ export default defineEventHandler(async (event) => {
   }
   catch (e: any) { inboxError = e?.statusMessage || 'Database not reachable' }
 
-  let pending: Awaited<ReturnType<typeof pendingChanges>> | null = null
+  // Each site has its own staging branch, so each has its own list of changes
+  const pending: Record<string, Awaited<ReturnType<typeof pendingChanges>> | null> = {}
   let gitError = ''
-  try { pending = await pendingChanges() }
-  catch (e: any) { gitError = e?.statusMessage || 'Git host not reachable' }
+  await Promise.all(sites.map(async (s) => {
+    try { pending[s.key] = await pendingChanges(s.branch) }
+    catch (e: any) { pending[s.key] = null; gitError ||= e?.statusMessage || 'Git host not reachable' }
+  }))
 
   return { user, sites, inbox, inboxError, pending, gitError }
 })

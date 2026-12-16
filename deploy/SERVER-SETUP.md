@@ -2,22 +2,32 @@
 
 How the websites get from GitLab onto your own server, automatically, as Docker containers.
 
+Each website is edited, published and deployed **on its own**, and only what changed is rebuilt:
+
 ```
-Editor (staging site) ── saves ──▶ GitLab "staging" ── pipeline: build images ──▶ server pulls ──▶ staging sites restart
-Dashboard "Publish to live" ── merge staging → main ──▶ GitLab "main" ── pipeline: build images ──▶ server pulls ──▶ live sites + dashboard restart
+JoyWo editor ── saves ──▶ branch "staging-joywo" ── pipeline: build JoyWo only ──▶ staging.joywo.org restarts
+Dashboard "Publish to live" on JoyWo ── merge staging-joywo → main ── pipeline: build JoyWo only ──▶ joywo.org restarts
 ```
+
+| What changed | What gets rebuilt and redeployed |
+|---|---|
+| One site's content (its editor saved) | That site's **staging** copy only |
+| One site published from the dashboard | That site's **live** container only |
+| Shared code (`base/`, `core/`, packages, Dockerfile) on main | All live sites, then every staging branch is updated and rebuilt |
+| `dashboard/` on main | The dashboard only |
+| Anything else (README, docs) | Nothing |
 
 - **GitLab builds** one Docker image per app (`Dockerfile`) and stores it in the project's **container registry**.
 - **The server** only runs containers (`deploy/docker-compose.yml`). It never builds, so deploys don't slow the live sites down.
 - **Nginx** on the server sends each domain to its container and adds HTTPS.
 
-| Container | Port (127.0.0.1) | Domain | Built from |
+| Container | Port (127.0.0.1) | Domain | Built from branch |
 |---|---|---|---|
 | live-joywo | 3000 | joywo.org | main |
 | live-site-2 / live-site-3 | 3002 / 3003 | their domains | main |
 | live-dashboard | 4000 | admin.joywo.org | main |
-| staging-joywo | 3100 | staging.joywo.org (password-protected) | staging |
-| staging-site-2 / staging-site-3 | 3102 / 3103 | their staging domains | staging |
+| staging-joywo | 3100 | staging.joywo.org (password-protected) | staging-joywo |
+| staging-site-2 / staging-site-3 | 3102 / 3103 | their staging domains | staging-site-2 / staging-site-3 |
 
 Image tags: `:live` and `:staging` are the current versions. `:live-<commit>` and `:staging-<commit>` are kept for rolling back.
 
@@ -26,13 +36,13 @@ Image tags: `:live` and `:staging` are the current versions. `:live-<commit>` an
 ## 1. Move the project to GitLab (once)
 
 1. On gitlab.com, create an **empty** project (no README), for example `victorkbuzes/cmc`.
-2. Copy everything across, including both branches:
+2. Copy everything across, including all branches:
    ```bash
    git clone --mirror https://github.com/victorkbuzes/cmc.git
    cd cmc.git
    git push --mirror https://gitlab.com/victorkbuzes/cmc.git
    ```
-3. GitLab → **Settings → Repository → Protected branches**: protect `main` and `staging`. Allow **Maintainers** to merge, and allow **Maintainers** to push to `staging` (the editor saves there).
+3. GitLab → **Settings → Repository → Protected branches**: protect `main`, and protect `staging-*` (one wildcard rule covers every site's staging branch). Allow **Maintainers** to merge and to push (the editors and the pipeline save to the staging branches).
 4. GitLab → **Settings → General → Visibility**: make sure **Container registry** is turned on.
 5. From then on, work from GitLab: `git remote set-url origin https://gitlab.com/victorkbuzes/cmc.git`
 
@@ -44,6 +54,8 @@ The pipeline reads the GitLab path automatically. If it isn't `victorkbuzes/cmc`
 |---|---|---|---|
 | **Project access token** `websites` | Settings → Access tokens, role **Maintainer** | `api`, `write_repository` | the editor (`NUXT_STUDIO_GIT_GITLAB_TOKEN`) and the dashboard (`NUXT_GIT_TOKEN`) |
 | **Deploy token** `server` | Settings → Repository → Deploy tokens | `read_registry` | the server, to download images |
+
+The project access token is also added to the pipeline as `SYNC_TOKEN` (step 6). It lets the pipeline bring every staging branch up to date after a shared-code change.
 
 ## 3. Prepare the server (once)
 
@@ -112,14 +124,19 @@ Point each domain's DNS **A record** at the server's IP address first.
 | `DEPLOY_USER` | `deploy` | Variable |
 | `SSH_PRIVATE_KEY` | contents of `gitlab-deploy` (the private key) | **File** |
 | `SSH_KNOWN_HOSTS` | output of `ssh-keyscan <server IP>` | Variable |
+| `SYNC_TOKEN` | the project access token from step 2 | Variable, **Masked** |
 
-4. Start the first deploys: in GitLab → **Build → Pipelines → Run pipeline**, run it once for `staging` and once for `main`.
+4. Start the first deploys: in GitLab → **Build → Pipelines → Run pipeline**, run it once for `main` and once for each of `staging-joywo`, `staging-site-2` and `staging-site-3`. A pipeline started by hand builds everything on that branch.
 
-From then on:
-- every save in the editor → **build_staging** then **deploy_staging** → staging sites update
-- every **Publish to live** in the dashboard → **build_live** then **deploy_live** → live sites and dashboard update
+From then on each site is independent:
+- JoyWo's editor saves → **build_staging_joywo** → **deploy_staging_joywo**. Only staging.joywo.org restarts.
+- **Publish to live** on JoyWo's card → **build_live_joywo** → **deploy_live_joywo**. Only joywo.org restarts.
+- Site 2 and Site 3 work the same way, with their own jobs.
 
 Follow each run in GitLab → **Build → Pipelines**. If a build fails, nothing is deployed and the current version keeps running.
+
+### Adding a website later
+Add it to `SITES` in `scripts/generate-ci.py` and run `python3 scripts/generate-ci.py`. Then add its containers to `deploy/docker-compose.yml`, its entry to `dashboard/sites.default.json`, and its Nginx blocks.
 
 ## Google sign-in redirect addresses
 

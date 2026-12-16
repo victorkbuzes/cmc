@@ -36,17 +36,18 @@ export default defineNuxtConfig({
 
   // Nuxt Studio settings (used only when the editor is built in).
   // Each site sets repository.rootDir to its own folder so editors only see that site's content.
-  // Branch per deployment: NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH (staging → "staging").
+  // Branch: staging-<site> (set at build time by the Dockerfile / pipeline).
   ...(studioOn
     ? {
         studio: {
           route: '/editor',
-          // Where edits are saved. GitLab by default (gitlab.com/<owner>/<repo>, branch "staging").
+          // Where edits are saved: GitLab by default, each site on its own branch "staging-<site>"
+          // (the pipeline sets STUDIO_REPOSITORY_BRANCH when it builds each staging site).
           repository: {
             provider: (process.env.STUDIO_REPOSITORY_PROVIDER || 'gitlab') as 'gitlab' | 'github',
             owner: process.env.STUDIO_REPOSITORY_OWNER || 'victorkbuzes',
             repo: process.env.STUDIO_REPOSITORY_REPO || 'cmc',
-            branch: process.env.STUDIO_REPOSITORY_BRANCH || 'staging',
+            branch: process.env.STUDIO_REPOSITORY_BRANCH || 'staging-joywo',
             ...(process.env.STUDIO_GITLAB_URL ? { instanceUrl: process.env.STUDIO_GITLAB_URL } : {}),
           },
           git: { commit: { messagePrefix: '[website]' } },
