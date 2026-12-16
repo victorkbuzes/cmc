@@ -33,18 +33,27 @@ The live websites are built **without** the editor. Their `/editor`, login and i
 
 ```bash
 npm install
-cp .env.example joywo/.env                  # NUXT_MONGODB_URI for the forms
-cp dashboard/.env.example dashboard/.env    # NUXT_APP_SECRET, NUXT_DASHBOARD_PASSWORD, NUXT_MONGODB_URI
+npm run dev
 ```
 
-| Command | Opens | What it is |
-|---|---|---|
-| `npm run dev:joywo` | http://localhost:3000 | JoyWo website as visitors see it (no editor) |
-| `npm run edit:joywo` | http://localhost:3000 | JoyWo **with** the editor, for editing on your computer |
-| `npm run dev:dashboard` | http://localhost:4000 | The staff dashboard |
-| `npm run dev:site-2` / `dev:site-3` | :3002 / :3003 | The other websites |
+That one command starts both:
 
-With `edit:joywo`, the editor button is in the **bottom-left corner**, and edits save straight into `joywo/content/`. To make the dashboard's **Edit content** button open your local copy, set `NUXT_DASHBOARD_SITES` in `dashboard/.env` (there's an example in `dashboard/.env.example`).
+| Address | What it is |
+|---|---|
+| **http://localhost:4000** | The staff dashboard. Locally, log in with any name and the password **dev** |
+| **http://localhost:3000** | The JoyWo website, with the editor button in the bottom-left corner |
+
+On the dashboard, **Edit content**, **Preview staging** and **View live** open your local copy. Edits save straight into `joywo/content/`. Stop both with Ctrl+C.
+
+The "dev" password only exists on your computer. A deployed dashboard refuses it and uses Google sign-in or `NUXT_DASHBOARD_PASSWORD`.
+
+| Other commands | |
+|---|---|
+| `npm run dev -- site-2` | Dashboard + site-2 (localhost:3002) instead of JoyWo |
+| `npm run dev:joywo` | JoyWo only, as visitors see it (no editor) |
+| `npm run dev:dashboard` | Dashboard only |
+
+Form entries need a database: copy `.env.example` to `joywo/.env` and `dashboard/.env.example` to `dashboard/.env`, then set `NUXT_MONGODB_URI` in both.
 
 ## Going live
 

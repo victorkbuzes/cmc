@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev joywo",
+    "dev": "node scripts/dev.mjs",
     "dev:joywo": "nuxt dev joywo",
     "dev:site-2": "nuxt dev site-2 --port 3002",
     "dev:site-3": "nuxt dev site-3 --port 3003",

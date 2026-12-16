@@ -39,9 +39,9 @@ const fmt = (d: string) => new Date(d).toLocaleString('en-KE', { day: 'numeric',
           <h2>{{ s.name }}</h2>
           <span v-if="data?.inbox[s.key]" class="pill new">{{ data.inbox[s.key] }} new</span>
         </div>
-        <p class="muted small">{{ s.liveUrl.replace('https://', '') }}</p>
+        <p class="muted small">{{ s.liveUrl.replace(/^https?:\/\//, '') }}</p>
         <div class="actions">
-          <a :href="`${s.stagingUrl}/editor`" target="_blank" rel="noopener" class="btn primary">Edit content</a>
+          <a :href="s.editUrl" target="_blank" rel="noopener" class="btn primary">Edit content</a>
           <a :href="s.stagingUrl" target="_blank" rel="noopener" class="btn">Preview staging</a>
           <a :href="s.liveUrl" target="_blank" rel="noopener" class="btn">View live</a>
           <NuxtLink :to="`/inbox?site=${s.key}`" class="btn">Inbox</NuxtLink>
