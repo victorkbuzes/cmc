@@ -19,8 +19,8 @@ cmc/
 
 1. A staff member goes to the **dashboard** and logs in (Google, or the admin password).
 2. On a website's card they click **Edit content**. This opens the editor on that site's **private staging copy** (it needs its own Google sign-in, and the staging site is password-protected by the host).
-3. Edits are saved to the `staging` branch on GitHub, and the staging copy updates within minutes. **Preview staging** shows the result.
-4. A **publisher** clicks **Publish to live** on the dashboard. The live websites rebuild with the changes.
+3. Edits are saved to that site's own branch on GitLab (`staging-joywo`, `staging-site-2`, …), and only that site's staging copy updates within minutes. **Preview staging** shows the result.
+4. A **publisher** clicks **Publish to live** on that site's card. Only that website is rebuilt and goes live; the other sites and their unfinished edits are untouched.
 
 The live websites are built **without** the editor. Their `/editor`, login and inbox addresses don't exist.
 
@@ -57,19 +57,21 @@ Form entries need a database: copy `.env.example` to `joywo/.env` and `dashboard
 
 ## Going live
 
-The code lives on **GitLab** and runs as **Docker containers on your own server**. GitLab builds and deploys automatically:
+The code lives on **GitLab** and runs as **Docker containers on your own server**. Each website is edited, published and deployed **on its own**, and GitLab only rebuilds what changed:
 
-| When | Pipeline | Result |
-|---|---|---|
-| The editor saves (commit to `staging`) | **build_staging** → **deploy_staging** | staging sites update |
-| The dashboard's **Publish to live** (merge `staging` → `main`) | **build_live** → **deploy_live** | live sites and dashboard update |
+| What happened | What GitLab rebuilds and redeploys |
+|---|---|
+| JoyWo's editor saved (branch `staging-joywo`) | JoyWo's staging copy only |
+| **Publish to live** on JoyWo's card (merge `staging-joywo` → `main`) | JoyWo's live site only |
+| A developer changed shared code (`base/`, `core/`) on `main` | All live sites, then every staging copy |
+| A developer changed `dashboard/` on `main` | The dashboard only |
 
 Step-by-step setup (moving to GitLab, tokens, server, Nginx, HTTPS, pipeline variables, rollback) is in **[deploy/SERVER-SETUP.md](deploy/SERVER-SETUP.md)**.
 
 | File | Purpose |
 |---|---|
 | `Dockerfile` | Builds any app into an image: `--build-arg APP=joywo` (or site-2, site-3, dashboard) |
-| `.gitlab-ci.yml` | Builds the images on GitLab, stores them in its registry, tells the server to update |
+| `.gitlab-ci.yml` | One build and deploy job per site, each running only when that site's files change. **Generated**: edit `scripts/generate-ci.py` |
 | `deploy/docker-compose.yml` | The containers on the server, their ports and settings files |
 | `deploy/nginx-websites.conf` | Domains → containers, staging password, HTTPS-ready |
 | `compose.yaml` | Runs the live setup on your computer: `docker compose up --build` |
@@ -84,7 +86,7 @@ JoyWo as visitors see it at http://localhost:3000, and the dashboard at http://l
 
 ## Set up site-2 and site-3 as real websites
 
-1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`, `deploy/docker-compose.yml` and the `parallel: matrix` lists in `.gitlab-ci.yml`.
+1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`, `deploy/docker-compose.yml` and `SITES` in `scripts/generate-ci.py`.
 2. In its `nuxt.config.ts`, set `siteKey` and `siteUrl`.
 3. In `app/app.config.ts`, set the name, logo, colours, menu, main button and contact topics.
 4. Replace the placeholder logo and photos in `public/<site>/`.

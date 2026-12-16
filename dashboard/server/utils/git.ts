@@ -1,5 +1,5 @@
 // Talks to the Git host (GitLab or GitHub) for the dashboard: what is waiting on staging,
-// and "Publish to live" (staging → main). The token stays on the server.
+// and "Publish to live" (one site's staging-<site> → main). The token stays on the server.
 
 type Pending = {
   count: number
@@ -39,18 +39,20 @@ function group(files: { path: string, status: string }[]) {
   return bySite
 }
 
-/** What is on staging but not yet live, grouped by website folder. */
-export async function pendingChanges(): Promise<Pending> {
+/** What is on a site's staging branch but not yet live. */
+export async function pendingChanges(branch: string): Promise<Pending> {
   const { provider, repo, token, gitlabUrl } = cfg()
   if (provider === 'gitlab') {
     const api = `${gitlabUrl}/api/v4/projects/${encodeURIComponent(repo)}`
     const cmp = await call<{
       commits: { id: string, title: string, author_name: string, created_at: string }[]
       diffs: { new_path: string, new_file: boolean, deleted_file: boolean, renamed_file: boolean }[]
-    }>(`${api}/repository/compare?from=main&to=staging&straight=false`, token, provider)
+    }>(`${api}/repository/compare?from=main&to=${encodeURIComponent(branch)}&straight=false`, token, provider)
+    // Commits that only bring main's shared changes into staging change nothing: ignore them.
+    const commits = cmp.diffs.length ? cmp.commits.filter(c => !/^(Merge branch 'main'|Update staging-[\w-]+ with shared changes)/.test(c.title)) : []
     return {
-      count: cmp.commits.length,
-      commits: cmp.commits.slice(-30).reverse().map(c => ({ sha: c.id.slice(0, 8), message: c.title, author: c.author_name, date: c.created_at })),
+      count: commits.length,
+      commits: commits.slice(-30).reverse().map(c => ({ sha: c.id.slice(0, 8), message: c.title, author: c.author_name, date: c.created_at })),
       bySite: group(cmp.diffs.map(d => ({ path: d.new_path, status: d.new_file ? 'added' : d.deleted_file ? 'removed' : d.renamed_file ? 'renamed' : 'modified' }))),
     }
   }
@@ -58,26 +60,27 @@ export async function pendingChanges(): Promise<Pending> {
     ahead_by: number
     commits: { sha: string, commit: { message: string, author: { name: string, date: string } } }[]
     files?: { filename: string, status: string }[]
-  }>(`https://api.github.com/repos/${repo}/compare/main...staging`, token, provider)
+  }>(`https://api.github.com/repos/${repo}/compare/main...${encodeURIComponent(branch)}`, token, provider)
+  const ghCommits = cmp.files?.length ? cmp.commits.filter(c => !/^(Merge branch 'main'|Update staging-[\w-]+ with shared changes)/.test(c.commit.message)) : []
   return {
-    count: cmp.ahead_by,
-    commits: cmp.commits.slice(-30).reverse().map(c => ({ sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0], author: c.commit.author.name, date: c.commit.author.date })),
+    count: ghCommits.length,
+    commits: ghCommits.slice(-30).reverse().map(c => ({ sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0], author: c.commit.author.name, date: c.commit.author.date })),
     bySite: group((cmp.files || []).map(f => ({ path: f.filename, status: f.status }))),
   }
 }
 
-/** Merge staging into main. The host's pipeline then deploys the live websites. */
-export async function publishStaging(message: string) {
+/** Merge one site's staging branch into main. The pipeline then deploys only that site. */
+export async function publishStaging(branch: string, message: string) {
   const { provider, repo, token, gitlabUrl } = cfg()
   if (provider === 'github') {
-    await call(`https://api.github.com/repos/${repo}/merges`, token, provider, 'POST', { base: 'main', head: 'staging', commit_message: message })
+    await call(`https://api.github.com/repos/${repo}/merges`, token, provider, 'POST', { base: 'main', head: branch, commit_message: message })
     return
   }
-  // GitLab: open (or reuse) a merge request staging → main, then accept it.
+  // GitLab: open (or reuse) a merge request <branch> → main, then accept it.
   const api = `${gitlabUrl}/api/v4/projects/${encodeURIComponent(repo)}`
-  const open = await call<{ iid: number }[]>(`${api}/merge_requests?state=opened&source_branch=staging&target_branch=main`, token, provider)
+  const open = await call<{ iid: number }[]>(`${api}/merge_requests?state=opened&source_branch=${encodeURIComponent(branch)}&target_branch=main`, token, provider)
   const mr = open[0] || await call<{ iid: number }>(`${api}/merge_requests`, token, provider, 'POST', {
-    source_branch: 'staging', target_branch: 'main', title: message, remove_source_branch: false, squash: false,
+    source_branch: branch, target_branch: 'main', title: message, remove_source_branch: false, squash: false,
   })
   // GitLab needs a moment to check a new merge request before it can be merged.
   let lastError: any

@@ -1,5 +1,5 @@
 [
-  { "key": "joywo", "name": "Joyful Women Organization", "folder": "joywo", "liveUrl": "https://joywo.org", "stagingUrl": "https://staging.joywo.org", "color": "#e2622d" },
-  { "key": "site-2", "name": "Site 2", "folder": "site-2", "liveUrl": "https://site-2.example.org", "stagingUrl": "https://staging.site-2.example.org", "color": "#0f766e" },
-  { "key": "site-3", "name": "Site 3", "folder": "site-3", "liveUrl": "https://site-3.example.org", "stagingUrl": "https://staging.site-3.example.org", "color": "#6d28d9" }
+  {"key": "joywo", "name": "Joyful Women Organization", "folder": "joywo", "liveUrl": "https://joywo.org", "stagingUrl": "https://staging.joywo.org", "color": "#e2622d", "branch": "staging-joywo"},
+  {"key": "site-2", "name": "Site 2", "folder": "site-2", "liveUrl": "https://site-2.example.org", "stagingUrl": "https://staging.site-2.example.org", "color": "#0f766e", "branch": "staging-site-2"},
+  {"key": "site-3", "name": "Site 3", "folder": "site-3", "liveUrl": "https://site-3.example.org", "stagingUrl": "https://staging.site-3.example.org", "color": "#6d28d9", "branch": "staging-site-3"}
 ]
