@@ -13,9 +13,9 @@ export default defineEventHandler(async (event) => {
   catch (e: any) { inboxError = e?.statusMessage || 'Database not reachable' }
 
   let pending: Awaited<ReturnType<typeof pendingChanges>> | null = null
-  let githubError = ''
+  let gitError = ''
   try { pending = await pendingChanges() }
-  catch (e: any) { githubError = e?.statusMessage || 'GitHub not reachable' }
+  catch (e: any) { gitError = e?.statusMessage || 'Git host not reachable' }
 
-  return { user, sites, inbox, inboxError, pending, githubError }
+  return { user, sites, inbox, inboxError, pending, gitError }
 })

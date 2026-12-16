@@ -32,9 +32,11 @@ export default defineNuxtConfig({
     // NUXT_DASHBOARD_USERNAME (default "admin") and NUXT_DASHBOARD_PASSWORD. No password = turned off.
     dashboardUsername: 'admin',
     dashboardPassword: '',
-    // GitHub: to show changes waiting and publish them. NUXT_GITHUB_TOKEN (Contents: read & write)
-    githubToken: '',
-    githubRepo: 'victorkbuzes/cmc', // NUXT_GITHUB_REPO
+    // Git host: to show changes waiting on staging and publish them to main.
+    gitProvider: 'gitlab', // NUXT_GIT_PROVIDER: gitlab or github
+    gitlabUrl: 'https://gitlab.com', // NUXT_GITLAB_URL
+    gitRepo: 'victorkbuzes/cmc', // NUXT_GIT_REPO: GitLab project path (group/project)
+    gitToken: '', // NUXT_GIT_TOKEN: GitLab project access token (Maintainer, api scope)
     // The websites, as JSON (see sites.default.json). NUXT_DASHBOARD_SITES overrides it.
     dashboardSites: '',
   },
