@@ -4,7 +4,8 @@ import { timingSafeEqual } from 'node:crypto'
 export default defineEventHandler(async (event) => {
   rateLimit(event, 10, 15 * 60_000)
   const { name, password } = await readBody<{ name?: string, password?: string }>(event)
-  const expected = useRuntimeConfig().dashboardPassword
+  // On your own computer (npm run dev) with no password set, the password is "dev".
+  const expected = useRuntimeConfig().dashboardPassword || (import.meta.dev ? 'dev' : '')
   if (!expected) throw createError({ statusCode: 403, statusMessage: 'Password login is turned off. Use Sign in with Google.' })
   const a = Buffer.from(String(password || ''))
   const b = Buffer.from(expected)

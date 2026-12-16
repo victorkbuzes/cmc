@@ -29,6 +29,7 @@ async function login() {
       <h1>Websites dashboard</h1>
       <p class="muted">Staff only. Log in to edit the websites, publish changes and read form entries.</p>
       <div v-if="err" class="notice err" role="alert">{{ err }}</div>
+      <p v-if="methods?.devLogin" class="notice warn">Running on your computer: log in with any name and the password <strong>dev</strong>.</p>
       <a v-if="methods?.google" href="/auth/google" class="btn primary wide">Sign in with Google</a>
       <p v-if="methods?.google && methods?.password" class="or muted">or</p>
       <form v-if="methods?.password" @submit.prevent="login">
