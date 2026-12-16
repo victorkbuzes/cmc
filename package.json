@@ -1,12 +1,16 @@
 {
-  "name": "joywo-website",
+  "name": "cmc-websites",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
-    "build": "nuxt build",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "dev": "nuxt dev joywo",
+    "dev:joywo": "nuxt dev joywo",
+    "dev:site-2": "nuxt dev site-2 --port 3002",
+    "dev:site-3": "nuxt dev site-3 --port 3003",
+    "build:joywo": "nuxt build joywo",
+    "build:site-2": "nuxt build site-2",
+    "build:site-3": "nuxt build site-3",
+    "postinstall": "nuxt prepare joywo && nuxt prepare site-2 && nuxt prepare site-3"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
