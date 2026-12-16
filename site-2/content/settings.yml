@@ -1,0 +1,27 @@
+description: 'Site 2: replace this with one or two sentences describing the organisation.'
+footerAbout: Short description of Site 2. Edit in Studio → Settings.
+stats:
+- value: '0'
+  label: People reached
+- value: '0'
+  label: Counties
+- value: '0'
+  label: Programmes
+phone: +254 700 000000
+email: info@site-2.example.org
+address: Nairobi, Kenya
+postalAddress: ''
+officeHours: Monday – Friday, 8:00 AM – 5:00 PM
+mapQuery: ''
+social: {}
+homepage:
+  heroLabel: Welcome
+  heroHeading: Site 2 headline goes here
+  heroText: Replace this paragraph in Studio → Settings → Homepage.
+  heroImage: /site-2/hero.jpg
+  programmesHeading: What we do
+  programmesText: ''
+  storiesHeading: Stories
+  featuredStories: []
+  ctaHeading: Get in touch
+  ctaText: Tell visitors what to do next.

@@ -1,0 +1,24 @@
+slug: example-programme
+aliases: []
+order: 1
+published: true
+title: Example programme
+shortTitle: Example programme
+category: Programme
+image: /site-3/programme.jpg
+date: '2026'
+summary: Replace with a one- or two-sentence summary of the programme.
+stats:
+- value: '0'
+  label: People reached
+sdgs: []
+overview: Describe the problem this programme addresses.
+objectives:
+- First objective
+- Second objective
+methodology: Explain how the programme works.
+impact: Describe the results so far.
+eligibility: Who can take part.
+howToApply: How to get involved.
+partners: []
+gallery: []
