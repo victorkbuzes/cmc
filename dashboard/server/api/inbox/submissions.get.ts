@@ -2,8 +2,8 @@ export default defineEventHandler(async (event) => {
   await requireUserSession(event)
   const q = getQuery(event)
   const filter: Record<string, unknown> = {}
-  // Default: this website only. ?site=all shows every website in the shared database.
-  if (q.site !== 'all') filter.site = typeof q.site === 'string' && q.site ? q.site : useRuntimeConfig().public.siteKey
+  // ?site=joywo shows one website; empty shows all of them
+  if (typeof q.site === 'string' && getSites().some(s => s.key === q.site)) filter.site = q.site
   if (q.type === 'join' || q.type === 'contact') filter.type = q.type
   if (typeof q.status === 'string' && STATUSES.includes(q.status as never)) filter.status = q.status
   if (typeof q.county === 'string' && (COUNTIES as readonly string[]).includes(q.county)) filter.county = q.county

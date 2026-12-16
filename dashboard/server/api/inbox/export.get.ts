@@ -2,7 +2,8 @@
 export default defineEventHandler(async (event) => {
   await requireUserSession(event)
   await useDb()
-  const site = getQuery(event).site === 'all' ? {} : { site: useRuntimeConfig().public.siteKey }
+  const q = getQuery(event).site
+  const site = typeof q === 'string' && getSites().some(s => s.key === q) ? { site: q } : {}
   const rows = await Submission.find({ type: 'join', ...site }).sort({ createdAt: -1 }).lean()
   const cols = ['createdAt', 'site', 'status', 'fullName', 'phone', 'email', 'county', 'subCounty', 'interest', 'groupName', 'memberCount', 'message'] as const
   const esc = (v: unknown) => {
@@ -12,6 +13,6 @@ export default defineEventHandler(async (event) => {
   }
   const csv = [cols.join(','), ...rows.map(r => cols.map(c => esc((r as Record<string, unknown>)[c])).join(','))].join('\n')
   setHeader(event, 'Content-Type', 'text/csv; charset=utf-8')
-  setHeader(event, 'Content-Disposition', `attachment; filename="${useRuntimeConfig().public.siteKey}-join-requests-${new Date().toISOString().slice(0, 10)}.csv"`)
+  setHeader(event, 'Content-Disposition', `attachment; filename="${site.site || 'all-sites'}-join-requests-${new Date().toISOString().slice(0, 10)}.csv"`)
   return '﻿' + csv
 })

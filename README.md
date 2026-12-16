@@ -1,102 +1,91 @@
-# Websites with Nuxt Studio (CMS)
+# Websites and staff dashboard
 
-Three websites in one repository, sharing one design system, one set of components and one form inbox. Each site has its own content, photos, colours and editor.
+Three public websites and one private staff dashboard in one repository.
+
+- **Public websites** (joywo.org and two more): read-only. They contain **no editing code and no login**, so nobody can change them from the website.
+- **Staff dashboard** (e.g. `admin.joywo.org`): the only way in. Staff log in, edit content, check it on a private staging copy, publish it to the live sites, and handle form entries.
 
 ```
 cmc/
-├─ base/                 ← shared by every site: layout, pages, components, forms, inbox, Studio setup
-│  ├─ app/               ← header, footer, homepage, programme/news/story pages, inbox
-│  ├─ server/            ← form APIs, inbox API, sitemap, robots.txt
-│  ├─ content.schema.ts  ← the content model (fields staff see in Studio)
-│  └─ nuxt.config.ts
-├─ joywo/                ← joywo.org
-│  ├─ content/           ← JoyWo programmes, news, stories, pages, settings.yml
-│  ├─ public/joywo/      ← JoyWo logo and photos
-│  ├─ app/app.config.ts  ← name, logo, colours, menu
-│  ├─ app/pages/         ← JoyWo-only pages (How to join)
-│  └─ nuxt.config.ts     ← extends: ['../base'], site address, Studio folder
-├─ site-2/               ← starter site: rename and fill in
-└─ site-3/               ← starter site: rename and fill in
+├─ core/          ← shared by everything: database model, form checks
+├─ base/          ← shared by the 3 websites: design, pages, components, forms
+├─ joywo/         ← joywo.org: content, photos, logo, colours, How to join page
+├─ site-2/        ← starter website (rename and fill in)
+├─ site-3/        ← starter website (rename and fill in)
+└─ dashboard/     ← staff dashboard: login, websites, publish, inbox
 ```
 
-- **Server-rendered** (Nuxt 4), so Google, WhatsApp and Facebook see full pages.
-- **Editor (CMS):** Nuxt Studio on every site at `/editor`. Each site's editor only sees that site's folder.
-- **Inbox:** Join and Contact forms from all sites save to one MongoDB database, tagged by site. Each site's `/inbox` shows its own entries, with an *All websites* option.
+## How editing works
 
-## Run a site on your computer
+1. A staff member goes to the **dashboard** and logs in (Google, or the admin password).
+2. On a website's card they click **Edit content**. This opens the editor on that site's **private staging copy** (it needs its own Google sign-in, and the staging site is password-protected by the host).
+3. Edits are saved to the `staging` branch on GitHub, and the staging copy updates within minutes. **Preview staging** shows the result.
+4. A **publisher** clicks **Publish to live** on the dashboard. The live websites rebuild with the changes.
+
+The live websites are built **without** the editor. Their `/editor`, login and inbox addresses don't exist.
+
+| Role | Can do |
+|---|---|
+| Editor (`NUXT_DASHBOARD_EDITORS`) | Log in, edit content on staging, read and update the inbox |
+| Publisher (`NUXT_DASHBOARD_PUBLISHERS`) | Everything an editor can, plus **Publish to live** |
+
+## Run on your computer
 
 ```bash
 npm install
-cp .env.example joywo/.env        # fill in NUXT_MONGODB_URI, NUXT_INBOX_PASSWORD, NUXT_APP_SECRET
-npm run dev:joywo                 # http://localhost:3000
-npm run dev:site-2                # http://localhost:3002
-npm run dev:site-3                # http://localhost:3003
+cp .env.example joywo/.env                  # NUXT_MONGODB_URI for the forms
+cp dashboard/.env.example dashboard/.env    # NUXT_APP_SECRET, NUXT_DASHBOARD_PASSWORD, NUXT_MONGODB_URI
 ```
 
-**To open the editor (CMS):** click the small square button in the **bottom-left corner** of any page. The editor panel opens on the left with Programmes, News, Pages, Stories and Settings. On your computer, edits save straight into that site's `content/` folder, with no login.
+| Command | Opens | What it is |
+|---|---|---|
+| `npm run dev:joywo` | http://localhost:3000 | JoyWo website as visitors see it (no editor) |
+| `npm run edit:joywo` | http://localhost:3000 | JoyWo **with** the editor, for editing on your computer |
+| `npm run dev:dashboard` | http://localhost:4000 | The staff dashboard |
+| `npm run dev:site-2` / `dev:site-3` | :3002 / :3003 | The other websites |
+
+With `edit:joywo`, the editor button is in the **bottom-left corner**, and edits save straight into `joywo/content/`. To make the dashboard's **Edit content** button open your local copy, set `NUXT_DASHBOARD_SITES` in `dashboard/.env` (there's an example in `dashboard/.env.example`).
+
+## Going live
+
+### Deployments
+
+Build everything from the **repository root**, on a Node.js host that redeploys when GitHub changes (Render, Railway, or your own server).
+
+| Deployment | Branch | Build command | Start command | Key settings |
+|---|---|---|---|---|
+| **joywo.org** (live) | `main` | `npm ci && npm run build:joywo` | `node joywo/.output/server/index.mjs` | `NUXT_PUBLIC_SITE_URL`, `NUXT_MONGODB_URI` |
+| **staging.joywo.org** (private) | `staging` | `npm ci && npm run build:joywo` | `node joywo/.output/server/index.mjs` | same, plus `ENABLE_EDITOR=true`, `NUXT_PUBLIC_IS_STAGING=true` and the Studio settings; turn on the host's password protection |
+| **admin.joywo.org** (dashboard) | `main` | `npm ci && npm run build:dashboard` | `node dashboard/.output/server/index.mjs` | everything in `dashboard/.env.example` |
+
+Repeat the first two rows for each other website (`site-2`, `site-3`). The settings for each are in `.env.example` (websites) and `dashboard/.env.example` (dashboard).
+
+### Google sign-in
+Create one Google OAuth client (Google Cloud Console → Credentials → OAuth client, type Web application) and add these redirect URIs:
+- Dashboard: `https://admin.joywo.org/auth/google`
+- Editor on each staging site: `https://staging.joywo.org/__nuxt_studio/auth/google`
+
+### GitHub token
+Create one fine-grained token for `victorkbuzes/cmc` with **Contents: Read and write**. Use it as `NUXT_GITHUB_TOKEN` on the dashboard (to show and publish changes) and `NUXT_STUDIO_GIT_GITHUB_TOKEN` on the staging sites (to save edits). Visitors' browsers never see it.
 
 ## Set up site-2 and site-3 as real websites
 
-For each starter site:
-
-1. **Rename the folder** (e.g. `site-2` → `flama`) and update `package.json` scripts and `studio.repository.rootDir` in its `nuxt.config.ts` to match.
-2. **`nuxt.config.ts`:** set `siteKey` (short id used in the inbox) and `siteUrl` (the real address).
-3. **`app/app.config.ts`:** name, logo, favicon, colours, menu, main button and contact form topics.
-4. **`public/<site>/`:** replace the placeholder logo, favicon and photos.
-5. **Content:** open the editor and fill in Settings (homepage text, numbers, contact details), About, Privacy, programmes and news. Delete the example programme and news item.
-
-A site can add its own pages in `<site>/app/pages/` (like JoyWo's How to join). A page there with the same name as one in `base/` replaces it for that site only.
+1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`.
+2. In its `nuxt.config.ts`, set `siteKey` and `siteUrl`.
+3. In `app/app.config.ts`, set the name, logo, colours, menu, main button and contact topics.
+4. Replace the placeholder logo and photos in `public/<site>/`.
+5. Fill in the content through the editor, and delete the example programme and news item.
 
 ## Where content lives (per site)
 
-| What | File(s) | Notes |
-|---|---|---|
-| Homepage text, headline numbers, contact details, social links | `content/settings.yml` | Change a number once and it updates everywhere on that site |
-| Programme pages | `content/programmes/*.yml` | `published: false` hides a page |
-| News and events | `content/news/YYYY-MM-DD-title.md` | Newest first |
-| Video stories | `content/stories/*.yml` | `published: false` hides a story |
-| About, Privacy | `content/pages/*.md` | |
-| Photos | `public/<site>/` | Upload new ones through Studio's Media tab |
-
-## Going live: one-time setup
-
-### 1. GitHub
-Code lives in [victorkbuzes/cmc](https://github.com/victorkbuzes/cmc), with two branches: `main` (live) and `staging` (review).
-
-### 2. MongoDB
-One MongoDB Atlas database (or your own server) for all sites. Put its connection string in `NUXT_MONGODB_URI` on every deployment.
-
-### 3. Hosting: two deployments per site
-Use any Node.js host that redeploys automatically when GitHub changes (Render, Railway, or your own server with a deploy hook). Each site is built from the **repository root**:
-
-| Setting | Staging (review) | Live |
-|---|---|---|
-| Branch | `staging` | `main` |
-| Build command | `npm ci && npm run build:joywo` | same |
-| Start command | `node joywo/.output/server/index.mjs` | same |
-| `NUXT_PUBLIC_SITE_URL` | https://staging.joywo.org | https://joywo.org |
-| `NUXT_PUBLIC_IS_STAGING` | `true` (yellow bar, hidden from Google) | `false` |
-| `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH` | `staging` | `main` |
-
-Swap `joywo` for `site-2` or `site-3` for the other sites. The other values in `.env.example` are set on every deployment and can be the same for all sites. (Vercel and Netlify can also work, but a site in a subfolder needs their monorepo settings; test one site there first.)
-
-### 4. Staff login for the editor (Google)
-1. Google Cloud Console → APIs & Services → Credentials → **Create OAuth client** → Web application.
-2. Add one authorised redirect URI per site: `https://staging.<site domain>/__nuxt_studio/auth/google`
-3. Put the client ID and secret in `NUXT_STUDIO_AUTH_GOOGLE_CLIENT_ID` and `NUXT_STUDIO_AUTH_GOOGLE_CLIENT_SECRET`.
-4. List who may edit **that site** in `NUXT_STUDIO_AUTH_GOOGLE_MODERATORS` on its deployment. Different sites can have different editors.
-5. GitHub → Settings → Developer settings → **Fine-grained token** for `victorkbuzes/cmc`, permission *Contents: Read and write*, in `NUXT_STUDIO_GIT_GITHUB_TOKEN`.
-6. Set `NUXT_STUDIO_AUTH_SESSION_SECRET` and `NUXT_APP_SECRET` to random strings (`openssl rand -base64 32`).
-
-## Day-to-day workflow
-
-1. **Edit:** go to `staging.<site>/editor`, sign in with Google, edit and watch the page update.
-2. **Publish to staging:** Studio commits the change to `staging`, and the staging site rebuilds in a few minutes.
-3. **Review:** send the staging link to whoever approves.
-4. **Go live:** on GitHub, open a pull request from `staging` to `main` and merge it. Every site rebuilds, and only the site whose files changed looks different.
-
-## Shared design changes
-Edit `base/` once and every site picks it up on its next build. Colours per site are in each `app/app.config.ts`.
+| What | File(s) |
+|---|---|
+| Homepage text, headline numbers, contact details, social links | `content/settings.yml` |
+| Programme pages (`published: false` hides one) | `content/programmes/*.yml` |
+| News and events | `content/news/YYYY-MM-DD-title.md` |
+| Video stories | `content/stories/*.yml` |
+| About, Privacy | `content/pages/*.md` |
+| Photos | `public/<site>/` |
 
 ## JoyWo: still to confirm before launch
 - Member count: `joywo/content/settings.yml` says **300,000+** (Energy Ministry brief, March 2026); the old site said 250,000.
