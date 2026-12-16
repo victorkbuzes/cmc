@@ -1,0 +1,40 @@
+# Automatic deploys to our own server.
+#   push to "staging" (editor saves, or a developer pushes) → staging websites update
+#   merge into "main" (dashboard "Publish to live")          → live websites + dashboard update
+#
+# The server builds the code itself (scripts/deploy.sh), so nothing large is copied.
+# CI/CD variables to set in GitLab (Settings → CI/CD → Variables), all "Protected":
+#   DEPLOY_HOST            server address, e.g. 203.0.113.10
+#   DEPLOY_USER            user on the server, e.g. deploy
+#   SSH_PRIVATE_KEY        private key whose public key is in ~deploy/.ssh/authorized_keys (type: File)
+#   SSH_KNOWN_HOSTS        output of: ssh-keyscan <server address>
+# "staging" and "main" must both be protected branches so these variables reach the jobs.
+
+stages: [deploy]
+
+.deploy:
+  stage: deploy
+  image: alpine:3.20
+  resource_group: $CI_COMMIT_BRANCH # one deploy at a time per environment
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+    - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+  script:
+    # Runs this commit's copy of scripts/deploy.sh on the server
+    - ssh -i ~/.ssh/id_deploy "$DEPLOY_USER@$DEPLOY_HOST" "bash -s -- $TARGET $CI_COMMIT_SHA" < scripts/deploy.sh
+
+deploy_staging:
+  extends: .deploy
+  variables: { TARGET: staging }
+  environment: { name: staging }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging"
+
+deploy_live:
+  extends: .deploy
+  variables: { TARGET: live }
+  environment: { name: live }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"

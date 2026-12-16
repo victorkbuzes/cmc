@@ -57,29 +57,25 @@ Form entries need a database: copy `.env.example` to `joywo/.env` and `dashboard
 
 ## Going live
 
-### Deployments
+The code lives on **GitLab** and runs on **your own server**. GitLab deploys automatically:
 
-Build everything from the **repository root**, on a Node.js host that redeploys when GitHub changes (Render, Railway, or your own server).
+| When | What runs | Result |
+|---|---|---|
+| The editor saves (commit to `staging`) | pipeline job **deploy_staging** | staging sites update |
+| The dashboard's **Publish to live** (merge `staging` → `main`) | pipeline job **deploy_live** | live sites and dashboard update |
 
-| Deployment | Branch | Build command | Start command | Key settings |
-|---|---|---|---|---|
-| **joywo.org** (live) | `main` | `npm ci && npm run build:joywo` | `node joywo/.output/server/index.mjs` | `NUXT_PUBLIC_SITE_URL`, `NUXT_MONGODB_URI` |
-| **staging.joywo.org** (private) | `staging` | `npm ci && npm run build:joywo` | `node joywo/.output/server/index.mjs` | same, plus `ENABLE_EDITOR=true`, `NUXT_PUBLIC_IS_STAGING=true` and the Studio settings; turn on the host's password protection |
-| **admin.joywo.org** (dashboard) | `main` | `npm ci && npm run build:dashboard` | `node dashboard/.output/server/index.mjs` | everything in `dashboard/.env.example` |
+Step-by-step setup (moving to GitLab, tokens, server, Nginx, HTTPS, pipeline variables) is in **[deploy/SERVER-SETUP.md](deploy/SERVER-SETUP.md)**.
 
-Repeat the first two rows for each other website (`site-2`, `site-3`). The settings for each are in `.env.example` (websites) and `dashboard/.env.example` (dashboard).
-
-### Google sign-in
-Create one Google OAuth client (Google Cloud Console → Credentials → OAuth client, type Web application) and add these redirect URIs:
-- Dashboard: `https://admin.joywo.org/auth/google`
-- Editor on each staging site: `https://staging.joywo.org/__nuxt_studio/auth/google`
-
-### GitHub token
-Create one fine-grained token for `victorkbuzes/cmc` with **Contents: Read and write**. Use it as `NUXT_GITHUB_TOKEN` on the dashboard (to show and publish changes) and `NUXT_STUDIO_GIT_GITHUB_TOKEN` on the staging sites (to save edits). Visitors' browsers never see it.
+| File | Purpose |
+|---|---|
+| `.gitlab-ci.yml` | The pipeline: deploys staging or live depending on the branch |
+| `scripts/deploy.sh` | Runs on the server: pulls, builds, then switches to the new version |
+| `deploy/ecosystem.config.cjs` | pm2 apps and their ports |
+| `deploy/nginx-websites.conf` | Domains → apps, staging password, HTTPS-ready |
 
 ## Set up site-2 and site-3 as real websites
 
-1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`.
+1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`, `deploy/ecosystem.config.cjs` and `WEBSITES_SITES` on the server.
 2. In its `nuxt.config.ts`, set `siteKey` and `siteUrl`.
 3. In `app/app.config.ts`, set the name, logo, colours, menu, main button and contact topics.
 4. Replace the placeholder logo and photos in `public/<site>/`.

@@ -58,7 +58,7 @@ const fmt = (d: string) => new Date(d).toLocaleString('en-KE', { day: 'numeric',
         <h2>Waiting to go live</h2>
         <button class="btn" :disabled="loading" @click="refresh()">Refresh</button>
       </div>
-      <p v-if="data?.githubError" class="notice warn">{{ data.githubError }}. Set NUXT_GITHUB_TOKEN to see and publish changes.</p>
+      <p v-if="data?.gitError" class="notice warn">{{ data.gitError }}. Set NUXT_GIT_TOKEN in the dashboard settings to see and publish changes.</p>
       <template v-else-if="data?.pending">
         <p v-if="!data.pending.count" class="muted">Nothing waiting. Everything on staging is already live.</p>
         <template v-else>

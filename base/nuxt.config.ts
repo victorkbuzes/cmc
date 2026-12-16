@@ -41,11 +41,13 @@ export default defineNuxtConfig({
     ? {
         studio: {
           route: '/editor',
+          // Where edits are saved. GitLab by default (gitlab.com/<owner>/<repo>, branch "staging").
           repository: {
-            provider: 'github' as const,
+            provider: (process.env.STUDIO_REPOSITORY_PROVIDER || 'gitlab') as 'gitlab' | 'github',
             owner: process.env.STUDIO_REPOSITORY_OWNER || 'victorkbuzes',
             repo: process.env.STUDIO_REPOSITORY_REPO || 'cmc',
             branch: process.env.STUDIO_REPOSITORY_BRANCH || 'staging',
+            ...(process.env.STUDIO_GITLAB_URL ? { instanceUrl: process.env.STUDIO_GITLAB_URL } : {}),
           },
           git: { commit: { messagePrefix: '[website]' } },
         },
