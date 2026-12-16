@@ -1,40 +1,98 @@
-# Automatic deploys to our own server.
-#   push to "staging" (editor saves, or a developer pushes) → staging websites update
-#   merge into "main" (dashboard "Publish to live")          → live websites + dashboard update
+# Automatic Docker deploys to our own server.
+#   commit on "staging" (the editor saves) → build staging images → staging websites restart
+#   merge into "main" (dashboard "Publish to live") → build live images + dashboard → live restarts
 #
-# The server builds the code itself (scripts/deploy.sh), so nothing large is copied.
+# Images are stored in this project's GitLab container registry:
+#   $CI_REGISTRY_IMAGE/<app>:staging | :live   and   :staging-<commit> | :live-<commit> (for rollback)
+#
 # CI/CD variables to set in GitLab (Settings → CI/CD → Variables), all "Protected":
-#   DEPLOY_HOST            server address, e.g. 203.0.113.10
-#   DEPLOY_USER            user on the server, e.g. deploy
-#   SSH_PRIVATE_KEY        private key whose public key is in ~deploy/.ssh/authorized_keys (type: File)
-#   SSH_KNOWN_HOSTS        output of: ssh-keyscan <server address>
+#   DEPLOY_HOST        server address, e.g. 203.0.113.10
+#   DEPLOY_USER        user on the server, e.g. deploy (member of the docker group, logged in to
+#                      registry.gitlab.com once with a read_registry deploy token)
+#   SSH_PRIVATE_KEY    private key whose public key is in ~deploy/.ssh/authorized_keys (type: File)
+#   SSH_KNOWN_HOSTS    output of: ssh-keyscan <server address>
 # "staging" and "main" must both be protected branches so these variables reach the jobs.
 
-stages: [deploy]
+stages: [build, deploy]
 
+variables:
+  STUDIO_REPOSITORY_PROVIDER: gitlab
+  STUDIO_REPOSITORY_OWNER: $CI_PROJECT_NAMESPACE
+  STUDIO_REPOSITORY_REPO: $CI_PROJECT_NAME
+
+# ── Build one image per app (runs the apps in parallel)
+.build:
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+  variables:
+    DOCKER_TLS_CERTDIR: /certs
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - IMAGE="$CI_REGISTRY_IMAGE/$APP"
+    - docker pull "$IMAGE:$TARGET" || true # reuse layers from the last build when possible
+    - >
+      docker build --pull
+      --cache-from "$IMAGE:$TARGET"
+      --build-arg BUILDKIT_INLINE_CACHE=1
+      --build-arg APP="$APP"
+      --build-arg ENABLE_EDITOR="$ENABLE_EDITOR"
+      --build-arg STUDIO_REPOSITORY_PROVIDER --build-arg STUDIO_REPOSITORY_OWNER --build-arg STUDIO_REPOSITORY_REPO
+      -t "$IMAGE:$TARGET" -t "$IMAGE:$TARGET-$CI_COMMIT_SHORT_SHA" .
+    - docker push "$IMAGE:$TARGET"
+    - docker push "$IMAGE:$TARGET-$CI_COMMIT_SHORT_SHA"
+
+build_staging:
+  extends: .build
+  variables: { TARGET: staging, ENABLE_EDITOR: 'true' }
+  parallel:
+    matrix:
+      - APP: [joywo, site-2, site-3]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging"
+
+build_live:
+  extends: .build
+  variables: { TARGET: live, ENABLE_EDITOR: 'false' }
+  parallel:
+    matrix:
+      - APP: [joywo, site-2, site-3, dashboard]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# ── Tell the server to download the new images and restart those apps
 .deploy:
   stage: deploy
   image: alpine:3.20
   resource_group: $CI_COMMIT_BRANCH # one deploy at a time per environment
   before_script:
-    - apk add --no-cache openssh-client bash
+    - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
     - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
   script:
-    # Runs this commit's copy of scripts/deploy.sh on the server
-    - ssh -i ~/.ssh/id_deploy "$DEPLOY_USER@$DEPLOY_HOST" "bash -s -- $TARGET $CI_COMMIT_SHA" < scripts/deploy.sh
+    - scp -i ~/.ssh/id_deploy deploy/docker-compose.yml "$DEPLOY_USER@$DEPLOY_HOST:/srv/websites/docker-compose.yml"
+    - >
+      ssh -i ~/.ssh/id_deploy "$DEPLOY_USER@$DEPLOY_HOST"
+      "cd /srv/websites
+      && export REGISTRY_IMAGE='$CI_REGISTRY_IMAGE'
+      && docker compose pull $SERVICES
+      && docker compose up -d $SERVICES
+      && docker image prune -f"
 
 deploy_staging:
   extends: .deploy
-  variables: { TARGET: staging }
+  needs: [build_staging]
+  variables: { SERVICES: staging-joywo staging-site-2 staging-site-3 }
   environment: { name: staging }
   rules:
     - if: $CI_COMMIT_BRANCH == "staging"
 
 deploy_live:
   extends: .deploy
-  variables: { TARGET: live }
+  needs: [build_live]
+  variables: { SERVICES: live-joywo live-site-2 live-site-3 live-dashboard }
   environment: { name: live }
   rules:
     - if: $CI_COMMIT_BRANCH == "main"

@@ -57,25 +57,34 @@ Form entries need a database: copy `.env.example` to `joywo/.env` and `dashboard
 
 ## Going live
 
-The code lives on **GitLab** and runs on **your own server**. GitLab deploys automatically:
+The code lives on **GitLab** and runs as **Docker containers on your own server**. GitLab builds and deploys automatically:
 
-| When | What runs | Result |
+| When | Pipeline | Result |
 |---|---|---|
-| The editor saves (commit to `staging`) | pipeline job **deploy_staging** | staging sites update |
-| The dashboard's **Publish to live** (merge `staging` → `main`) | pipeline job **deploy_live** | live sites and dashboard update |
+| The editor saves (commit to `staging`) | **build_staging** → **deploy_staging** | staging sites update |
+| The dashboard's **Publish to live** (merge `staging` → `main`) | **build_live** → **deploy_live** | live sites and dashboard update |
 
-Step-by-step setup (moving to GitLab, tokens, server, Nginx, HTTPS, pipeline variables) is in **[deploy/SERVER-SETUP.md](deploy/SERVER-SETUP.md)**.
+Step-by-step setup (moving to GitLab, tokens, server, Nginx, HTTPS, pipeline variables, rollback) is in **[deploy/SERVER-SETUP.md](deploy/SERVER-SETUP.md)**.
 
 | File | Purpose |
 |---|---|
-| `.gitlab-ci.yml` | The pipeline: deploys staging or live depending on the branch |
-| `scripts/deploy.sh` | Runs on the server: pulls, builds, then switches to the new version |
-| `deploy/ecosystem.config.cjs` | pm2 apps and their ports |
-| `deploy/nginx-websites.conf` | Domains → apps, staging password, HTTPS-ready |
+| `Dockerfile` | Builds any app into an image: `--build-arg APP=joywo` (or site-2, site-3, dashboard) |
+| `.gitlab-ci.yml` | Builds the images on GitLab, stores them in its registry, tells the server to update |
+| `deploy/docker-compose.yml` | The containers on the server, their ports and settings files |
+| `deploy/nginx-websites.conf` | Domains → containers, staging password, HTTPS-ready |
+| `compose.yaml` | Runs the live setup on your computer: `docker compose up --build` |
+
+### Try the Docker setup on your computer
+
+```bash
+docker compose up --build
+```
+
+JoyWo as visitors see it at http://localhost:3000, and the dashboard at http://localhost:4000 (admin / admin). A local MongoDB container is included, so the forms and the inbox work. To **edit** content on your computer, use `npm run dev`: inside a container the editor needs Google sign-in.
 
 ## Set up site-2 and site-3 as real websites
 
-1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`, `deploy/ecosystem.config.cjs` and `WEBSITES_SITES` on the server.
+1. Rename the folder (e.g. `site-2` → `flama`), and update `package.json` scripts, `studio.repository.rootDir` in its `nuxt.config.ts`, and its entry in `dashboard/sites.default.json`, `deploy/docker-compose.yml` and the `parallel: matrix` lists in `.gitlab-ci.yml`.
 2. In its `nuxt.config.ts`, set `siteKey` and `siteUrl`.
 3. In `app/app.config.ts`, set the name, logo, colours, menu, main button and contact topics.
 4. Replace the placeholder logo and photos in `public/<site>/`.

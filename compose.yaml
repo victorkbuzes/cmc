@@ -1,0 +1,35 @@
+# Run the live setup in containers on your computer (to test before deploying):
+#   docker compose up --build
+# JoyWo as visitors see it: http://localhost:3000 · Dashboard: http://localhost:4000 (admin / admin)
+# Form entries are saved in the local MongoDB container, so Join, Contact and the Inbox all work.
+# To EDIT content on your computer use `npm run dev` instead: in a container the editor needs Google sign-in.
+services:
+  joywo:
+    build:
+      context: .
+      args: { APP: joywo, ENABLE_EDITOR: 'false' }
+    ports: ['3000:3000']
+    environment:
+      NUXT_PUBLIC_SITE_URL: http://localhost:3000
+      NUXT_MONGODB_URI: mongodb://mongo:27017/websites
+    depends_on: [mongo]
+
+  dashboard:
+    build:
+      context: .
+      args: { APP: dashboard }
+    ports: ['4000:3000']
+    environment:
+      NUXT_APP_SECRET: local-only-secret-change-me-0123456789abcdef
+      NUXT_DASHBOARD_USERNAME: admin
+      NUXT_DASHBOARD_PASSWORD: admin
+      NUXT_MONGODB_URI: mongodb://mongo:27017/websites
+      NUXT_DASHBOARD_SITES: '[{"key":"joywo","name":"Joyful Women Organization","folder":"joywo","liveUrl":"http://localhost:3000","stagingUrl":"http://localhost:3000","color":"#e2622d"}]'
+    depends_on: [mongo]
+
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+
+volumes:
+  mongo-data:

@@ -1,0 +1,50 @@
+# Runs on the server in /srv/websites. The GitLab pipeline copies this file there on every deploy.
+# Images come from GitLab's container registry; settings come from /srv/websites/env/<name>.env.
+# Nginx (on the server itself) sends each domain to one of these ports, all on 127.0.0.1 only.
+#
+# Roll back one environment to an earlier version:
+#   LIVE_TAG=live-<commit> docker compose up -d live-joywo live-site-2 live-site-3 live-dashboard
+
+x-app: &app
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: '3' } }
+
+services:
+  # ── Live websites (no editor) and the staff dashboard: branch main
+  live-joywo:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/joywo:${LIVE_TAG:-live}
+    env_file: env/live-joywo.env
+    ports: ['127.0.0.1:3000:3000']
+  live-site-2:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/site-2:${LIVE_TAG:-live}
+    env_file: env/live-site-2.env
+    ports: ['127.0.0.1:3002:3000']
+  live-site-3:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/site-3:${LIVE_TAG:-live}
+    env_file: env/live-site-3.env
+    ports: ['127.0.0.1:3003:3000']
+  live-dashboard:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/dashboard:${LIVE_TAG:-live}
+    env_file: env/live-dashboard.env
+    ports: ['127.0.0.1:4000:3000']
+
+  # ── Staging websites (with the editor): branch staging, password-protected by Nginx
+  staging-joywo:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/joywo:${STAGING_TAG:-staging}
+    env_file: env/staging-joywo.env
+    ports: ['127.0.0.1:3100:3000']
+  staging-site-2:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/site-2:${STAGING_TAG:-staging}
+    env_file: env/staging-site-2.env
+    ports: ['127.0.0.1:3102:3000']
+  staging-site-3:
+    <<: *app
+    image: ${REGISTRY_IMAGE}/site-3:${STAGING_TAG:-staging}
+    env_file: env/staging-site-3.env
+    ports: ['127.0.0.1:3103:3000']
