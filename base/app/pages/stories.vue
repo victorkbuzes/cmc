@@ -23,7 +23,7 @@ useSeoMeta({
         <div v-for="st in stories" :key="st.youtubeId" class="col"><StoryCard :s="st" @play="(id, t) => { video = id; title = t }" /></div>
       </div>
       <p v-if="s?.social.youtube" class="mt-5">
-        <a :href="s.social.youtube" target="_blank" rel="noopener" class="btn btn-outline-primary">More videos on YouTube</a>
+        <a :href="s.social.youtube" target="_blank" rel="noopener" class="btn btn-outline-primary btn-lg">More videos on YouTube</a>
       </p>
     </div></section>
     <VideoModal :id="video" :title="title" @close="video = null" />

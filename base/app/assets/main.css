@@ -7,7 +7,9 @@
 :root {
   /* set per site by the layout; defaults are joywo.org's */
   --brand: #f05c2a;
-  --brand-bright: #ff7847;
+  --brand-bright: color-mix(in srgb, var(--brand), #fff 18%);
+  --brand-mid: color-mix(in srgb, var(--brand), #fff 12%);
+  --brand-deep: color-mix(in srgb, var(--brand), #000 8%);
   --brand-dark: #bf3c12;
   --brand-soft: #fff4ee;
   --green: #0f8746;
@@ -20,13 +22,13 @@
   --page-bg: #fffcf9;
   --bg-alt: #fffaf5;
   --line: color-mix(in srgb, var(--brand) 30%, #fff);          /* #fed7aa-like */
-  --line-soft: color-mix(in srgb, var(--brand) 15%, transparent);
-  --glow: color-mix(in srgb, var(--brand) 22%, transparent);
+  --line-soft: rgba(var(--bs-primary-rgb), 0.15);
+  --glow: rgba(var(--bs-primary-rgb), 0.22);
   --grad: linear-gradient(135deg, var(--brand) 0%, var(--brand-bright) 100%);
-  --grad-hero: linear-gradient(135deg, var(--brand) 0%, var(--brand-bright) 50%, color-mix(in srgb, var(--brand), #000 8%) 100%);
-  --shadow-brand: 0 4px 14px color-mix(in srgb, var(--brand) 22%, transparent);
-  --shadow-lg: 0 10px 25px -4px color-mix(in srgb, var(--brand) 12%, transparent), 0 6px 12px -2px #0000000a;
-  --shadow-xl: 0 18px 32px -4px color-mix(in srgb, var(--brand) 16%, transparent), 0 8px 16px -4px #0000000f;
+  --grad-hero: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 45%, var(--brand-deep) 100%);
+  --shadow-brand: 0 4px 14px rgba(var(--bs-primary-rgb), 0.22);
+  --shadow-lg: 0 10px 25px -4px rgba(var(--bs-primary-rgb), 0.12), 0 6px 12px -2px #0000000a;
+  --shadow-xl: 0 18px 32px -4px rgba(var(--bs-primary-rgb), 0.16), 0 8px 16px -4px #0000000f;
   --radius-sm: 8px;
   --radius: 14px;
   --radius-lg: 20px;
@@ -41,6 +43,7 @@
   --bs-border-radius: var(--radius);
   --bs-border-radius-lg: var(--radius-lg);
   --bs-heading-color: var(--ink);
+  --bs-card-bg: #fff;
 }
 
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
@@ -69,7 +72,7 @@ img { max-width: 100%; }
   --bs-btn-bg: var(--brand); --bs-btn-hover-bg: var(--brand); --bs-btn-active-bg: var(--brand-dark); --bs-btn-disabled-bg: var(--brand);
   background-image: var(--grad); box-shadow: var(--shadow-brand);
 }
-.btn-primary:hover { background-image: linear-gradient(135deg, var(--brand-bright) 0%, var(--brand) 100%); transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 32%, transparent); }
+.btn-primary:hover { background-image: linear-gradient(135deg, var(--brand-bright) 0%, var(--brand) 100%); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(var(--bs-primary-rgb), 0.32); }
 /* joywo.org .btn-outline: soft orange background, orange text, no border */
 .btn-outline-primary {
   --bs-btn-color: var(--brand); --bs-btn-bg: var(--brand-soft);
@@ -110,27 +113,27 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 
 /* ── Cards (joywo.org: white, 20px corners, faint orange border, lift and orange border on hover) */
 .card {
-  --bs-card-border-color: var(--line-soft); --bs-card-border-width: 1.5px; --bs-card-border-radius: var(--radius-lg);
+  --bs-card-bg: #fff; --bs-card-border-color: var(--line-soft); --bs-card-border-width: 1.5px; --bs-card-border-radius: var(--radius-lg);
   --bs-card-inner-border-radius: calc(var(--radius-lg) - 1.5px); --bs-card-spacer-x: 1.35rem; --bs-card-spacer-y: 1.25rem;
   overflow: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s cubic-bezier(.16, 1, .3, 1), border-color .3s;
 }
 .card-hover:hover, .card:has(.stretched-link):hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: var(--brand); }
 .card-img-top { aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s; }
 .card:has(.stretched-link):hover .card-img-top { transform: scale(1.05); }
-.card-title { font-size: 1.15rem; font-weight: 700; }
+.card-title { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .card-title a { color: inherit; text-decoration: none; }
 .card-text { color: var(--ink-soft); font-size: .95rem; }
 
 /* ── Labels: joywo.org's green pill (.section-tag) and category badge (.badge) */
 .eyebrow {
   display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .75rem;
-  background: var(--green); color: #fff; border-radius: 999px; padding: .32rem .95rem;
+  background: var(--green); color: #fff; border-radius: 9999px; padding: .32rem .95rem;
   font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--green) 25%, transparent);
+  box-shadow: 0 2px 8px rgba(var(--bs-success-rgb), 0.25);
 }
 .tag {
   display: inline-flex; align-items: center; align-self: flex-start;
-  background: color-mix(in srgb, var(--green) 14%, #fff); color: var(--green); border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 14%, #fff); color: var(--green); border-radius: 9999px;
   padding: .32rem .85rem; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
 }
 
@@ -138,7 +141,9 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .section { padding: 3rem 0; position: relative; }
 @media (max-width: 768px) { .section { padding: 2rem 0; } }
 .section-header { text-align: center; max-width: 760px; margin: 0 auto 1.75rem; }
-.section-header .lead { margin-inline: auto; }
+.section-header .lead { margin-inline: auto; font-size: .98rem; line-height: 1.55; }
+/* joywo.org .section-title */
+.section-header h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin-bottom: .5rem; }
 .bg-alt { background: var(--bg-alt); }
 .bg-brand-soft { background: var(--brand-soft); }
 .bg-grad { background: var(--grad-hero); color: #fff; }
@@ -158,6 +163,7 @@ textarea.form-control { min-height: 120px; resize: vertical; }
   position: relative; overflow: hidden; color: #fff; background: var(--grad-hero);
   padding: 2.75rem 0 2.25rem;
 }
+.hero-grad.py-5 { padding: 3.25rem 0 3.75rem !important; }
 .page-hero { text-align: center; }
 .page-hero::before, .hero-grad::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -167,7 +173,8 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .page-hero h1, .hero-grad h1, .hero-grad h2 { color: #fff; text-shadow: 0 2px 10px #00000026; }
 .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: .6rem 0 .8rem; }
 .hero-grad h1 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; line-height: 1.15; }
-.page-hero .lead, .hero-grad .lead, .hero-grad p { color: #fff1eb; font-size: 1.05rem; }
+.page-hero .lead { color: #fff1eb; font-size: 1.1rem; line-height: 1.65; }
+.hero-grad .lead, .hero-grad p { color: #fff1eb; font-size: 1.02rem; line-height: 1.6; }
 .page-hero .lead { margin: 0 auto; max-width: 720px; }
 .page-hero .eyebrow, .hero-grad .eyebrow { background: #ffffff33; box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .page-hero.text-start .lead { margin: 0; }

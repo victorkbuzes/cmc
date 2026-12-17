@@ -4,7 +4,7 @@ export default defineAppConfig({
     logo: '/joywo/logo.png',
     favicon: '/joywo/favicon.png',
     // Same colours as joywo.org
-    colors: { brand: '#f05c2a', brandBright: '#ff7847', brandDark: '#bf3c12', brandSoft: '#fff4ee', accent: '#0f8746', accentSoft: '#eaf6ef' },
+    colors: { brand: '#f05c2a', brandBright: '#ff7847', brandMid: '#ff6e3d', brandDeep: '#ea580c', brandDark: '#bf3c12', brandSoft: '#fff4ee', line: '#fed7aa', accent: '#0f8746', accentSoft: '#eaf6ef' },
     cta: { label: 'Join JoyWo', to: '/how-to-join' },
     labels: { programmes: 'Programmes', stories: 'Member stories', news: 'News and events' },
     nav: [

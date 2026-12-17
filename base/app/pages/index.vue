@@ -48,7 +48,7 @@ useSeoMeta({
 
     <section v-if="s.stats?.length" class="container stats-wrap">
       <div class="row row-cols-2 row-cols-lg-4 g-3">
-        <div v-for="st in s.stats" :key="st.label" class="col"><div class="stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
+        <div v-for="st in s.stats" :key="st.label" class="col"><div class="stat text-center"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
       </div>
     </section>
 
@@ -62,7 +62,7 @@ useSeoMeta({
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
           <div v-for="p in programmes" :key="p.stem" class="col"><ProgrammeCard :p="p" /></div>
         </div>
-        <p class="mt-4 text-center"><NuxtLink to="/projects" class="btn btn-outline-primary">All {{ site.labels.programmes.toLowerCase() }}</NuxtLink></p>
+        <p class="mt-4 text-center"><NuxtLink to="/projects" class="btn btn-outline-primary btn-lg">All {{ site.labels.programmes.toLowerCase() }}</NuxtLink></p>
       </div>
     </section>
 
@@ -89,7 +89,7 @@ useSeoMeta({
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
           <div v-for="st in stories" :key="st!.youtubeId" class="col"><StoryCard :s="st!" @play="play" /></div>
         </div>
-        <p class="mt-4 text-center"><NuxtLink to="/stories" class="btn btn-outline-primary">More stories</NuxtLink></p>
+        <p class="mt-4 text-center"><NuxtLink to="/stories" class="btn btn-outline-primary btn-lg">More stories</NuxtLink></p>
       </div>
     </section>
 
@@ -102,7 +102,7 @@ useSeoMeta({
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
           <div v-for="n in news" :key="n.path" class="col"><NewsCard :n="n" /></div>
         </div>
-        <p class="mt-4 text-center"><NuxtLink to="/news" class="btn btn-outline-primary">All news</NuxtLink></p>
+        <p class="mt-4 text-center"><NuxtLink to="/news" class="btn btn-outline-primary btn-lg">All news</NuxtLink></p>
       </div>
     </section>
 

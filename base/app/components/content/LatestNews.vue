@@ -23,7 +23,7 @@ const { data: news } = await useAsyncData(`block-news-${props.programme || 'all'
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
         <div v-for="n in news" :key="n.path" class="col"><NewsCard :n="n" /></div>
       </div>
-      <p class="mt-4 mb-0 text-center"><NuxtLink to="/news" class="btn btn-outline-primary">All {{ site.labels.news.toLowerCase() }}</NuxtLink></p>
+      <p class="mt-4 mb-0 text-center"><NuxtLink to="/news" class="btn btn-outline-primary btn-lg">All {{ site.labels.news.toLowerCase() }}</NuxtLink></p>
     </div>
   </section>
 </template>

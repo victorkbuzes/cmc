@@ -23,7 +23,7 @@ declare module '@nuxt/schema' {
       name?: string
       logo?: string
       favicon?: string
-      colors?: Partial<Record<'brand' | 'brandBright' | 'brandDark' | 'brandSoft' | 'accent' | 'accentSoft', string>>
+      colors?: Partial<Record<'brand' | 'brandBright' | 'brandMid' | 'brandDeep' | 'brandDark' | 'brandSoft' | 'line' | 'accent' | 'accentSoft', string>>
       cta?: { label: string, to: string }
       labels?: Partial<Record<'programmes' | 'stories' | 'news', string>>
       nav?: { to: string, label: string }[]

@@ -37,7 +37,7 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
               <BlockLink :to="l.to" class="nav-link">{{ l.label }}</BlockLink>
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-sm nav-cta">{{ site.cta.label }}</NuxtLink>
+              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-sm nav-cta">{{ site.cta.label }} →</NuxtLink>
             </li>
           </ul>
         </div>
@@ -48,12 +48,12 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
 
 <style scoped>
 /* joywo.org header: gradient top bar, white bar with uppercase bold links and an orange underline */
-.top-bar { background: linear-gradient(90deg, var(--brand) 0%, var(--brand-bright) 50%, color-mix(in srgb, var(--brand), #000 8%) 100%); padding: .35rem 0; font-size: .8rem; box-shadow: 0 1px 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.top-bar { color: #fff; background: linear-gradient(90deg, var(--brand) 0%, var(--brand-mid) 50%, var(--brand-deep) 100%); padding: .35rem 0; font-size: .8rem; box-shadow: 0 1px 4px rgba(var(--bs-primary-rgb), 0.18); }
 .top-link { color: #fff; font-weight: 600; text-decoration: none; }
 .top-link:hover { opacity: .85; text-decoration: underline; }
-.navbar { background: #fffffff5; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 2px solid color-mix(in srgb, var(--brand) 12%, transparent); }
+.navbar { background: #fffffff5; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 2px solid rgba(var(--bs-primary-rgb), 0.12); }
 .nav-inner { min-height: 66px; }
-.brand-logo { height: 50px; width: auto; }
+.brand-logo { height: 44px; width: auto; }
 .nav-link {
   position: relative; padding: .4rem .2rem !important; font-size: .88rem; font-weight: 700;
   letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
@@ -61,7 +61,7 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
 .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 3px; border-radius: 999px; background: var(--brand); transition: width .25s; }
 .nav-link:hover, .nav-link.router-link-exact-active { color: var(--brand); }
 .nav-link:hover::after, .nav-link.router-link-exact-active::after { width: 100%; }
-.nav-cta { text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; border-radius: 999px; }
+.nav-cta { --bs-btn-padding-x: 1.05rem; --bs-btn-padding-y: .45rem; --bs-btn-font-size: .8rem; --bs-btn-border-radius: 9999px; text-transform: uppercase; letter-spacing: .05em; }
 .navbar-toggler { border: 0; background: var(--brand-soft); border-radius: var(--radius-sm); padding: .5rem; }
 .navbar-toggler:focus { box-shadow: 0 0 0 4px var(--glow); }
 @media (max-width: 991.98px) { .nav-link::after { display: none; } }
