@@ -5,8 +5,8 @@ const route = useRoute()
 const { public: pub } = useRuntimeConfig()
 const absoluteUrl = useAbsoluteUrl()
 const path = route.path.replace(/\/+$/, '') || '/'
-// Pages → home holds extra homepage sections; its own address shows them on the homepage
-if (path === '/home') await navigateTo('/#home-sections', { redirectCode: 301 })
+// /index and the old /home both mean the homepage
+if (path === '/home' || path === '/index') await navigateTo('/', { redirectCode: 301 })
 const { data: page } = await useAsyncData(`page-${path}`, () => queryCollection('pages').path(path).first())
 // Drafts show on staging (with a notice) but never on the live site
 const previewDrafts = pub.isStaging || import.meta.dev

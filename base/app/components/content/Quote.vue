@@ -5,6 +5,7 @@ const props = withDefaults(defineProps<{
   label?: string
   heading?: string
   quote?: string
+  text?: string
   name?: string
   role?: string
   image?: string
@@ -20,6 +21,7 @@ defineStudioMeta<typeof props>({
     label: { label: 'Small label (optional)' },
     heading: { label: 'Heading' },
     quote: { label: 'Quote (shown large)', input: 'textarea' },
+    text: { label: 'Paragraph under the quote (optional)', input: 'textarea', description: 'For a long message, type it inside the block instead' },
     name: { label: 'Name' },
     role: { label: 'Role / title' },
     image: { label: 'Photo (optional)', input: 'media' },
@@ -30,13 +32,13 @@ defineStudioMeta<typeof props>({
     tone: { label: 'Background: colour or light' },
     anchor: { label: 'Link name (optional)', description: 'e.g. patron → /about#patron' },
   },
-  slots: { default: { label: 'More text (optional)' } },
+  slots: { default: { label: 'Long text (optional)' } },
 })
 const dark = computed(() => props.tone !== 'light')
 </script>
 
 <template>
-  <section v-if="quote || heading || $slots.default" :id="anchor || undefined" class="block section" :class="dark ? 'hero-grad' : 'bg-brand-soft'">
+  <section v-if="quote || heading || text || $slots.default" :id="anchor || undefined" class="block section" :class="dark ? 'hero-grad' : 'bg-brand-soft'">
     <div class="container">
       <div class="row g-4 g-lg-5 align-items-center">
         <div v-if="image || name" class="col-lg-4 text-center">
@@ -48,7 +50,7 @@ const dark = computed(() => props.tone !== 'light')
           <span v-if="label" class="eyebrow">{{ label }}</span>
           <h2 v-if="heading">{{ heading }}</h2>
           <blockquote v-if="quote" class="quote">“{{ quote.replace(/^["“]|["”]$/g, '') }}”</blockquote>
-          <div class="more"><slot /></div>
+          <div class="more"><p v-if="text">{{ text }}</p><slot /></div>
           <div v-if="buttonText || button2Text" class="d-flex flex-wrap gap-2 mt-4">
             <BlockLink v-if="buttonText" :to="buttonLink" class="btn btn-lg btn-block-mobile" :class="dark ? 'btn-light' : 'btn-primary'">{{ buttonText }}</BlockLink>
             <BlockLink v-if="button2Text" :to="button2Link" class="btn btn-lg btn-block-mobile" :class="dark ? 'btn-glass' : 'btn-outline-primary'">{{ button2Text }}</BlockLink>

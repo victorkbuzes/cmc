@@ -148,3 +148,6 @@ buttonLink: /contact
 
 ::contact-details{heading="Where to find us" label="Find us"}
 ::
+
+::stories-list{heading="Member stories"}
+::

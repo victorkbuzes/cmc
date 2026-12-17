@@ -152,3 +152,6 @@ text: Fill in a short form and the team will connect you with a group near you.
 
 ::contact-details{heading="Where to find us" label="Find us"}
 ::
+
+::stories-list{heading="Member stories"}
+::

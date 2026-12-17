@@ -53,7 +53,7 @@ export default defineNuxtConfig({
           // Only our page blocks appear in the editor's "insert block" list (not the header, footer…)
           editor: {
             components: {
-              include: ['Hero', 'Numbers', 'TextImage', 'Cards', 'YoutubeVideo', 'Gallery', 'Faq', 'CallToAction', 'LatestNews', 'ProgrammesList', 'Steps', 'Timeline', 'Quote', 'ContactDetails'],
+              include: ['Hero', 'Numbers', 'TextImage', 'Cards', 'YoutubeVideo', 'Gallery', 'Faq', 'CallToAction', 'LatestNews', 'ProgrammesList', 'Steps', 'Timeline', 'Quote', 'ContactDetails', 'StoriesList'],
             },
           },
         },
