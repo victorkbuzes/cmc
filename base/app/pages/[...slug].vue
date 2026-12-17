@@ -20,6 +20,14 @@ const firstHeading = computed(() => {
   return Array.isArray(n) && n[0] === 'h1' ? text(n).trim() : ''
 })
 const heading = computed(() => firstHeading.value || page.value?.title || '')
+// The editor fills the short description from the first paragraph; don't show the same words twice.
+const bannerText = computed(() => {
+  const d = page.value?.description || ''
+  const nodes = (page.value?.body as { value?: unknown[] } | undefined)?.value || []
+  const text = (x: unknown): string => typeof x === 'string' ? x : Array.isArray(x) ? x.slice(2).map(text).join('') : ''
+  const firstP = nodes.find(n => Array.isArray(n) && n[0] === 'p')
+  return firstP && text(firstP).trim() === d.trim() ? '' : d
+})
 const seoTitle = computed(() => (!page.value?.title || / file$/.test(page.value.title) ? heading.value : page.value.title))
 
 useSeoMeta({
@@ -40,7 +48,7 @@ useSeoMeta({
           <div :class="page.image ? 'col-lg-7' : 'col-12'">
             <span v-if="page.eyebrow" class="eyebrow">{{ page.eyebrow }}</span>
             <h1>{{ heading }}</h1>
-            <p v-if="page.description" class="lead mb-0">{{ page.description }}</p>
+            <p v-if="bannerText" class="lead mb-0">{{ bannerText }}</p>
           </div>
           <div v-if="page.image" class="col-lg-5">
             <img :src="page.image" :alt="page.title" class="ratio-3x2 rounded-brand" width="640" height="420">
