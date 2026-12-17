@@ -34,7 +34,7 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
 
-  --bs-body-font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-font-family: 'Montserrat Variable', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --bs-body-color: var(--ink);
   --bs-body-bg: var(--page-bg);
   --bs-body-line-height: 1.65;
@@ -207,3 +207,6 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 
 /* Extra homepage sections (Pages → home): plain text in a readable column */
 .home-blocks > :not(.block) { width: min(72ch, 100% - 32px); margin-inline: auto; }
+
+/* Jumping to a section (e.g. /#home-sections, /about#journey) leaves room for the sticky header */
+[id] { scroll-margin-top: 120px; }

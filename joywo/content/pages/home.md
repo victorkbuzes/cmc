@@ -1,14 +1,12 @@
 ---
 title: Home page sections
-description: Extra sections on the homepage, between the headline numbers and the programmes. Edit them here like any page.
 banner: false
+description: Extra sections on the homepage, between the headline numbers and the programmes. Edit them here like any page.
+published: true
 ---
 
 ::steps
 ---
-label: Core methodology
-heading: What Is Table Banking?
-text: Table Banking is a transformative group funding strategy where members save, borrow, invest and repay directly from their pooled savings at regular meetings.
 items:
   - title: Direct and Transparent Savings
     text: At monthly meetings, women place their savings, loan repayments and interest literally "on the table". This creates an immediate, highly transparent system of financial empowerment with zero hidden bureaucracy.
@@ -16,26 +14,26 @@ items:
     text: Members access both short-term emergency loans and long-term development loans with affordable, group-friendly interest rates to fund businesses, school fees and home improvements.
   - title: Collective Resilience & Welfare
     text: Supplementary contributions through group welfare, fines and penalties build emergency safety nets that protect members during crises and strengthen group solidarity.
-buttonText: Start or Join a Group in Your County
-buttonLink: /how-to-join
 anchor: table-banking
+buttonLink: /how-to-join
+buttonText: Start or Join a Group in Your County
+heading: What Is Table Banking?
+label: Core methodology
+text: Table Banking is a transformative group funding strategy where members save, borrow, invest and repay directly from their pooled savings at regular meetings.
 ---
 ::
 
 ::youtube-video
 ---
-video: M4IqY-1SM9o
 label: Watch the video explainer
-title: How Table Banking Changes Lives
 text: Discover how 60 women under a tree grew into a national movement.
+title: How Table Banking Changes Lives
+video: M4IqY-1SM9o
 ---
 ::
 
 ::cards
 ---
-label: Empowerment advantages
-heading: Key Table Banking Benefits
-text: Every JoyWo table is guided by structured policy and democratic constitutions.
 items:
   - title: Quarterly Bonuses
     text: Surplus of short-term loans distributed to active members every 3 months for immediate financial liquidity.
@@ -47,20 +45,23 @@ items:
     text: Affordable, community-governed borrowing rates designed to uplift members rather than burden them.
   - title: Strong Group Bonds
     text: Built on radical trust, transparency and collective accountability where women lift one another.
+heading: Key Table Banking Benefits
+label: Empowerment advantages
+text: Every JoyWo table is guided by structured policy and democratic constitutions.
 ---
 ::
 
 ::quote
 ---
-label: Message from our Patron
-heading: In Honour of the Woman Without Shoes
-quote: In 1997 in Eldoret North, I saw an elderly woman amidst the crowd without shoes, yet carrying a radiant smile. That sparked a 12-year quest for sustainable economic empowerment. On 31st August 2009, 60 women gathered under a tree, and Joyful Women was born.
-name: H.E. Mama Rachel Ruto
-role: First Lady of Kenya & Patron of JoyWo
-buttonText: Read the Patron's full message
-buttonLink: /about#patron
-button2Text: Explore our journey
 button2Link: /about#journey
+button2Text: Explore our journey
+buttonLink: /about#patron
+buttonText: Read the Patron's full message
+heading: In Honour of the Woman Without Shoes
+label: Message from our Patron
+name: H.E. Mama Rachel Ruto
+quote: In 1997 in Eldoret North, I saw an elderly woman amidst the crowd without shoes, yet carrying a radiant smile. That sparked a 12-year quest for sustainable economic empowerment. On 31st August 2009, 60 women gathered under a tree, and Joyful Women was born.
+role: First Lady of Kenya & Patron of JoyWo
 ---
 Table banking reflects a profound truth: women do not lack ability; they often only lack opportunity. When women gain choice and agency, they uplift themselves, their families and, ultimately, their entire communities.
 ::
