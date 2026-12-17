@@ -108,15 +108,21 @@ JoyWo as visitors see it at http://localhost:3000, and the dashboard at http://l
 4. Replace the placeholder logo and photos in `public/<site>/`.
 5. Fill in the content through the editor, and delete the example programme and news item.
 
+## Editing like WordPress
+
+Staff can add pages, news, programmes and stories, build pages from blocks (Hero, Numbers, Text and image, Cards, Video, Gallery, FAQ, Call to action, Latest news, Programmes list), change the menu and keep drafts hidden. **[Staff guide with screenshots](docs/STAFF-GUIDE.md)**.
+
+For developers: blocks are Vue components in `base/app/components/content/`. Each describes its editor fields with `defineStudioMeta()`; add a new block's name to `studio.editor.components.include` in `base/nuxt.config.ts` so it appears in the editor.
+
 ## Where content lives (per site)
 
 | What | File(s) |
 |---|---|
-| Homepage text, headline numbers, contact details, social links | `content/settings.yml` |
-| Programme pages (`published: false` hides one) | `content/programmes/*.yml` |
+| Menu, homepage text, headline numbers, contact details, social links | `content/settings.yml` |
+| Any page (About, Privacy, new ones), built from text and blocks | `content/pages/*.md` → `/<file name>` |
+| Programme pages (`published: false` hides one; address = file name) | `content/programmes/*.yml` |
 | News and events | `content/news/YYYY-MM-DD-title.md` |
 | Video stories | `content/stories/*.yml` |
-| About, Privacy | `content/pages/*.md` |
 | Photos | `public/<site>/` |
 
 ## JoyWo: still to confirm before launch
@@ -124,5 +130,5 @@ JoyWo as visitors see it at http://localhost:3000, and the dashboard at http://l
 - Water Access programme figures (hidden until confirmed).
 - Counties for Mary Maclus, Rua Kiboni, Dina Maritim, Beatrice Naliaka and Francis and Tecla Tuei.
 - Summaries for the 8 hidden member stories.
-- Real logo, favicon and patron photo in `joywo/public/joywo/` (the logo and favicon are placeholders).
+- Real logo and favicon in `joywo/public/joywo/` (placeholders now), and a patron photo for the About page (add it as the page's **Header photo** in the editor).
 - Facebook and Instagram links, and the privacy policy wording.

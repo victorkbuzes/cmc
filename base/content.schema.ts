@@ -31,6 +31,10 @@ export default defineContentConfig({
         postalAddress: z.string().default(''),
         officeHours: z.string().default(''),
         mapQuery: property(z.string()).editor({ label: 'Map search (address for Google Maps)' }).default(''),
+        menu: z.array(z.object({
+          label: property(z.string()).editor({ label: 'Link text' }),
+          to: property(z.string()).editor({ label: 'Goes to', description: 'A page address like /about or /projects, or a full https:// link' }),
+        })).default([]), // header menu; empty = the site's default menu
         social: z.object({
           youtube: z.string().optional(),
           facebook: z.string().optional(),
@@ -57,36 +61,36 @@ export default defineContentConfig({
       }),
     }),
 
-    // ── Programme pages: content/programmes/<slug>.yml
+    // ── Programme pages: content/programmes/<name>.yml → /projects/<name>
     programmes: defineCollection({
       type: 'data',
       source: 'programmes/*.yml',
       schema: z.object({
-        slug: property(z.string()).editor({ label: 'Web address', description: 'joywo.org/projects/<this>. Do not change after publishing.' }),
-        aliases: z.array(z.string()).default([]),
-        order: property(z.number()).editor({ label: 'Order on Programmes page' }),
-        published: property(z.boolean()).editor({ label: 'Show on website' }),
-        title: z.string(),
-        shortTitle: z.string(),
-        category: z.string(),
-        image: image('Cover photo'),
-        date: property(z.string()).editor({ label: 'Period', description: 'e.g. July 2025 – June 2026' }),
-        summary: longText('Summary', 'One or two sentences, shown on cards and Google'),
-        stats: z.array(stat),
+        slug: property(z.string()).editor({ hidden: true }).default(''), // old field; the web address is now the file name
+        aliases: property(z.array(z.string())).editor({ hidden: true }).default([]), // old web addresses that redirect here
+        order: property(z.number()).editor({ label: 'Order on Programmes page' }).default(99),
+        published: property(z.boolean()).editor({ label: 'Show on website', description: 'Leave off while drafting' }).default(false),
+        title: z.string().default(''),
+        shortTitle: z.string().default(''),
+        category: z.string().default(''),
+        image: image('Cover photo').default(''),
+        date: property(z.string()).editor({ label: 'Period', description: 'e.g. July 2025 – June 2026' }).default(''),
+        summary: longText('Summary', 'One or two sentences, shown on cards and Google').default(''),
+        stats: z.array(stat).default([]),
         sdgs: z.array(z.object({ code: z.string(), name: z.string() })).default([]),
-        overview: longText('Overview'),
-        objectives: z.array(z.string()),
-        methodology: longText('How it works'),
-        impact: longText('Results'),
+        overview: longText('Overview').default(''),
+        objectives: z.array(z.string()).default([]),
+        methodology: longText('How it works').default(''),
+        impact: longText('Results').default(''),
         story: z.object({
-          title: z.string(),
+          title: z.string().default(''),
           location: z.string(),
           image: image('Story photo'),
           text: longText('Story text'),
         }).optional(),
         video: property(z.string()).editor({ label: 'YouTube ID (optional)' }).optional(),
-        eligibility: z.string(),
-        howToApply: z.string(),
+        eligibility: z.string().default(''),
+        howToApply: z.string().default(''),
         partners: z.array(z.string()).default([]),
         gallery: z.array(image('Gallery photo')).default([]),
       }),
@@ -97,9 +101,9 @@ export default defineContentConfig({
       type: 'page',
       source: 'news/*.md',
       schema: z.object({
-        date: property(z.string()).editor({ label: 'Date (YYYY-MM-DD)' }),
-        place: z.string(),
-        image: image('Photo'),
+        date: property(z.string()).editor({ label: 'Date (YYYY-MM-DD)' }).default(''),
+        place: z.string().default(''),
+        image: image('Photo').default(''),
         programme: property(z.string()).editor({ label: 'Related programme slug (optional)' }).optional(),
       }),
     }),
@@ -109,23 +113,27 @@ export default defineContentConfig({
       type: 'data',
       source: 'stories/*.yml',
       schema: z.object({
-        order: z.number(),
-        published: z.boolean(),
-        youtubeId: property(z.string()).editor({ label: 'YouTube ID', description: 'The 11 characters after v= in the YouTube link' }),
-        title: z.string(),
-        narrator: property(z.string()).editor({ label: 'Member name' }),
-        location: property(z.string()).editor({ label: 'County' }),
-        summary: longText('Summary', 'Must describe what is actually in the video'),
+        order: z.number().default(99),
+        published: property(z.boolean()).editor({ label: 'Show on website', description: 'Leave off while drafting' }).default(false),
+        youtubeId: property(z.string()).editor({ label: 'YouTube ID', description: 'The 11 characters after v= in the YouTube link' }).default(''),
+        title: z.string().default(''),
+        narrator: property(z.string()).editor({ label: 'Member name' }).default(''),
+        location: property(z.string()).editor({ label: 'County' }).default(''),
+        summary: longText('Summary', 'Must describe what is actually in the video').default(''),
         tags: z.array(z.string()).default([]),
       }),
     }),
 
-    // ── Simple text pages: content/pages/about.md → /about
+    // ── Any page: content/pages/about.md → /about, content/pages/partners/kenya.md → /partners/kenya
+    // Staff add a page with "New file" in the editor and build it from blocks (hero, cards, gallery…).
     pages: defineCollection({
       type: 'page',
-      source: { include: 'pages/*.md', prefix: '/' },
+      source: { include: 'pages/**/*.md', prefix: '/' },
       schema: z.object({
         image: image('Header photo').optional(),
+        eyebrow: property(z.string()).editor({ label: 'Small label above the title (optional)' }).optional(),
+        banner: property(z.boolean()).editor({ label: 'Show title banner', description: 'Turn off if the page starts with a Hero block' }).default(true),
+        published: property(z.boolean()).editor({ label: 'Show on website', description: 'Leave off while drafting' }).default(true),
       }),
     }),
   },

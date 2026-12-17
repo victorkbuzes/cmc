@@ -94,3 +94,14 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) {
   .btn { width: 100%; justify-content: center; }
 }
+
+/* Pages built in the editor: plain text sits in a readable column, blocks go full width */
+.page-body { padding-bottom: clamp(32px, 5vw, 64px); }
+.page-body > :not(.block) { width: min(72ch, 100% - 32px); margin-inline: auto; }
+.page-body > :not(.block):first-child { margin-top: clamp(32px, 5vw, 56px); }
+.page-body > h2:not(:first-child) { margin-top: 1.6em; }
+.page-body > :not(.block) img { border-radius: var(--radius); margin: 1.2em 0; }
+.page-body > .block + :not(.block) { margin-top: clamp(32px, 5vw, 56px); }
+.page-body > .block:last-child { margin-bottom: calc(-1 * clamp(32px, 5vw, 64px)); }
+/* Two plain blocks in a row share one gap instead of two */
+.page-body > .section:not(.alt) + .section:not(.alt) { padding-top: 0; }

@@ -7,7 +7,6 @@ useSeoMeta({
   description: `Latest news and events from ${site.name}.`,
   ogImage: () => absoluteUrl(news.value?.[0]?.image),
 })
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
 </script>
 
 <template>
@@ -18,9 +17,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numer
     </div></section>
     <section class="section"><div class="container grid grid-3">
       <article v-for="n in news" :key="n.path" class="card">
-        <NuxtLink :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
+        <NuxtLink v-if="n.image" :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
         <div class="card-body">
-          <span class="date">{{ fmt(n.date) }} · {{ n.place }}</span>
+          <span class="date">{{ datePlace(n) }}</span>
           <h3><NuxtLink :to="n.path" class="stretch">{{ n.title }}</NuxtLink></h3>
           <p>{{ n.description }}</p>
         </div>

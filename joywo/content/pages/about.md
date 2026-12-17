@@ -1,7 +1,7 @@
 ---
+eyebrow: About us
 title: Who we are
 description: A national movement empowering grassroots women across Kenya through financial inclusion, social transformation and sustainable development.
-image: /joywo/patron.jpg
 ---
 
 ## Our identity

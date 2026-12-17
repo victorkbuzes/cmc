@@ -2,7 +2,7 @@
 const { data: s } = await useSettings()
 const { site } = useAppConfig()
 const { data: stories } = await useAsyncData('stories', () =>
-  queryCollection('stories').where('published', '=', true).order('order', 'ASC').all())
+  queryCollection('stories').where('published', '=', true).where('youtubeId', '<>', '').order('order', 'ASC').all())
 const video = ref<string | null>(null)
 const title = ref('')
 useSeoMeta({

@@ -37,6 +37,7 @@ const server = spawn(process.execPath, [`${app}/.output/server/index.mjs`], {
     ...env, PORT: String(port), HOST: '127.0.0.1', NODE_ENV: 'production',
     NUXT_APP_SECRET: 'check-only-secret-not-used-anywhere-0123456789',
     NUXT_DASHBOARD_PASSWORD: 'check-password', NUXT_MONGODB_URI: '',
+    NUXT_PUBLIC_IS_STAGING: target === 'staging' ? 'true' : 'false',
   },
   stdio: ['ignore', 'pipe', 'pipe'],
 })
@@ -94,6 +95,16 @@ try {
     ok((await get('/this-page-does-not-exist-check')).status === 404, 'Unknown address shows "not found" (404)')
     if (target === 'live') ok((await get('/editor')).status === 404, 'Live build has no editor (/editor is 404)')
 
+    // Pages built from blocks; drafts ("Show on website" off) only on staging
+    const about = await get('/about')
+    ok(about.status === 200 && (await about.text()).includes('page-body'), 'Editor pages load (/about)')
+    const draft = await get('/example-page')
+    if (target === 'live') ok(draft.status === 404, 'Draft pages are hidden on the live site')
+    else if (draft.status === 200) {
+      const d = await draft.text()
+      ok(d.includes('Draft:') && d.includes('b-hero'), 'Draft pages show on staging, with their blocks')
+    }
+
     const badJoin = await post('/api/join', { fullName: 'A', phone: '123', county: 'Mars', consent: false })
     ok(badJoin.status === 422, 'Join form rejects bad input')
     const badContact = await post('/api/contact', { fullName: '', email: 'not-an-email', message: 'hi' })
@@ -102,7 +113,11 @@ try {
     ok(noConsent.status === 422, 'Join form requires consent')
   }
 
-  const crashes = serverLog.split('\n').filter(l => /\[request error\]|unhandled|TypeError|ReferenceError/i.test(l))
+  // Addresses we expect to be "not found" are logged by Nuxt too; those are not crashes
+  const expected404 = ['/this-page-does-not-exist-check', '/editor', '/example-page']
+  const crashes = serverLog.split('\n')
+    .filter(l => /\[request error\]|unhandled(?!: false)|TypeError|ReferenceError/i.test(l))
+    .filter(l => !(/\[request error\]/.test(l) && expected404.some(p => l.includes(`${port}${p}`))))
   ok(!crashes.length, 'No server errors while testing', crashes.slice(0, 3).join(' | '))
 }
 catch (e) {

@@ -2,7 +2,7 @@
 const { data: s } = await useSettings()
 const { site } = useAppConfig()
 const { data: programmes } = await useAsyncData('footer-programmes', () =>
-  queryCollection('programmes').where('published', '=', true).order('order', 'ASC').select('slug', 'shortTitle').all())
+  queryCollection('programmes').where('published', '=', true).order('order', 'ASC').select('stem', 'shortTitle').all())
 const socials = computed(() => Object.entries(s.value?.social || {}).filter(([, url]) => url) as [string, string][])
 const names: Record<string, string> = { youtube: 'YouTube', facebook: 'Facebook', x: 'X (Twitter)', instagram: 'Instagram', linkedin: 'LinkedIn' }
 </script>
@@ -17,7 +17,7 @@ const names: Record<string, string> = { youtube: 'YouTube', facebook: 'Facebook'
       </div>
       <div v-if="programmes?.length">
         <h3>{{ site.labels.programmes }}</h3>
-        <ul><li v-for="p in programmes" :key="p.slug"><NuxtLink :to="`/projects/${p.slug}`">{{ p.shortTitle }}</NuxtLink></li></ul>
+        <ul><li v-for="p in programmes" :key="p.stem"><NuxtLink :to="`/projects/${slugOf(p)}`">{{ p.shortTitle }}</NuxtLink></li></ul>
       </div>
       <div>
         <h3>Organisation</h3>
