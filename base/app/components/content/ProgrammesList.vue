@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Page block: programme cards (fills itself in from the Programmes section).
-const props = withDefaults(defineProps<{ heading?: string, text?: string, count?: number, category?: string }>(), { count: 6 })
+const props = withDefaults(defineProps<{ heading?: string, text?: string, count?: number | string, category?: string }>(), { count: 6 })
 defineStudioMeta<typeof props>({
   props: {
     heading: { label: 'Heading' },
@@ -21,13 +21,9 @@ const { data: list } = await useAsyncData(`block-programmes-${props.category || 
     <div class="container">
       <h2 v-if="heading">{{ heading }}</h2>
       <p v-if="text" class="lead">{{ text }}</p>
-      <div class="grid grid-3 list">
-        <ProgrammeCard v-for="p in list" :key="p.stem" :p="p" />
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+        <div v-for="p in list" :key="p.stem" class="col"><ProgrammeCard :p="p" /></div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.list { margin-top: 20px; }
-</style>

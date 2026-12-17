@@ -28,22 +28,18 @@ defineStudioMeta<typeof props>({
     <div class="container">
       <h2 v-if="heading">{{ heading }}</h2>
       <p v-if="text" class="lead">{{ text }}</p>
-      <div class="grid grid-3 list">
-        <article v-for="(c, i) in items || []" :key="i" class="card">
-          <img v-if="c.image" :src="c.image" :alt="c.title" loading="lazy" width="640" height="400">
-          <div class="card-body">
-            <h3>{{ c.title }}</h3>
-            <p v-if="c.text">{{ c.text }}</p>
-            <BlockLink v-if="c.link" :to="c.link" class="more">{{ c.linkText || 'Read more' }} →</BlockLink>
-          </div>
-        </article>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+        <div v-for="(c, i) in items || []" :key="i" class="col">
+          <article class="card h-100">
+            <img v-if="c.image" :src="c.image" :alt="c.title" class="card-img-top" loading="lazy" width="640" height="400">
+            <div class="card-body d-flex flex-column gap-2">
+              <h3 class="card-title mb-0">{{ c.title }}</h3>
+              <p v-if="c.text" class="card-text mb-0">{{ c.text }}</p>
+              <BlockLink v-if="c.link" :to="c.link" class="mt-auto pt-1 fw-semibold text-decoration-none">{{ c.linkText || 'Read more' }} →</BlockLink>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.list { margin-top: 24px; }
-.card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; height: auto; }
-.more { margin-top: auto; font-weight: 600; text-decoration: none; }
-</style>

@@ -15,17 +15,11 @@ useSeoMeta({
       <span class="eyebrow">{{ site.labels.news }}</span>
       <h1>Latest news</h1>
     </div></section>
-    <section class="section"><div class="container grid grid-3">
-      <article v-for="n in news" :key="n.path" class="card">
-        <NuxtLink v-if="n.image" :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
-        <div class="card-body">
-          <span class="date">{{ datePlace(n) }}</span>
-          <h3><NuxtLink :to="n.path" class="stretch">{{ n.title }}</NuxtLink></h3>
-          <p>{{ n.description }}</p>
-        </div>
-      </article>
+    <section class="section"><div class="container">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div v-for="n in news" :key="n.path" class="col"><NewsCard :n="n" summary /></div>
+      </div>
     </div></section>
   </div>
 </template>
 
-<style scoped>.date { font-size: .85rem; color: var(--muted); }</style>

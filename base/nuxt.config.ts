@@ -32,7 +32,8 @@ export default defineNuxtConfig({
     },
   },
 
-  css: [here('./app/assets/main.css')],
+  // Bootstrap 5 first, then our theme on top (site colours, fonts, a few extras)
+  css: ['bootstrap/dist/css/bootstrap.min.css', here('./app/assets/main.css')],
 
   // Nuxt Studio settings (used only when the editor is built in).
   // Each site sets repository.rootDir to its own folder so editors only see that site's content.

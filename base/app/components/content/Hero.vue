@@ -25,27 +25,22 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block b-hero">
-    <div class="container in" :class="{ solo: !image }">
-      <div>
-        <span v-if="label" class="eyebrow">{{ label }}</span>
-        <h1>{{ heading }}</h1>
-        <p v-if="text" class="lead">{{ text }}</p>
-        <p v-if="buttonText || button2Text" class="btns">
-          <BlockLink v-if="buttonText" :to="buttonLink" class="btn btn-primary">{{ buttonText }}</BlockLink>
-          <BlockLink v-if="button2Text" :to="button2Link" class="btn btn-ghost">{{ button2Text }}</BlockLink>
-        </p>
+  <section class="block b-hero bg-brand-soft py-5">
+    <div class="container py-lg-4">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div :class="image ? 'col-lg-6' : 'col-lg-9'">
+          <span v-if="label" class="eyebrow">{{ label }}</span>
+          <h1>{{ heading }}</h1>
+          <p v-if="text" class="lead">{{ text }}</p>
+          <div v-if="buttonText || button2Text" class="d-flex flex-wrap gap-2 mt-4">
+            <BlockLink v-if="buttonText" :to="buttonLink" class="btn btn-primary btn-block-mobile">{{ buttonText }}</BlockLink>
+            <BlockLink v-if="button2Text" :to="button2Link" class="btn btn-outline-primary btn-block-mobile">{{ button2Text }}</BlockLink>
+          </div>
+        </div>
+        <div v-if="image" class="col-lg-6">
+          <img :src="image" :alt="heading" class="ratio-3x2 rounded-brand" width="720" height="480">
+        </div>
       </div>
-      <img v-if="image" :src="image" :alt="heading" width="720" height="480">
     </div>
   </section>
 </template>
-
-<style scoped>
-.b-hero { background: var(--brand-soft); padding: clamp(40px, 6vw, 80px) 0; }
-.in { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.in.solo { grid-template-columns: 1fr; max-width: 820px; }
-img { border-radius: var(--radius); width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-@media (max-width: 800px) { .in { grid-template-columns: 1fr; } }
-</style>

@@ -49,69 +49,84 @@ const faqs = [
     </div></section>
 
     <section class="section"><div class="container">
-      <ol class="steps grid grid-4">
-        <li v-for="(st, i) in steps" :key="st.t" class="stat"><strong>{{ i + 1 }}</strong><h3>{{ st.t }}</h3><span>{{ st.d }}</span></li>
+      <ol class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-0">
+        <li v-for="(st, i) in steps" :key="st.t" class="col"><div class="stat"><strong>{{ i + 1 }}</strong><h3 class="my-1">{{ st.t }}</h3><span>{{ st.d }}</span></div></li>
       </ol>
     </div></section>
 
-    <section class="section alt" id="register"><div class="container two">
-      <div>
-        <span class="eyebrow">Expression of interest</span>
-        <h2>Register your interest</h2>
-        <p>A Joyful Women representative from your county will call you to guide your group.</p>
-        <p v-if="s">Prefer to talk? Call <a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a>, {{ s.officeHours }}.</p>
-      </div>
-
-      <div class="formbox">
-        <div v-if="state === 'done'" class="notice ok" role="status">
-          <strong>Thank you, {{ form.fullName.split(' ')[0] }}.</strong> We have received your details and will call you on {{ form.phone }}.
+    <section id="register" class="section bg-alt"><div class="container">
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-lg-5">
+          <span class="eyebrow">Expression of interest</span>
+          <h2>Register your interest</h2>
+          <p>A Joyful Women representative from your county will call you to guide your group.</p>
+          <p v-if="s">Prefer to talk? Call <a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a>, {{ s.officeHours }}.</p>
         </div>
-        <form v-else novalidate @submit.prevent="submit">
-          <div v-if="state === 'error'" class="notice err" role="alert">{{ errorMsg }}</div>
-          <div class="field"><label for="fullName">Full name *</label><input id="fullName" v-model="form.fullName" autocomplete="name" required><span v-if="errors.fullName" class="error">{{ errors.fullName[0] }}</span></div>
-          <div class="row">
-            <div class="field"><label for="phone">Phone number *</label><input id="phone" v-model="form.phone" type="tel" inputmode="tel" placeholder="0712 345 678" autocomplete="tel" required><span v-if="errors.phone" class="error">{{ errors.phone[0] }}</span></div>
-            <div class="field"><label for="email">Email (optional)</label><input id="email" v-model="form.email" type="email" autocomplete="email"><span v-if="errors.email" class="error">{{ errors.email[0] }}</span></div>
-          </div>
-          <div class="row">
-            <div class="field"><label for="county">County *</label>
-              <select id="county" v-model="form.county" required><option value="" disabled>Choose your county</option><option v-for="c in COUNTIES" :key="c">{{ c }}</option></select>
-              <span v-if="errors.county" class="error">{{ errors.county[0] }}</span></div>
-            <div class="field"><label for="subCounty">Sub-county or constituency *</label><input id="subCounty" v-model="form.subCounty" required><span v-if="errors.subCounty" class="error">{{ errors.subCounty[0] }}</span></div>
-          </div>
-          <div class="field"><label for="interest">I want to *</label>
-            <select id="interest" v-model="form.interest"><option v-for="(l, k) in INTEREST_LABELS" :key="k" :value="k">{{ l }}</option></select></div>
-          <div v-if="form.interest !== 'join-group'" class="row">
-            <div class="field"><label for="groupName">Group or chama name</label><input id="groupName" v-model="form.groupName"></div>
-            <div class="field"><label for="memberCount">Number of members</label>
-              <select id="memberCount" v-model="form.memberCount"><option value="15-20">15–20 (recommended)</option><option value="10-14">10–14</option><option value="21-30">21–30</option><option value="30+">More than 30</option></select></div>
-          </div>
-          <div class="field"><label for="message">Anything else?</label><textarea id="message" v-model="form.message" rows="3" /></div>
-          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" v-model="form.website" tabindex="-1" autocomplete="off"></div>
-          <label class="check"><input v-model="form.consent" type="checkbox"><span>I agree that Joyful Women may contact me about joining, and store my details as described in the <NuxtLink to="/privacy">privacy policy</NuxtLink>. *</span></label>
-          <span v-if="errors.consent" class="error" style="display:block;margin:-8px 0 12px">{{ errors.consent[0] }}</span>
-          <button class="btn btn-primary" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send my details' }}</button>
-        </form>
+
+        <div class="col-lg-7">
+          <div class="card"><div class="card-body p-4">
+            <div v-if="state === 'done'" class="alert alert-success mb-0" role="status">
+              <strong>Thank you, {{ form.fullName.split(' ')[0] }}.</strong> We have received your details and will call you on {{ form.phone }}.
+            </div>
+            <form v-else novalidate @submit.prevent="submit">
+              <div v-if="state === 'error'" class="alert alert-danger" role="alert">{{ errorMsg }}</div>
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Full name *</label>
+                <input id="fullName" v-model="form.fullName" class="form-control" :class="{ 'is-invalid': errors.fullName }" autocomplete="name" required>
+                <div v-if="errors.fullName" class="invalid-feedback">{{ errors.fullName[0] }}</div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone number *</label>
+                  <input id="phone" v-model="form.phone" type="tel" inputmode="tel" class="form-control" :class="{ 'is-invalid': errors.phone }" placeholder="0712 345 678" autocomplete="tel" required>
+                  <div v-if="errors.phone" class="invalid-feedback">{{ errors.phone[0] }}</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email (optional)</label>
+                  <input id="email" v-model="form.email" type="email" class="form-control" :class="{ 'is-invalid': errors.email }" autocomplete="email">
+                  <div v-if="errors.email" class="invalid-feedback">{{ errors.email[0] }}</div>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="county" class="form-label">County *</label>
+                  <select id="county" v-model="form.county" class="form-select" :class="{ 'is-invalid': errors.county }" required><option value="" disabled>Choose your county</option><option v-for="c in COUNTIES" :key="c">{{ c }}</option></select>
+                  <div v-if="errors.county" class="invalid-feedback">{{ errors.county[0] }}</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="subCounty" class="form-label">Sub-county or constituency *</label>
+                  <input id="subCounty" v-model="form.subCounty" class="form-control" :class="{ 'is-invalid': errors.subCounty }" required>
+                  <div v-if="errors.subCounty" class="invalid-feedback">{{ errors.subCounty[0] }}</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="interest" class="form-label">I want to *</label>
+                <select id="interest" v-model="form.interest" class="form-select"><option v-for="(l, k) in INTEREST_LABELS" :key="k" :value="k">{{ l }}</option></select>
+              </div>
+              <div v-if="form.interest !== 'join-group'" class="row g-3 mb-3">
+                <div class="col-md-6"><label for="groupName" class="form-label">Group or chama name</label><input id="groupName" v-model="form.groupName" class="form-control"></div>
+                <div class="col-md-6">
+                  <label for="memberCount" class="form-label">Number of members</label>
+                  <select id="memberCount" v-model="form.memberCount" class="form-select"><option value="15-20">15–20 (recommended)</option><option value="10-14">10–14</option><option value="21-30">21–30</option><option value="30+">More than 30</option></select>
+                </div>
+              </div>
+              <div class="mb-3"><label for="message" class="form-label">Anything else?</label><textarea id="message" v-model="form.message" rows="3" class="form-control" /></div>
+              <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" v-model="form.website" tabindex="-1" autocomplete="off"></div>
+              <div class="form-check mb-3">
+                <input id="consent" v-model="form.consent" type="checkbox" class="form-check-input" :class="{ 'is-invalid': errors.consent }">
+                <label for="consent" class="form-check-label small">I agree that Joyful Women may contact me about joining, and store my details as described in the <NuxtLink to="/privacy">privacy policy</NuxtLink>. *</label>
+                <div v-if="errors.consent" class="invalid-feedback">{{ errors.consent[0] }}</div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block-mobile" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send my details' }}</button>
+            </form>
+          </div></div>
+        </div>
       </div>
     </div></section>
 
-    <section class="section"><div class="container prose">
-      <h2>Common questions</h2>
-      <details v-for="f in faqs" :key="f.q"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    <section class="section"><div class="container" style="max-width: 820px">
+      <h2 class="mb-4">Common questions</h2>
+      <BsAccordion :items="faqs.map(f => ({ question: f.q, answer: f.a }))" />
     </div></section>
   </div>
 </template>
-
-<style scoped>
-.steps { list-style: none; padding: 0; margin: 0; }
-.steps strong { font-size: 1.6rem; }
-.steps h3 { margin: .3rem 0; }
-.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
-.formbox { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.error { color: #b3261e; font-size: .85rem; }
-details { border-bottom: 1px solid var(--line); padding: 14px 0; }
-summary { font-weight: 600; cursor: pointer; }
-details p { margin: 10px 0 0; color: var(--muted); }
-@media (max-width: 800px) { .two, .row { grid-template-columns: 1fr; gap: 0 14px; } }
-</style>

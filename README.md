@@ -112,7 +112,7 @@ JoyWo as visitors see it at http://localhost:3000, and the dashboard at http://l
 
 Staff can add pages, news, programmes and stories, build pages from blocks (Hero, Numbers, Text and image, Cards, Video, Gallery, FAQ, Call to action, Latest news, Programmes list), change the menu and keep drafts hidden. **[Staff guide with screenshots](docs/STAFF-GUIDE.md)**.
 
-For developers: blocks are Vue components in `base/app/components/content/`. Each describes its editor fields with `defineStudioMeta()`; add a new block's name to `studio.editor.components.include` in `base/nuxt.config.ts` so it appears in the editor.
+For developers: styling is **Bootstrap 5** (`bootstrap` package, loaded in `base/nuxt.config.ts`), with a small theme in `base/app/assets/main.css` that feeds each site's colours (from its `app.config.ts`) into Bootstrap's variables, so `btn-primary`, `bg-primary`, links and focus rings follow the site's brand. Use Bootstrap classes (`container`, `row`/`col-*`, `card`, `btn`, `form-control`…) for new pages and blocks; menus, accordions and modals are driven by Vue, so no Bootstrap JavaScript is loaded. Blocks are Vue components in `base/app/components/content/`. Each describes its editor fields with `defineStudioMeta()`; add a new block's name to `studio.editor.components.include` in `base/nuxt.config.ts` so it appears in the editor.
 
 ## Where content lives (per site)
 

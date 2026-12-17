@@ -3,19 +3,15 @@ defineProps<{ p: { stem: string, title: string, shortTitle: string, category: st
 </script>
 
 <template>
-  <article class="card">
-    <NuxtLink v-if="p.image" :to="`/projects/${slugOf(p)}`" class="stretch">
-      <img :src="p.image" :alt="p.shortTitle" loading="lazy" width="640" height="400">
-    </NuxtLink>
-    <div class="card-body">
+  <article class="card h-100 position-relative">
+    <img v-if="p.image" :src="p.image" :alt="p.shortTitle" class="card-img-top" loading="lazy" width="640" height="400">
+    <div class="card-body d-flex flex-column gap-2">
       <span class="tag">{{ p.category }}</span>
-      <h3><NuxtLink :to="`/projects/${slugOf(p)}`" class="stretch">{{ p.shortTitle }}</NuxtLink></h3>
-      <p>{{ p.summary }}</p>
-      <NuxtLink :to="`/projects/${slugOf(p)}`" class="more">Read more →</NuxtLink>
+      <h3 class="card-title mb-0">
+        <NuxtLink :to="`/projects/${slugOf(p)}`" class="stretched-link">{{ p.shortTitle }}</NuxtLink>
+      </h3>
+      <p class="card-text mb-0">{{ p.summary }}</p>
+      <span class="mt-auto pt-2 fw-semibold link-primary">Read more →</span>
     </div>
   </article>
 </template>
-
-<style scoped>
-.more { margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none; }
-</style>

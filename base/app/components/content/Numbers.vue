@@ -15,16 +15,12 @@ defineStudioMeta<typeof props>({
 <template>
   <section class="block section">
     <div class="container">
-      <h2 v-if="heading">{{ heading }}</h2>
-      <div class="grid grid-4 nums">
-        <div v-for="(it, i) in items || []" :key="i" class="stat"><strong>{{ it.value }}</strong><span>{{ it.label }}</span></div>
+      <h2 v-if="heading" class="mb-4">{{ heading }}</h2>
+      <div class="row row-cols-2 row-cols-lg-4 g-3">
+        <div v-for="(it, i) in items || []" :key="i" class="col">
+          <div class="stat"><strong>{{ it.value }}</strong><span>{{ it.label }}</span></div>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.nums { margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
-.stat strong { display: block; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--brand-dark); line-height: 1.2; }
-.stat span { color: var(--muted); }
-</style>
