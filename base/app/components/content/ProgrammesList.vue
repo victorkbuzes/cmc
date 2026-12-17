@@ -19,8 +19,10 @@ const { data: list } = await useAsyncData(`block-programmes-${props.category || 
 <template>
   <section v-if="list?.length" class="block section">
     <div class="container">
-      <h2 v-if="heading">{{ heading }}</h2>
-      <p v-if="text" class="lead">{{ text }}</p>
+      <div v-if="heading || text" class="section-header">
+        <h2 v-if="heading">{{ heading }}</h2>
+        <p v-if="text" class="lead">{{ text }}</p>
+      </div>
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
         <div v-for="p in list" :key="p.stem" class="col"><ProgrammeCard :p="p" /></div>
       </div>

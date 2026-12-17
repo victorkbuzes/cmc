@@ -3,7 +3,8 @@ export default defineAppConfig({
     name: 'Joyful Women Organization',
     logo: '/joywo/logo.png',
     favicon: '/joywo/favicon.png',
-    colors: { brand: '#e2622d', brandDark: '#b8461a', brandSoft: '#fdf0ea', accent: '#2f7d32', accentSoft: '#eaf4ea' },
+    // Same colours as joywo.org
+    colors: { brand: '#f05c2a', brandBright: '#ff7847', brandDark: '#bf3c12', brandSoft: '#fff4ee', accent: '#0f8746', accentSoft: '#eaf6ef' },
     cta: { label: 'Join JoyWo', to: '/how-to-join' },
     labels: { programmes: 'Programmes', stories: 'Member stories', news: 'News and events' },
     nav: [

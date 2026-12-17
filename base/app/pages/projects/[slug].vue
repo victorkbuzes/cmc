@@ -31,12 +31,12 @@ useSeoMeta({
 
 <template>
   <article v-if="p">
-    <section class="bg-brand-soft pt-4 pb-5">
+    <section class="page-hero text-start pt-4 pb-5">
       <div class="container">
         <nav aria-label="Breadcrumb">
           <ol class="breadcrumb small mb-3">
-            <li class="breadcrumb-item"><NuxtLink to="/" class="link-secondary">Home</NuxtLink></li>
-            <li class="breadcrumb-item"><NuxtLink to="/projects" class="link-secondary">{{ site.labels.programmes }}</NuxtLink></li>
+            <li class="breadcrumb-item"><NuxtLink to="/">Home</NuxtLink></li>
+            <li class="breadcrumb-item"><NuxtLink to="/projects">{{ site.labels.programmes }}</NuxtLink></li>
           </ol>
         </nav>
         <div class="row g-4 g-lg-5 align-items-center">
@@ -44,10 +44,10 @@ useSeoMeta({
             <span class="tag mb-2">{{ p.category }}</span>
             <h1>{{ p.title }}</h1>
             <p class="lead">{{ p.summary }}</p>
-            <p v-if="p.date" class="fw-medium text-primary-emphasis mb-0">{{ p.date }}</p>
+            <p v-if="p.date" class="fw-semibold mb-0">{{ p.date }}</p>
           </div>
           <div v-if="p.image" class="col-lg-6">
-            <img :src="p.image" :alt="p.title" class="ratio-3x2 rounded-4" width="720" height="480">
+            <img :src="p.image" :alt="p.title" class="ratio-3x2 rounded-4 shadow-lg" width="720" height="480">
           </div>
         </div>
       </div>
@@ -55,7 +55,7 @@ useSeoMeta({
 
     <section v-if="p.stats?.length" class="container stats">
       <div class="row row-cols-2 row-cols-lg-4 g-3">
-        <div v-for="st in p.stats" :key="st.label" class="col"><div class="stat bg-white border"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
+        <div v-for="st in p.stats" :key="st.label" class="col"><div class="stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
       </div>
     </section>
 
@@ -87,7 +87,7 @@ useSeoMeta({
 
         <aside class="col-lg-4 d-flex flex-column gap-3 small">
           <div class="card"><div class="card-body">
-            <h3>How to benefit</h3>
+            <h3 class="h5">How to benefit</h3>
             <p><strong>Who can join:</strong> {{ p.eligibility }}</p>
             <p><strong>How to apply:</strong> {{ p.howToApply }}</p>
             <NuxtLink :to="site.cta.to" class="btn btn-primary">{{ site.cta.label }}</NuxtLink>

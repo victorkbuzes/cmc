@@ -13,7 +13,7 @@ useHead({
   ],
   meta: pub.isStaging ? [{ name: 'robots', content: 'noindex, nofollow' }] : [],
   // Each site's colours, fed into Bootstrap's variables (bg-primary, links, buttons…)
-  style: [{ textContent: `html:root{--brand:${c.brand};--brand-dark:${c.brandDark};--brand-soft:${c.brandSoft};--green:${c.accent};--green-soft:${c.accentSoft};`
+  style: [{ textContent: `html:root{--brand:${c.brand};--brand-bright:${(c as { brandBright?: string }).brandBright || c.brand};--brand-dark:${c.brandDark};--brand-soft:${c.brandSoft};--green:${c.accent};--green-soft:${c.accentSoft};`
     + `--bs-primary:${c.brand};--bs-primary-rgb:${rgb(c.brand)};--bs-link-color:${c.brandDark};--bs-link-color-rgb:${rgb(c.brandDark)};`
     + `--bs-link-hover-color:${c.brand};--bs-link-hover-color-rgb:${rgb(c.brand)};--bs-primary-bg-subtle:${c.brandSoft};--bs-primary-text-emphasis:${c.brandDark};`
     + `--bs-success:${c.accent};--bs-success-rgb:${rgb(c.accent)};--bs-success-bg-subtle:${c.accentSoft}}` }],
@@ -23,7 +23,7 @@ useSeoMeta({ ogSiteName: site.name, twitterCard: 'summary_large_image' })
 
 <template>
   <div>
-    <div v-if="pub.isStaging" class="alert alert-warning rounded-0 border-0 text-center py-2 mb-0 small fw-medium">
+    <div v-if="pub.isStaging" class="alert alert-warning rounded-0 border-0 text-center py-2 mb-0 small fw-semibold">
       Staging site for review. Changes here are not live yet.
     </div>
     <SiteHeader />

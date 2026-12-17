@@ -24,6 +24,6 @@ const uid = useId()
 </template>
 
 <style scoped>
-.accordion { --bs-accordion-active-bg: var(--brand-soft); --bs-accordion-active-color: var(--brand-dark); --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .18); --bs-accordion-border-radius: var(--radius); --bs-accordion-inner-border-radius: calc(var(--radius) - 1px); }
-.accordion-button { font-weight: 600; font-size: 1rem; }
+.accordion-button { font-weight: 700; font-size: 1rem; color: var(--ink); }
+.accordion-button:not(.collapsed) { color: var(--brand-dark); }
 </style>

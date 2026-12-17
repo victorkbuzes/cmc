@@ -64,18 +64,18 @@ const faqs = [
         </div>
 
         <div class="col-lg-7">
-          <div class="card"><div class="card-body p-4">
+          <div class="form-card">
             <div v-if="state === 'done'" class="alert alert-success mb-0" role="status">
               <strong>Thank you, {{ form.fullName.split(' ')[0] }}.</strong> We have received your details and will call you on {{ form.phone }}.
             </div>
             <form v-else novalidate @submit.prevent="submit">
               <div v-if="state === 'error'" class="alert alert-danger" role="alert">{{ errorMsg }}</div>
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="fullName" class="form-label">Full name *</label>
                 <input id="fullName" v-model="form.fullName" class="form-control" :class="{ 'is-invalid': errors.fullName }" autocomplete="name" required>
                 <div v-if="errors.fullName" class="invalid-feedback">{{ errors.fullName[0] }}</div>
               </div>
-              <div class="row g-3 mb-3">
+              <div class="row g-3 mb-4">
                 <div class="col-md-6">
                   <label for="phone" class="form-label">Phone number *</label>
                   <input id="phone" v-model="form.phone" type="tel" inputmode="tel" class="form-control" :class="{ 'is-invalid': errors.phone }" placeholder="0712 345 678" autocomplete="tel" required>
@@ -87,7 +87,7 @@ const faqs = [
                   <div v-if="errors.email" class="invalid-feedback">{{ errors.email[0] }}</div>
                 </div>
               </div>
-              <div class="row g-3 mb-3">
+              <div class="row g-3 mb-4">
                 <div class="col-md-6">
                   <label for="county" class="form-label">County *</label>
                   <select id="county" v-model="form.county" class="form-select" :class="{ 'is-invalid': errors.county }" required><option value="" disabled>Choose your county</option><option v-for="c in COUNTIES" :key="c">{{ c }}</option></select>
@@ -99,7 +99,7 @@ const faqs = [
                   <div v-if="errors.subCounty" class="invalid-feedback">{{ errors.subCounty[0] }}</div>
                 </div>
               </div>
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="interest" class="form-label">I want to *</label>
                 <select id="interest" v-model="form.interest" class="form-select"><option v-for="(l, k) in INTEREST_LABELS" :key="k" :value="k">{{ l }}</option></select>
               </div>
@@ -110,22 +110,22 @@ const faqs = [
                   <select id="memberCount" v-model="form.memberCount" class="form-select"><option value="15-20">15–20 (recommended)</option><option value="10-14">10–14</option><option value="21-30">21–30</option><option value="30+">More than 30</option></select>
                 </div>
               </div>
-              <div class="mb-3"><label for="message" class="form-label">Anything else?</label><textarea id="message" v-model="form.message" rows="3" class="form-control" /></div>
+              <div class="mb-4"><label for="message" class="form-label">Anything else?</label><textarea id="message" v-model="form.message" rows="3" class="form-control" /></div>
               <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" v-model="form.website" tabindex="-1" autocomplete="off"></div>
               <div class="form-check mb-3">
                 <input id="consent" v-model="form.consent" type="checkbox" class="form-check-input" :class="{ 'is-invalid': errors.consent }">
                 <label for="consent" class="form-check-label small">I agree that Joyful Women may contact me about joining, and store my details as described in the <NuxtLink to="/privacy">privacy policy</NuxtLink>. *</label>
                 <div v-if="errors.consent" class="invalid-feedback">{{ errors.consent[0] }}</div>
               </div>
-              <button type="submit" class="btn btn-primary btn-block-mobile" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send my details' }}</button>
+              <button type="submit" class="btn btn-primary btn-lg w-100" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send my details' }}</button>
             </form>
-          </div></div>
+          </div>
         </div>
       </div>
     </div></section>
 
     <section class="section"><div class="container" style="max-width: 820px">
-      <h2 class="mb-4">Common questions</h2>
+      <div class="section-header"><h2>Common questions</h2></div>
       <BsAccordion :items="faqs.map(f => ({ question: f.q, answer: f.a }))" />
     </div></section>
   </div>
