@@ -2,6 +2,7 @@
 title: Home
 banner: false
 description: Joyful Women Organization convenes communities of women across Kenya through Table Banking, bringing groups and chamas together to pool resources, build financial discipline and secure a prosperous future.
+inMenu: false
 published: true
 ---
 

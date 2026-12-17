@@ -53,7 +53,9 @@ You can also open a page in the preview on the right, and the editor follows you
    - **Show title banner**: turn it off when the page starts with a **Hero** block.
    - **Show on website**: turn it off while you are still working on the page. Staff can still see it on the staging copy, with a yellow "Draft" notice; visitors to the live site cannot.
 
-5. To put the page in the menu, add it in **Settings → Menu** (step 6).
+5. To put the page in the top menu, turn on **Show in menu** in Page Settings. It appears just before
+   the last link (usually Contact); set **Position in menu** to move it (1 = first) and **Menu text** to
+   shorten its name. You can also edit the whole menu in **Settings → Menu**.
 
 **Every page is in the Pages folder**: Home (`index`), About, Programmes (`projects`), News, Stories,
 Contact, How to join and Privacy. Open any page in the preview and the editor shows **Page Settings**
