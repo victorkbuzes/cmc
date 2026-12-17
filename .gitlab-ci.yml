@@ -9,6 +9,12 @@
 #                                                            main is merged into every staging branch
 #   change in dashboard/ on main                           → only the dashboard is rebuilt
 #   "Run pipeline" by hand in GitLab                       → everything on that branch is built (first deploy)
+#   merge request into main                                → checks only (no deploy), for the apps it changes
+#
+# Every build is preceded by a CHECK of that app (scripts/check.mjs): type check, build, then the app is
+# started and tested like a visitor (every page in the sitemap loads, unknown pages are 404, the live
+# build has no editor, forms reject bad input, the dashboard refuses visitors who aren't logged in).
+# If a check fails, that app is not built or deployed and the version already running stays live.
 #
 # Images: $CI_REGISTRY_IMAGE/<app>:staging | :live, plus :<target>-<commit> for rollback.
 #
@@ -20,12 +26,29 @@
 #                                  branches after shared-code changes
 # Protect "main" and "staging-*" so these variables reach the jobs.
 
-stages: [build, deploy, sync]
+stages: [check, build, deploy, sync]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH =~ /^staging-/
 
 variables:
   STUDIO_REPOSITORY_PROVIDER: gitlab
   STUDIO_REPOSITORY_OWNER: $CI_PROJECT_NAMESPACE
   STUDIO_REPOSITORY_REPO: $CI_PROJECT_NAME
+
+.check:
+  stage: check
+  image: node:22-bookworm
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  before_script:
+    - npm ci --cache .npm --prefer-offline --no-audit --no-fund
+  script:
+    - node scripts/check.mjs "$APP" "$TARGET"
 
 .build:
   stage: build
@@ -69,8 +92,25 @@ variables:
       && docker image prune -f"
 
 # ── Staging: each site from its own branch
+check_staging_joywo:
+  extends: .check
+  variables: { APP: joywo, TARGET: staging }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging-joywo" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "staging-joywo"
+      changes:
+        - joywo/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+
 build_staging_joywo:
   extends: .build
+  needs: [check_staging_joywo]
   variables: { APP: joywo, TARGET: staging, ENABLE_EDITOR: 'true' }
   rules:
     - if: $CI_COMMIT_BRANCH == "staging-joywo" && $CI_PIPELINE_SOURCE == "web"
@@ -83,6 +123,7 @@ build_staging_joywo:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_staging_joywo:
   extends: .deploy
@@ -101,9 +142,27 @@ deploy_staging_joywo:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+
+check_staging_site_2:
+  extends: .check
+  variables: { APP: site-2, TARGET: staging }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging-site-2" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "staging-site-2"
+      changes:
+        - site-2/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
 
 build_staging_site_2:
   extends: .build
+  needs: [check_staging_site_2]
   variables: { APP: site-2, TARGET: staging, ENABLE_EDITOR: 'true' }
   rules:
     - if: $CI_COMMIT_BRANCH == "staging-site-2" && $CI_PIPELINE_SOURCE == "web"
@@ -116,6 +175,7 @@ build_staging_site_2:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_staging_site_2:
   extends: .deploy
@@ -134,9 +194,27 @@ deploy_staging_site_2:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+
+check_staging_site_3:
+  extends: .check
+  variables: { APP: site-3, TARGET: staging }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging-site-3" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "staging-site-3"
+      changes:
+        - site-3/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
 
 build_staging_site_3:
   extends: .build
+  needs: [check_staging_site_3]
   variables: { APP: site-3, TARGET: staging, ENABLE_EDITOR: 'true' }
   rules:
     - if: $CI_COMMIT_BRANCH == "staging-site-3" && $CI_PIPELINE_SOURCE == "web"
@@ -149,6 +227,7 @@ build_staging_site_3:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_staging_site_3:
   extends: .deploy
@@ -167,10 +246,38 @@ deploy_staging_site_3:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 # ── Live: each site from main, only when its files (or shared code) changed
+check_live_joywo:
+  extends: .check
+  variables: { APP: joywo, TARGET: live }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - joywo/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+      changes:
+        - joywo/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+
 build_live_joywo:
   extends: .build
+  needs: [check_live_joywo]
   variables: { APP: joywo, TARGET: live, ENABLE_EDITOR: 'false' }
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
@@ -183,6 +290,7 @@ build_live_joywo:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_live_joywo:
   extends: .deploy
@@ -201,9 +309,37 @@ deploy_live_joywo:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+
+check_live_site_2:
+  extends: .check
+  variables: { APP: site-2, TARGET: live }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - site-2/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+      changes:
+        - site-2/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
 
 build_live_site_2:
   extends: .build
+  needs: [check_live_site_2]
   variables: { APP: site-2, TARGET: live, ENABLE_EDITOR: 'false' }
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
@@ -216,6 +352,7 @@ build_live_site_2:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_live_site_2:
   extends: .deploy
@@ -234,9 +371,37 @@ deploy_live_site_2:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+
+check_live_site_3:
+  extends: .check
+  variables: { APP: site-3, TARGET: live }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - site-3/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+      changes:
+        - site-3/**/*
+        - base/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
 
 build_live_site_3:
   extends: .build
+  needs: [check_live_site_3]
   variables: { APP: site-3, TARGET: live, ENABLE_EDITOR: 'false' }
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
@@ -249,6 +414,7 @@ build_live_site_3:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_live_site_3:
   extends: .deploy
@@ -267,9 +433,35 @@ deploy_live_site_3:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+
+check_live_dashboard:
+  extends: .check
+  variables: { APP: dashboard, TARGET: live }
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - dashboard/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+      changes:
+        - dashboard/**/*
+        - core/**/*
+        - package.json
+        - package-lock.json
+        - Dockerfile
+        - .dockerignore
+        - scripts/check.mjs
 
 build_live_dashboard:
   extends: .build
+  needs: [check_live_dashboard]
   variables: { APP: dashboard, TARGET: live, ENABLE_EDITOR: 'false' }
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "web"
@@ -281,6 +473,7 @@ build_live_dashboard:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 deploy_live_dashboard:
   extends: .deploy
@@ -298,6 +491,7 @@ deploy_live_dashboard:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
 
 # ── After a shared-code change on main, bring every site's staging branch up to date
 # (which then rebuilds each staging copy with the new shared code).
@@ -313,6 +507,8 @@ sync_staging_branches:
         - package-lock.json
         - Dockerfile
         - .dockerignore
+        - scripts/check.mjs
+  # runs only after every check, build and deploy in this pipeline succeeded
   script:
     - apk add --no-cache git
     - git config --global user.name "Website pipeline"

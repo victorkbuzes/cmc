@@ -30,4 +30,7 @@ const submissionSchema = new mongoose.Schema({
   ip: String,
 }, { timestamps: true })
 
-export const Submission = mongoose.models.Submission || mongoose.model('Submission', submissionSchema)
+type SubmissionDoc = mongoose.InferSchemaType<typeof submissionSchema>
+
+export const Submission: mongoose.Model<SubmissionDoc> =
+  (mongoose.models.Submission as mongoose.Model<SubmissionDoc> | undefined) || mongoose.model<SubmissionDoc>('Submission', submissionSchema)

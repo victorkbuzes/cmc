@@ -8,3 +8,4 @@ dist
 */.nuxt
 */.output
 */.data
+.gitlab-ci-local

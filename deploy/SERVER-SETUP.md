@@ -133,7 +133,7 @@ From then on each site is independent:
 - **Publish to live** on JoyWo's card → **build_live_joywo** → **deploy_live_joywo**. Only joywo.org restarts.
 - Site 2 and Site 3 work the same way, with their own jobs.
 
-Follow each run in GitLab → **Build → Pipelines**. If a build fails, nothing is deployed and the current version keeps running.
+Follow each run in GitLab → **Build → Pipelines**. Each app goes **check → build → deploy**. If its check or build fails, that app isn't deployed and the current version keeps running. Click the failed job to see exactly which check failed (for example `✗ Every page in the sitemap loads (8/9): /about → 404`).
 
 ### Adding a website later
 Add it to `SITES` in `scripts/generate-ci.py` and run `python3 scripts/generate-ci.py`. Then add its containers to `deploy/docker-compose.yml`, its entry to `dashboard/sites.default.json`, and its Nginx blocks.

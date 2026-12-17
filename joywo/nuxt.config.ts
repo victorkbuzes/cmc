@@ -9,8 +9,6 @@ export default defineNuxtConfig({
     },
   },
 
-  // Studio edits only this folder of the repository
-  studio: { repository: { rootDir: 'joywo' } },
 
   routeRules: {
     // Old addresses from the previous joywo.org
