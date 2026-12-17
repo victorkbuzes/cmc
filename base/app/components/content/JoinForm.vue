@@ -1,9 +1,17 @@
 <script setup lang="ts">
-const { data: s } = await useSettings()
-useSeoMeta({
-  title: 'How to join',
-  description: 'Form or join a Joyful Women table banking group of 15–20 women. Register your interest and a field officer in your county will contact you.',
+// Page block: the "register your interest" join form (entries go to the dashboard inbox).
+const props = withDefaults(defineProps<{ label?: string, heading?: string, text?: string, showPhone?: boolean, anchor?: string }>(), { showPhone: true, anchor: 'register' })
+defineStudioMeta<typeof props>({
+  props: {
+    label: { label: 'Small green label (optional)' },
+    heading: { label: 'Heading' },
+    text: { label: 'Text beside the form', input: 'textarea' },
+    showPhone: { label: 'Show "Prefer to talk? Call …" with the office phone' },
+    anchor: { label: 'Link name', description: 'Default register → /how-to-join#register' },
+  },
 })
+
+const { data: s } = await useSettings()
 
 const form = reactive({ fullName: '', phone: '', email: '', county: '', subCounty: '', interest: 'new-group', groupName: '', memberCount: '15-20', message: '', consent: false, website: '' })
 const errors = ref<Record<string, string[] | undefined>>({})
@@ -26,41 +34,16 @@ async function submit() {
   }
 }
 
-const steps = [
-  { t: 'Gather 15–20 women', d: 'Trustworthy women in your neighbourhood, church or community, committed to saving every month.' },
-  { t: 'Register your interest', d: 'Fill in the form below or call our office. We pass your details to the coordinator in your county.' },
-  { t: 'Training', d: 'A Joyful Women field officer visits your group to train you on table banking rules, leadership and bookkeeping.' },
-  { t: 'Launch your table', d: 'Adopt the Joyful Women constitution, elect officials and start saving, lending and earning dividends.' },
-]
-const faqs = [
-  { q: 'How many members are needed to start a group?', a: 'A standard Joyful Women table banking group has 15 to 20 women living in the same area. This size keeps trust high and meetings manageable.' },
-  { q: 'Can an existing chama join?', a: 'Yes. Existing self-help groups and chamas can affiliate with Joyful Women to adopt the table banking model, get training and take part in programmes such as clean cooking and kitchen gardens.' },
-  { q: 'How are loans given out?', a: 'At each monthly meeting, members place their savings, repayments and interest on the table. The money is lent out immediately as short- or long-term loans, based on the priorities the group agrees.' },
-  { q: 'Does it cost anything to join?', a: 'Registering your interest is free. Your group agrees its own savings and contribution amounts in its constitution.' },
-]
 </script>
 
 <template>
-  <div>
-    <section class="page-hero"><div class="container">
-      <span class="eyebrow">Start your journey</span>
-      <h1>How to join Joyful Women</h1>
-      <p class="lead">Whether you are forming a new table or bringing an existing chama, joining is simple.</p>
-    </div></section>
-
-    <section class="section"><div class="container">
-      <ol class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-0">
-        <li v-for="(st, i) in steps" :key="st.t" class="col"><div class="stat"><strong>{{ i + 1 }}</strong><h3 class="my-1">{{ st.t }}</h3><span>{{ st.d }}</span></div></li>
-      </ol>
-    </div></section>
-
-    <section id="register" class="section bg-alt"><div class="container">
+    <section :id="anchor || undefined" class="block section bg-alt"><div class="container">
       <div class="row g-4 g-lg-5 align-items-start">
         <div class="col-lg-5">
-          <span class="eyebrow">Expression of interest</span>
-          <h2>Register your interest</h2>
-          <p>A Joyful Women representative from your county will call you to guide your group.</p>
-          <p v-if="s">Prefer to talk? Call <a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a>, {{ s.officeHours }}.</p>
+          <span v-if="label" class="eyebrow">{{ label }}</span>
+          <h2 v-if="heading">{{ heading }}</h2>
+          <p v-if="text">{{ text }}</p>
+          <p v-if="s && showPhone">Prefer to talk? Call <a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a>, {{ s.officeHours }}.</p>
         </div>
 
         <div class="col-lg-7">
@@ -123,10 +106,4 @@ const faqs = [
         </div>
       </div>
     </div></section>
-
-    <section class="section"><div class="container" style="max-width: 820px">
-      <div class="section-header"><h2>Common questions</h2></div>
-      <BsAccordion :items="faqs.map(f => ({ question: f.q, answer: f.a }))" />
-    </div></section>
-  </div>
 </template>

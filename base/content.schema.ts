@@ -51,20 +51,18 @@ export default defineContentConfig({
       type: 'data',
       source: 'programmes/*.yml',
       schema: z.object({
-        slug: property(z.string()).editor({ hidden: true }).default(''), // old field; the web address is now the file name
-        aliases: property(z.array(z.string())).editor({ hidden: true }).default([]), // old web addresses that redirect here
-        order: property(z.number()).editor({ label: 'Order on Programmes page' }).default(99),
+        // Fields in the same order as the programme page, top to bottom
         published: property(z.boolean()).editor({ label: 'Show on website', description: 'Leave off while drafting' }).default(false),
-        title: z.string().default(''),
-        shortTitle: z.string().default(''),
-        category: z.string().default(''),
-        image: image('Cover photo').default(''),
-        date: property(z.string()).editor({ label: 'Period', description: 'e.g. July 2025 – June 2026' }).default(''),
+        order: property(z.number()).editor({ label: 'Order on Programmes page' }).default(99),
+        category: property(z.string()).editor({ label: 'Category (green label)', description: 'e.g. Environment & health' }).default(''),
+        title: property(z.string()).editor({ label: 'Title' }).default(''),
+        shortTitle: property(z.string()).editor({ label: 'Short title', description: 'Used on cards, the menu and the footer' }).default(''),
         summary: longText('Summary', 'One or two sentences, shown on cards and Google').default(''),
-        stats: z.array(stat).default([]),
-        sdgs: z.array(z.object({ code: z.string(), name: z.string() })).default([]),
+        date: property(z.string()).editor({ label: 'Period', description: 'e.g. July 2025 – June 2026' }).default(''),
+        image: image('Cover photo').default(''),
+        stats: property(z.array(stat)).editor({ label: 'Numbers (under the banner)' }).default([]),
         overview: longText('Overview').default(''),
-        objectives: z.array(z.string()).default([]),
+        objectives: property(z.array(z.string())).editor({ label: 'What the programme does (list)' }).default([]),
         methodology: longText('How it works').default(''),
         impact: longText('Results').default(''),
         story: z.object({
@@ -74,10 +72,13 @@ export default defineContentConfig({
           text: longText('Story text'),
         }).optional(),
         video: property(z.string()).editor({ label: 'YouTube ID (optional)' }).optional(),
-        eligibility: z.string().default(''),
-        howToApply: z.string().default(''),
-        partners: z.array(z.string()).default([]),
         gallery: z.array(image('Gallery photo')).default([]),
+        eligibility: property(z.string()).editor({ label: 'Who can join' }).default(''),
+        howToApply: property(z.string()).editor({ label: 'How to apply' }).default(''),
+        partners: property(z.array(z.string())).editor({ label: 'Partners' }).default([]),
+        sdgs: property(z.array(z.object({ code: z.string(), name: z.string() }))).editor({ label: 'Sustainable Development Goals' }).default([]),
+        slug: property(z.string()).editor({ hidden: true }).default(''), // old field; the web address is now the file name
+        aliases: property(z.array(z.string())).editor({ hidden: true }).default([]), // old web addresses that redirect here
       }),
     }),
 

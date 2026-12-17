@@ -6,6 +6,7 @@
 // Exits with an error if anything fails, which stops the pipeline before building images.
 import { spawn, spawnSync } from 'node:child_process'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { readdirSync, readFileSync } from 'node:fs'
 
 const app = process.argv[2]
 const target = process.argv[3] || 'live'
@@ -102,6 +103,21 @@ try {
     // Pages built from blocks; drafts ("Show on website" off) only on staging
     const about = await get('/about')
     ok(about.status === 200 && (await about.text()).includes('page-body'), 'Editor pages load (/about)')
+    // Every page made in the editor (content/pages) loads; drafts only on staging
+    const pageFiles = readdirSync(`${app}/content/pages`).filter(f => f.endsWith('.md'))
+    const pageProblems = []
+    for (const f of pageFiles) {
+      const draftPage = /^published:\s*false\s*$/m.test(readFileSync(`${app}/content/pages/${f}`, 'utf8').split('\n---')[0])
+      const path = f === 'index.md' ? '/' : '/' + f.replace(/\.md$/, '')
+      const want = draftPage && target === 'live' ? 404 : 200
+      const r = await get(path)
+      if (r.status !== want) pageProblems.push(`${path} → ${r.status} (expected ${want})`)
+    }
+    ok(!pageProblems.length, `Every editor page loads (${pageFiles.length} pages)`, pageProblems.join(', '))
+    const contactHtml = await (await get('/contact')).text()
+    ok(contactHtml.includes('id="c-name"'), 'Contact page has its form')
+    if (pageFiles.includes('how-to-join.md')) ok((await (await get('/how-to-join')).text()).includes('id="fullName"'), 'How to join page has its form')
+
     const draft = await get('/example-page')
     if (target === 'live') ok(draft.status === 404, 'Draft pages are hidden on the live site')
     else if (draft.status === 200) {
