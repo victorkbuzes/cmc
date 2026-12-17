@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
   const menu = settings?.menu?.length ? settings.menu : (site.nav || [])
   const own = [...menu.map((l: { to: string }) => l.to), site.cta.to].filter(to => to.startsWith('/') && !to.startsWith('//'))
   // Pages made in the editor (drafts are left out)
-  const editorPages = pages.filter(p => p.published !== false).map(p => p.path)
+  const editorPages = pages.filter(p => p.published !== false && p.path !== '/home').map(p => p.path)
   const urls = [...new Set([
     '/', '/projects', '/news', '/stories', '/contact', ...editorPages, ...own,
     ...programmes.map(p => `/projects/${p.stem.split('/').pop()}`),

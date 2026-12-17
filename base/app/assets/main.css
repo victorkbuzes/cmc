@@ -204,3 +204,6 @@ textarea.form-control { min-height: 120px; resize: vertical; }
   --bs-accordion-active-bg: var(--brand-soft); --bs-accordion-active-color: var(--brand-dark);
   --bs-accordion-btn-focus-box-shadow: 0 0 0 4px var(--glow);
 }
+
+/* Extra homepage sections (Pages → home): plain text in a readable column */
+.home-blocks > :not(.block) { width: min(72ch, 100% - 32px); margin-inline: auto; }

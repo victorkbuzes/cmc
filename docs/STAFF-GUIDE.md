@@ -12,6 +12,7 @@ Nothing reaches the live website until a publisher clicks **Publish to live** on
 | Add a programme or a video story | Open the folder → **⋯** next to a similar one → **Duplicate** |
 | Add a section to a page (photos, video, cards…) | Type **/** on an empty line |
 | Change the menu, phone number, homepage text | **Settings** |
+| Change the homepage's Table Banking, video, benefits and Patron sections | **Pages → home** (built from blocks) |
 | Hide something while I work on it | Turn off **Show on website** |
 | Upload photos | **Media** tab at the top |
 
@@ -54,6 +55,13 @@ You can also open a page in the preview on the right, and the editor follows you
 
 5. To put the page in the menu, add it in **Settings → Menu** (step 6).
 
+The homepage's middle sections (What is Table Banking, the video, the benefits and the Patron's
+message) are the page **home** in the Pages folder: edit, add, remove or reorder its blocks like any page.
+The hero, the numbers, the programmes, stories, news and Find us are in **Settings → Homepage**.
+
+Link names: blocks such as Timeline and Quote have a "Link name" (e.g. `journey`) so a button can point
+straight to them, e.g. `/about#journey`.
+
 Tip: open **Example page (every block)** in the Pages folder to see every block in use.
 It is a draft, so it never shows on the live site.
 
@@ -77,6 +85,10 @@ To add a section, go to an empty line and type **/**. A menu opens; keep typing 
 | **Call To Action** | Coloured band with a heading and a button (e.g. "Join JoyWo") |
 | **Latest News** | The newest news posts, filled in automatically |
 | **Programmes List** | Programme cards, filled in automatically |
+| **Steps** | Numbered points 01, 02, 03 (e.g. "What is Table Banking?") |
+| **Timeline** | A history: year, tag, title and text for each milestone |
+| **Quote** | A message from a person (e.g. the Patron): photo, name, role, quote and longer text |
+| **Contact Details** | Address, phone, email and map, taken from Settings |
 
 A new block shows a dashed box saying "fill in its fields" until you do; visitors never see
 an empty block. Click a block's name to fill in its fields. Photo fields have a picker: click the small square

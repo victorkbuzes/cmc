@@ -38,14 +38,22 @@ social:
 homepage:
   heroLabel: Spreading the joy
   heroHeading: Promoting Women Economic Empowerment & Financial Inclusion
-  heroText: 'Joyful Women Organization brings women across Kenya together through Table Banking: pooling
-    savings, building financial discipline and growing businesses, alongside programmes in clean cooking,
-    kitchen gardens, agroforestry and digital skills.'
+  heroText: Joyful Women Organization convenes communities of women across Kenya through the unique model
+    of Table Banking, bringing groups and chamas together to pool resources, build financial discipline
+    and secure a prosperous future.
+  heroButtonText: Join a Table Banking Chama
+  heroPoints:
+  - Founded by H.E. Mama Rachel Ruto
+  - 300,000+ active members
+  - KES 3.9B revolving fund
+  - 44 counties
   heroImage: /joywo/programmes/clean-cooking-week-kilifi-1.jpg
   explainerVideo: M4IqY-1SM9o
-  explainerLabel: How Table Banking works
-  programmesHeading: Beyond table banking
-  programmesText: Practical programmes that improve women's incomes, health and environment.
+  explainerLabel: Watch How It Works
+  programmesLabel: High-impact initiatives
+  programmesHeading: Practical Programmes for Community Resilience
+  programmesText: Beyond table banking, JoyWo implements direct, high-impact projects addressing health,
+    food security, digital inclusion and climate resilience.
   impactHeading: 'Environment & Livelihoods: 2025/2026 in numbers'
   impact:
   - value: 10,000+
@@ -66,10 +74,16 @@ homepage:
   - value: '134'
     label: Kitchen Garden Champions trained
     link: /projects/kitchen-garden-project-food-security-nutrition
-  storiesHeading: Women transforming their households
+  storiesLabel: Impact in action
+  storiesHeading: Our Stories of Transformation
+  storiesText: Real voices of Kenyan women who transformed their households through savings, enterprise
+    and mutual support.
   featuredStories:
   - ZFDzAek-A4E
   - yxcE2es7ypQ
   - EHiYdyUnD-E
   ctaHeading: Bring Table Banking to your community
   ctaText: Gather 15–20 women and register your group. A Joyful Women field officer will train you.
+  findUsHeading: Headquarters & National Presence
+  findUsText: Visit our national head office in Nairobi or connect with Joyful Women field officers in any
+    of Kenya's 44 counties.
