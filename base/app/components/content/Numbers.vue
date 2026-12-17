@@ -13,7 +13,7 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block section">
+  <section v-if="items?.length" class="block section">
     <div class="container">
       <h2 v-if="heading" class="mb-4">{{ heading }}</h2>
       <div class="row row-cols-2 row-cols-lg-4 g-3">
@@ -23,4 +23,5 @@ defineStudioMeta<typeof props>({
       </div>
     </div>
   </section>
+  <BlockEmpty v-else name="Numbers" />
 </template>

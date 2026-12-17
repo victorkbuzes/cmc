@@ -100,3 +100,5 @@ img { max-width: 100%; }
 .page-body > .block:last-child { margin-bottom: calc(-1 * clamp(32px, 5vw, 64px)); }
 /* Two plain blocks in a row share one gap instead of two */
 .page-body > .section:not(.bg-alt) + .section:not(.bg-alt) { padding-top: 0; }
+.page-body.hide-first-h1 > h1:first-child { display: none; }
+.page-body.hide-first-h1 > h1:first-child + :not(.block) { margin-top: clamp(32px, 5vw, 56px); }

@@ -13,10 +13,11 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block section">
+  <section v-if="items?.length" class="block section">
     <div class="container" style="max-width: 820px">
       <h2 v-if="heading" class="mb-4">{{ heading }}</h2>
       <BsAccordion :items="items || []" />
     </div>
   </section>
+  <BlockEmpty v-else name="Faq" />
 </template>

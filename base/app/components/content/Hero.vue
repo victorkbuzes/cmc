@@ -25,7 +25,7 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block b-hero bg-brand-soft py-5">
+  <section v-if="heading" class="block b-hero bg-brand-soft py-5">
     <div class="container py-lg-4">
       <div class="row g-4 g-lg-5 align-items-center">
         <div :class="image ? 'col-lg-6' : 'col-lg-9'">
@@ -43,4 +43,5 @@ defineStudioMeta<typeof props>({
       </div>
     </div>
   </section>
+  <BlockEmpty v-else name="Hero" />
 </template>
