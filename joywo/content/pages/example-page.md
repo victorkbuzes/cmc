@@ -82,6 +82,48 @@ heading: Photos
 ---
 ::
 
+::steps
+---
+label: How it works
+heading: Three simple steps
+items:
+  - title: Gather 15–20 women
+    text: Trustworthy women in your neighbourhood, church or community.
+  - title: Register your interest
+    text: Fill in the form on the How to join page.
+  - title: Launch your table
+    text: A field officer trains you and you start saving together.
+buttonText: How to join
+buttonLink: /how-to-join
+---
+::
+
+::timeline
+---
+label: Our history
+heading: A short timeline
+items:
+  - date: "2009"
+    tag: Founding
+    title: 60 women under a tree
+    text: Joyful Women was born in Eldoret North.
+  - date: Today
+    title: A national movement
+    text: Present in 44 counties.
+---
+::
+
+::quote
+---
+label: A message
+heading: From our Patron
+quote: Women do not lack ability; they often only lack opportunity.
+name: H.E. Mama Rachel Ruto
+role: Patron of Joyful Women Organization
+---
+Longer text from the person can go here.
+::
+
 ::faq
 ---
 items:
@@ -106,4 +148,7 @@ buttonText: Join JoyWo
 heading: Ready to join a table?
 text: Fill in a short form and the team will connect you with a group near you.
 ---
+::
+
+::contact-details{heading="Where to find us" label="Find us"}
 ::

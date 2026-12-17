@@ -2,13 +2,17 @@
 // Page block: a YouTube video. Loads YouTube only when the visitor presses play.
 const props = defineProps<{
   video: string
+  label?: string
   title?: string
+  text?: string
   caption?: string
 }>()
 defineStudioMeta<typeof props>({
   props: {
     video: { label: 'YouTube link or ID', description: 'Paste the YouTube link or the 11 characters after v=' },
+    label: { label: 'Small green label (optional)' },
     title: { label: 'Title' },
+    text: { label: 'Intro text (optional)' },
     caption: { label: 'Caption (optional)' },
   },
 })
@@ -22,7 +26,11 @@ const playing = ref(false)
 <template>
   <section v-if="vid" class="block section">
     <div class="container" style="max-width: 900px">
-      <h2 v-if="title">{{ title }}</h2>
+      <div v-if="label || title || text" class="section-header">
+        <span v-if="label" class="eyebrow">{{ label }}</span>
+        <h2 v-if="title">{{ title }}</h2>
+        <p v-if="text" class="lead">{{ text }}</p>
+      </div>
       <div class="ratio ratio-16x9 rounded-brand overflow-hidden bg-black">
         <iframe
           v-if="playing" :src="`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`" :title="title || 'Video'"

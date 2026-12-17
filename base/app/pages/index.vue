@@ -4,6 +4,8 @@ const { site } = useAppConfig()
 const { data: s } = await useSettings()
 const { data: programmes } = await useAsyncData('home-programmes', () =>
   queryCollection('programmes').where('published', '=', true).order('order', 'ASC').limit(6).all())
+// Extra homepage sections built from blocks in the editor: Pages → home
+const { data: homeBlocks } = await useAsyncData('home-blocks', () => queryCollection('pages').path('/home').first())
 const { data: news } = await useAsyncData('home-news', () =>
   queryCollection('news').order('date', 'DESC').limit(3).all())
 const { data: stories } = await useAsyncData('home-stories', async () => {
@@ -35,9 +37,12 @@ useSeoMeta({
             <h1>{{ s.homepage.heroHeading }}</h1>
             <p class="lead">{{ s.homepage.heroText }}</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
-              <NuxtLink :to="site.cta.to" class="btn btn-light btn-lg btn-block-mobile">{{ site.cta.label }} →</NuxtLink>
+              <NuxtLink :to="site.cta.to" class="btn btn-light btn-lg btn-block-mobile">{{ s.homepage.heroButtonText || site.cta.label }} →</NuxtLink>
               <button v-if="s.homepage.explainerVideo" type="button" class="btn btn-glass btn-lg btn-block-mobile" @click="play(s.homepage.explainerVideo, s.homepage.explainerLabel || 'Video')">▶ {{ s.homepage.explainerLabel || 'Watch the video' }}</button>
             </div>
+            <ul v-if="s.homepage.heroPoints?.length" class="hero-points list-unstyled d-flex flex-wrap gap-2 gap-md-3 mt-4 mb-0">
+              <li v-for="pt in s.homepage.heroPoints" :key="pt">✓ {{ pt }}</li>
+            </ul>
           </div>
           <div class="col-lg-6">
             <img :src="s.homepage.heroImage" :alt="site.name" class="ratio-3x2 rounded-4 shadow-lg" width="720" height="480">
@@ -52,10 +57,12 @@ useSeoMeta({
       </div>
     </section>
 
+    <ContentRenderer v-if="homeBlocks && homeBlocks.published !== false" :value="homeBlocks" class="home-blocks" />
+
     <section v-if="programmes?.length" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">{{ site.labels.programmes }}</span>
+          <span class="eyebrow">{{ s.homepage.programmesLabel || site.labels.programmes }}</span>
           <h2>{{ s.homepage.programmesHeading }}</h2>
           <p v-if="s.homepage.programmesText" class="lead">{{ s.homepage.programmesText }}</p>
         </div>
@@ -83,8 +90,9 @@ useSeoMeta({
     <section v-if="stories?.length" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">{{ site.labels.stories }}</span>
+          <span class="eyebrow">{{ s.homepage.storiesLabel || site.labels.stories }}</span>
           <h2>{{ s.homepage.storiesHeading }}</h2>
+          <p v-if="s.homepage.storiesText" class="lead">{{ s.homepage.storiesText }}</p>
         </div>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
           <div v-for="st in stories" :key="st!.youtubeId" class="col"><StoryCard :s="st!" @play="play" /></div>
@@ -114,6 +122,8 @@ useSeoMeta({
       </div>
     </section>
 
+    <FindUs v-if="s.homepage.findUsHeading" label="Find us" :heading="s.homepage.findUsHeading" :text="s.homepage.findUsText" anchor="find-us" />
+
     <VideoModal :id="video" :title="videoTitle" @close="video = null" />
   </div>
 </template>
@@ -121,6 +131,7 @@ useSeoMeta({
 <style scoped>
 .stats-wrap { margin-top: -28px; position: relative; }
 .impact { transition: transform .15s; }
+.hero-points li { font-size: .85rem; font-weight: 600; color: #fff; background: #ffffff26; border-radius: 9999px; padding: .35rem .85rem; }
 .impact:hover { transform: translateY(-2px); }
 @media (max-width: 991.98px) { .stats-wrap { margin-top: 24px; } }
 </style>
