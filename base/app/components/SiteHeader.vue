@@ -12,7 +12,22 @@ const fallback = site.nav || [
   { to: '/news', label: 'News' },
   { to: '/contact', label: 'Contact' },
 ]
-const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l.label && l.to) : fallback))
+const base = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l.label && l.to) : fallback))
+// Pages with "Show in menu" turned on (Page Settings) are added automatically
+const { data: menuPages } = await useAsyncData('menu-pages', () =>
+  queryCollection('pages').where('inMenu', '=', true).select('path', 'title', 'body', 'menuLabel', 'menuPosition', 'published').all())
+const links = computed(() => {
+  const list = [...base.value]
+  const extra = (menuPages.value || [])
+    .filter(p => p.published !== false && !list.some(l => l.to === p.path))
+    .sort((a, b) => (a.menuPosition ?? 999) - (b.menuPosition ?? 999) || (a.title || '').localeCompare(b.title || ''))
+  for (const p of extra) {
+    const item = { to: p.path, label: p.menuLabel || pageHeading(p) || p.path }
+    const at = p.menuPosition ? Math.min(Math.max(p.menuPosition - 1, 0), list.length) : Math.max(list.length - 1, 0)
+    list.splice(at, 0, item)
+  }
+  return list
+})
 </script>
 
 <template>

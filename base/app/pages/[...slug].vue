@@ -16,11 +16,7 @@ if (!page.value || (page.value.published === false && !previewDrafts))
 // The page heading is the first "# Heading" written in the page (what staff see at the top of the
 // editor); otherwise the title from Page Settings. The editor names new pages "<name> file", so
 // that placeholder title gives way to the heading too.
-const firstHeading = computed(() => {
-  const n = (page.value?.body as { value?: unknown[] } | undefined)?.value?.[0]
-  const text = (x: unknown): string => typeof x === 'string' ? x : Array.isArray(x) ? x.slice(2).map(text).join('') : ''
-  return Array.isArray(n) && n[0] === 'h1' ? text(n).trim() : ''
-})
+const firstHeading = computed(() => firstHeadingOf(page.value?.body))
 const heading = computed(() => firstHeading.value || page.value?.title || '')
 // The editor fills the short description from the first paragraph; don't show the same words twice.
 const bannerText = computed(() => {
