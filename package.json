@@ -19,6 +19,7 @@
     "postinstall": "nuxt prepare joywo && nuxt prepare site-2 && nuxt prepare site-3 && nuxt prepare dashboard"
   },
   "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
     "@nuxt/content": "^3.17.0",
     "better-sqlite3": "^13.2.0",
     "bootstrap": "^5.3.3",

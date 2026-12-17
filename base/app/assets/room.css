@@ -1,0 +1,45 @@
+/* Layout for a page squeezed by the editor panel (see plugins/editor-room.client.ts).
+   html[data-room="md"]: the page has tablet room (768–991px) although the window is wider.
+   html[data-room="sm"]: the page has phone room (under 768px).
+   Each rule undoes a Bootstrap "-lg-" (and for sm also "-md-") class used in the templates. */
+
+/* ── Tablet room or less: undo -lg- */
+html[data-room] .col-lg-2, html[data-room] .col-lg-3, html[data-room] .col-lg-4, html[data-room] .col-lg-5,
+html[data-room] .col-lg-6, html[data-room] .col-lg-7, html[data-room] .col-lg-8, html[data-room] .col-lg-9,
+html[data-room] .col-lg-10 { flex: 0 0 auto; width: 100%; }
+html[data-room] .row-cols-lg-3 > *, html[data-room] .row-cols-lg-4 > * { flex: 0 0 auto; width: 100%; }
+html[data-room] .row-cols-2 > * { width: 50%; }
+html[data-room] .g-lg-5 { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+html[data-room] .py-lg-4 { padding-top: 0 !important; padding-bottom: 0 !important; }
+html[data-room] .py-lg-0.py-3 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+html[data-room] .mt-lg-0.mt-2 { margin-top: .5rem !important; }
+html[data-room] .ms-lg-2 { margin-left: 0 !important; }
+html[data-room] .gap-lg-4 { gap: 0 !important; }
+html[data-room] .justify-content-lg-end.justify-content-center { justify-content: center !important; }
+html[data-room] .align-items-lg-center { align-items: normal !important; }
+html[data-room] .order-lg-first { order: 0 !important; }
+html[data-room] .stats-wrap, html[data-room] .stats { margin-top: 24px; }
+
+/* the menu collapses behind the ☰ button */
+html[data-room] .navbar-expand-lg { flex-wrap: wrap; }
+html[data-room] .navbar-expand-lg .navbar-toggler { display: block; }
+html[data-room] .navbar-expand-lg .navbar-collapse { flex-basis: 100%; }
+html[data-room] .navbar-expand-lg .navbar-collapse:not(.show) { display: none !important; }
+html[data-room] .navbar-expand-lg .navbar-collapse.show { display: block !important; }
+html[data-room] .navbar-expand-lg .navbar-nav { flex-direction: column; }
+html[data-room] .navbar .nav-link::after { display: none; }
+
+/* ── Tablet room: keep -md- */
+html[data-room="md"] .col-md-6 { width: 50%; }
+html[data-room="md"] .row-cols-md-2 > * { width: 50%; }
+html[data-room="md"] .row-cols-md-3 > * { width: 33.333%; }
+
+/* ── Phone room: undo -md- too */
+html[data-room="sm"] .col-md-6 { width: 100%; }
+html[data-room="sm"] .row-cols-md-2.row-cols-2 > *, html[data-room="sm"] .row-cols-md-3.row-cols-2 > * { width: 50%; }
+html[data-room="sm"] .row-cols-md-2.row-cols-1 > *, html[data-room="sm"] .row-cols-md-3.row-cols-1 > * { width: 100%; }
+html[data-room="sm"] .g-md-3 { --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+html[data-room="sm"] .gap-md-3 { gap: .5rem !important; }
+html[data-room="sm"] .flex-md-row { flex-direction: column !important; }
+html[data-room="sm"] .form-card { padding: 1.75rem; }
+html[data-room="sm"] .section { padding: 2rem 0; }

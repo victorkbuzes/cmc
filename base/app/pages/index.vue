@@ -57,7 +57,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <ContentRenderer v-if="homeBlocks && homeBlocks.published !== false" :value="homeBlocks" class="home-blocks" />
+    <ContentRenderer v-if="homeBlocks && homeBlocks.published !== false" id="home-sections" :value="homeBlocks" class="home-blocks" />
 
     <section v-if="programmes?.length" class="section">
       <div class="container">

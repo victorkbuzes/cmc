@@ -25,15 +25,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap' },
-      ],
     },
   },
 
-  // Bootstrap 5 first, then our theme on top (site colours, fonts, a few extras)
-  css: ['bootstrap/dist/css/bootstrap.min.css', here('./app/assets/main.css')],
+  // Montserrat is served from the site itself (no Google Fonts request), then Bootstrap, then our theme
+  css: ['@fontsource-variable/montserrat/index.css', 'bootstrap/dist/css/bootstrap.min.css', here('./app/assets/main.css'), here('./app/assets/room.css')],
 
   // Nuxt Studio settings (used only when the editor is built in).
   // Each site sets repository.rootDir to its own folder so editors only see that site's content.
