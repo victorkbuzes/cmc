@@ -55,7 +55,7 @@ useSeoMeta({
 
     <section v-if="p.stats?.length" class="container stats">
       <div class="row row-cols-2 row-cols-lg-4 g-3">
-        <div v-for="st in p.stats" :key="st.label" class="col"><div class="stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
+        <div v-for="st in p.stats" :key="st.label" class="col"><div class="stat text-center"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
       </div>
     </section>
 

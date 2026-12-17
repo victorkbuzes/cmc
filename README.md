@@ -130,5 +130,5 @@ For developers: styling is **Bootstrap 5** (`bootstrap` package, loaded in `base
 - Water Access programme figures (hidden until confirmed).
 - Counties for Mary Maclus, Rua Kiboni, Dina Maritim, Beatrice Naliaka and Francis and Tecla Tuei.
 - Summaries for the 8 hidden member stories.
-- Real logo and favicon in `joywo/public/joywo/` (placeholders now), and a patron photo for the About page (add it as the page's **Header photo** in the editor).
+- A patron photo for the About page (add it as the page's **Header photo** in the editor).
 - Facebook and Instagram links, and the privacy policy wording.

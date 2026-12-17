@@ -46,7 +46,7 @@ const names: Record<string, string> = { youtube: 'YouTube', facebook: 'Facebook'
 
 <style scoped>
 /* joywo.org footer: light cream, orange-tinted top border, headings with a short orange bar */
-.site-footer { background: #fffaf5; border-top: 2px solid var(--line); color: var(--footer-text); font-size: .94rem; }
+.site-footer { background: #fffaf5; border-top: 2px solid var(--line); color: var(--ink-soft); font-size: .94rem; }
 .footer-main { padding-block: 3.5rem 4rem; }
 .footer-logo { height: 58px; width: auto; margin-bottom: 1.25rem; }
 .footer-bio, .site-footer p { color: var(--footer-text); line-height: 1.7; }
