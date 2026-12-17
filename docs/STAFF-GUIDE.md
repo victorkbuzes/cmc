@@ -11,8 +11,8 @@ Nothing reaches the live website until a publisher clicks **Publish to live** on
 | Add a news post | **News** folder → **⋯** → **New file** |
 | Add a programme or a video story | Open the folder → **⋯** next to a similar one → **Duplicate** |
 | Add a section to a page (photos, video, cards…) | Type **/** on an empty line |
-| Change the menu, phone number, homepage text | **Settings** |
-| Change the homepage's Table Banking, video, benefits and Patron sections | **Pages → home** (built from blocks) |
+| Change anything on the homepage | Open the homepage in the preview: the editor shows its blocks top to bottom (or **Pages → index**) |
+| Change the menu, phone number, footer | **Settings** |
 | Hide something while I work on it | Turn off **Show on website** |
 | Upload photos | **Media** tab at the top |
 
@@ -26,7 +26,7 @@ The **Content** tab lists everything on the site. Click a folder to open it.
 - **News**: news and events
 - **Programmes**: the programme pages
 - **Stories**: the member video stories
-- **Settings**: the menu, homepage text, headline numbers, contact details and social links
+- **Settings**: the menu, contact details, social links and the footer's figures
 
 You can also open a page in the preview on the right, and the editor follows you.
 
@@ -55,9 +55,11 @@ You can also open a page in the preview on the right, and the editor follows you
 
 5. To put the page in the menu, add it in **Settings → Menu** (step 6).
 
-The homepage's middle sections (What is Table Banking, the video, the benefits and the Patron's
-message) are the page **home** in the Pages folder: edit, add, remove or reorder its blocks like any page.
-The hero, the numbers, the programmes, stories, news and Find us are in **Settings → Homepage**.
+**The homepage is a page like any other**: **index** in the Pages folder. Its blocks are listed in the
+editor in the same order as on the site — Hero ("Promoting Women Economic Empowerment…"), Numbers,
+What is Table Banking (Steps), Video, Benefits (Cards), Patron (Quote), Programmes, Impact (Numbers),
+Stories, News, Call to action and Find us (Contact Details). Click one to change it; add, remove or
+reorder blocks as you like.
 
 Link names: blocks such as Timeline and Quote have a "Link name" (e.g. `journey`) so a button can point
 straight to them, e.g. `/about#journey`.
@@ -89,6 +91,7 @@ To add a section, go to an empty line and type **/**. A menu opens; keep typing 
 | **Timeline** | A history: year, tag, title and text for each milestone |
 | **Quote** | A message from a person (e.g. the Patron): photo, name, role, quote and longer text |
 | **Contact Details** | Address, phone, email and map, taken from Settings |
+| **Stories List** | Member video stories; pick which ones by their YouTube IDs, or show the first few |
 
 A new block shows a dashed box saying "fill in its fields" until you do; visitors never see
 an empty block. Click a block's name to fill in its fields. Photo fields have a picker: click the small square
@@ -135,7 +138,6 @@ Open **Settings**. Here you can change:
 - **Menu**: the links in the header. **Add items** adds a link; click a link to change its text or
   the page it goes to (e.g. `/our-partners`); its **⋯** menu moves it up or down or deletes it.
 - Phone, email, address, office hours and social links (header and footer)
-- The homepage text, hero photo, headline numbers and featured stories
 
 ![Settings: menu](staff-guide/07-settings-menu.jpg)
 

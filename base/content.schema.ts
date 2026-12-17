@@ -17,14 +17,15 @@ const stat = z.object({
 
 export default defineContentConfig({
   collections: {
-    // ── Site-wide settings: one file per site, used everywhere (header, footer, homepage)
+    // ── Site-wide settings: one file per site, used everywhere (menu, header, footer, contact details).
+    // The homepage itself is the page content/pages/index.md, built from blocks.
     settings: defineCollection({
       type: 'data',
       source: 'settings.yml',
       schema: z.object({
         description: longText('Site description', 'Shown on Google and when the homepage is shared'),
         footerAbout: longText('Footer: about the organisation'),
-        stats: z.array(stat).default([]), // headline numbers shown on the homepage and footer
+        stats: z.array(stat).default([]), // headline numbers shown in the footer
         phone: property(z.string()).editor({ label: 'Main phone number' }),
         email: z.string(),
         address: z.string(),
@@ -42,29 +43,6 @@ export default defineContentConfig({
           instagram: z.string().optional(),
           linkedin: z.string().optional(),
         }).default({}),
-        homepage: z.object({
-          heroLabel: z.string(),
-          heroHeading: z.string(),
-          heroText: longText('Hero paragraph'),
-          heroImage: image('Hero photo'),
-          heroButtonText: property(z.string()).editor({ label: 'Hero button text (optional)', description: 'Default: the site\'s main button, e.g. Join JoyWo' }).optional(),
-          heroPoints: property(z.array(z.string())).editor({ label: 'Hero highlights', description: 'Short facts under the hero buttons, e.g. Founded by H.E. Mama Rachel Ruto' }).default([]),
-          explainerVideo: property(z.string()).editor({ label: 'Hero video (YouTube ID, optional)', description: 'The 11 characters after v= in the YouTube link' }).optional(),
-          explainerLabel: z.string().optional(),
-          programmesLabel: z.string().optional(),
-          programmesHeading: z.string().default('Our programmes'),
-          programmesText: z.string().default(''),
-          impactHeading: z.string().optional(),
-          impact: z.array(z.object({ value: z.string(), label: z.string(), link: z.string() })).default([]),
-          storiesLabel: z.string().optional(),
-          storiesHeading: z.string().default('Stories'),
-          storiesText: z.string().optional(),
-          featuredStories: z.array(z.string()).default([]),
-          ctaHeading: z.string().optional(),
-          ctaText: z.string().optional(),
-          findUsHeading: property(z.string()).editor({ label: 'Find us: heading (optional)', description: 'Shows address, phone, email and map at the bottom of the homepage' }).optional(),
-          findUsText: z.string().optional(),
-        }),
       }),
     }),
 

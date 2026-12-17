@@ -14,14 +14,3 @@ postalAddress: ''
 officeHours: Monday – Friday, 8:00 AM – 5:00 PM
 mapQuery: ''
 social: {}
-homepage:
-  heroLabel: Welcome
-  heroHeading: Site 3 headline goes here
-  heroText: Replace this paragraph in Studio → Settings → Homepage.
-  heroImage: /site-3/hero.jpg
-  programmesHeading: What we do
-  programmesText: ''
-  storiesHeading: Stories
-  featuredStories: []
-  ctaHeading: Get in touch
-  ctaText: Tell visitors what to do next.
