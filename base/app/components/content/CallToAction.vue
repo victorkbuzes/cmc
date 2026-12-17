@@ -19,11 +19,12 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block section text-center" :class="props.tone === 'light' ? 'bg-brand-soft' : 'bg-primary text-white'">
+  <section v-if="heading || text || buttonText" class="block section text-center" :class="props.tone === 'light' ? 'bg-brand-soft' : 'bg-primary text-white'">
     <div class="container" style="max-width: 760px">
       <h2 :class="{ 'text-white': props.tone !== 'light' }">{{ heading }}</h2>
       <p v-if="text">{{ text }}</p>
       <BlockLink v-if="buttonText" :to="buttonLink" class="btn" :class="props.tone === 'light' ? 'btn-primary' : 'btn-light'">{{ buttonText }}</BlockLink>
     </div>
   </section>
+  <BlockEmpty v-else name="Call to Action" />
 </template>

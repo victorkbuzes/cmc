@@ -20,7 +20,7 @@ const playing = ref(false)
 </script>
 
 <template>
-  <section class="block section">
+  <section v-if="vid" class="block section">
     <div class="container" style="max-width: 900px">
       <h2 v-if="title">{{ title }}</h2>
       <div class="ratio ratio-16x9 rounded-brand overflow-hidden bg-black">
@@ -36,6 +36,7 @@ const playing = ref(false)
       <p v-if="caption" class="small text-secondary mt-2 mb-0">{{ caption }}</p>
     </div>
   </section>
+  <BlockEmpty v-else name="Youtube Video" />
 </template>
 
 <style scoped>

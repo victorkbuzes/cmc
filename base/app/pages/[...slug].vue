@@ -11,10 +11,21 @@ const previewDrafts = pub.isStaging || import.meta.dev
 if (!page.value || (page.value.published === false && !previewDrafts))
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
+// The page heading is the first "# Heading" written in the page (what staff see at the top of the
+// editor); otherwise the title from Page Settings. The editor names new pages "<name> file", so
+// that placeholder title gives way to the heading too.
+const firstHeading = computed(() => {
+  const n = (page.value?.body as { value?: unknown[] } | undefined)?.value?.[0]
+  const text = (x: unknown): string => typeof x === 'string' ? x : Array.isArray(x) ? x.slice(2).map(text).join('') : ''
+  return Array.isArray(n) && n[0] === 'h1' ? text(n).trim() : ''
+})
+const heading = computed(() => firstHeading.value || page.value?.title || '')
+const seoTitle = computed(() => (!page.value?.title || / file$/.test(page.value.title) ? heading.value : page.value.title))
+
 useSeoMeta({
-  title: () => page.value?.title,
+  title: () => seoTitle.value,
   description: () => page.value?.description,
-  ogTitle: () => page.value?.title,
+  ogTitle: () => seoTitle.value,
   ogDescription: () => page.value?.description,
   ogImage: () => absoluteUrl(page.value?.image),
 })
@@ -28,7 +39,7 @@ useSeoMeta({
         <div class="row g-4 g-lg-5 align-items-center">
           <div :class="page.image ? 'col-lg-7' : 'col-12'">
             <span v-if="page.eyebrow" class="eyebrow">{{ page.eyebrow }}</span>
-            <h1>{{ page.title }}</h1>
+            <h1>{{ heading }}</h1>
             <p v-if="page.description" class="lead mb-0">{{ page.description }}</p>
           </div>
           <div v-if="page.image" class="col-lg-5">
@@ -37,6 +48,7 @@ useSeoMeta({
         </div>
       </div>
     </section>
-    <ContentRenderer :value="page" class="page-body" />
+    <!-- With the banner on, the page's first heading is shown in the banner instead -->
+    <ContentRenderer :value="page" class="page-body" :class="{ 'hide-first-h1': page.banner !== false && firstHeading }" />
   </div>
 </template>

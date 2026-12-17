@@ -16,7 +16,7 @@ const current = computed(() => (open.value === null ? undefined : list.value[ope
 </script>
 
 <template>
-  <section class="block section">
+  <section v-if="list.length" class="block section">
     <div class="container">
       <h2 v-if="heading" class="mb-3">{{ heading }}</h2>
       <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
@@ -42,6 +42,7 @@ const current = computed(() => (open.value === null ? undefined : list.value[ope
       </template>
     </Teleport>
   </section>
+  <BlockEmpty v-else name="Gallery" />
 </template>
 
 <style scoped>

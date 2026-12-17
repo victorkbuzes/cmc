@@ -20,7 +20,7 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block section">
+  <section v-if="heading || image || $slots.default" class="block section">
     <div class="container">
       <div class="row g-4 g-lg-5 align-items-center">
         <div :class="image ? 'col-lg-6' : 'col-lg-8'">
@@ -34,4 +34,5 @@ defineStudioMeta<typeof props>({
       </div>
     </div>
   </section>
+  <BlockEmpty v-else name="Text Image" />
 </template>
