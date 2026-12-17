@@ -19,19 +19,11 @@ defineStudioMeta<typeof props>({
 </script>
 
 <template>
-  <section class="block cta" :class="props.tone">
-    <div class="container in">
-      <h2>{{ heading }}</h2>
+  <section class="block section text-center" :class="props.tone === 'light' ? 'bg-brand-soft' : 'bg-primary text-white'">
+    <div class="container" style="max-width: 760px">
+      <h2 :class="{ 'text-white': props.tone !== 'light' }">{{ heading }}</h2>
       <p v-if="text">{{ text }}</p>
-      <BlockLink v-if="buttonText" :to="buttonLink" class="btn" :class="props.tone === 'light' ? 'btn-primary' : 'btn-white'">{{ buttonText }}</BlockLink>
+      <BlockLink v-if="buttonText" :to="buttonLink" class="btn" :class="props.tone === 'light' ? 'btn-primary' : 'btn-light'">{{ buttonText }}</BlockLink>
     </div>
   </section>
 </template>
-
-<style scoped>
-.cta { padding: clamp(40px, 6vw, 72px) 0; text-align: center; }
-.cta.colour { background: var(--brand); color: #fff; }
-.cta.light { background: var(--brand-soft); }
-.in { max-width: 760px; }
-.in p { opacity: .95; }
-</style>

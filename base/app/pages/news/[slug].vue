@@ -16,17 +16,12 @@ useSeoMeta({
 <template>
   <article v-if="n" class="section">
     <div class="container prose">
-      <nav class="crumbs" aria-label="Breadcrumb"><NuxtLink to="/news">← All news</NuxtLink></nav>
-      <p class="date">{{ datePlace(n) }}</p>
+      <nav class="mb-3" aria-label="Breadcrumb"><NuxtLink to="/news">← All news</NuxtLink></nav>
+      <p class="date mb-1">{{ datePlace(n) }}</p>
       <h1>{{ n.title }}</h1>
-      <img v-if="n.image" :src="n.image" :alt="n.title" width="960" height="600">
+      <img v-if="n.image" :src="n.image" :alt="n.title" class="img-fluid" width="960" height="600">
       <ContentRenderer :value="n" />
       <p v-if="n.programme"><NuxtLink :to="`/projects/${n.programme}`">About this programme →</NuxtLink></p>
     </div>
   </article>
 </template>
-
-<style scoped>
-.date { color: var(--muted); font-size: .9rem; margin-bottom: .4rem; }
-.crumbs { margin-bottom: 20px; }
-</style>

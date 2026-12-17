@@ -16,48 +16,38 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
 </script>
 
 <template>
-  <header class="hdr">
-    <div v-if="s" class="top">
-      <div class="container top-in">
-        <a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a>
-        <a :href="`mailto:${s.email}`">{{ s.email }}</a>
+  <header class="sticky-top bg-white border-bottom">
+    <div v-if="s" class="bg-primary small">
+      <div class="container d-flex gap-4 justify-content-center justify-content-lg-end py-1">
+        <a :href="`tel:${s.phone.replace(/\s/g, '')}`" class="link-light text-decoration-none">{{ s.phone }}</a>
+        <a :href="`mailto:${s.email}`" class="link-light text-decoration-none">{{ s.email }}</a>
       </div>
     </div>
-    <div class="container bar">
-      <NuxtLink to="/" class="brand" :aria-label="`${site.name} home`">
-        <img :src="site.logo" :alt="site.name" width="140" height="56">
-      </NuxtLink>
-      <button class="menu-btn" :aria-expanded="open" aria-controls="main-nav" @click="open = !open">
-        <span class="sr">Menu</span><span class="bars" />
-      </button>
-      <nav id="main-nav" :class="{ open }" aria-label="Main">
-        <BlockLink v-for="l in links" :key="l.to + l.label" :to="l.to">{{ l.label }}</BlockLink>
-        <NuxtLink :to="site.cta.to" class="btn btn-primary join">{{ site.cta.label }}</NuxtLink>
-      </nav>
-    </div>
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main">
+      <div class="container">
+        <NuxtLink to="/" class="navbar-brand py-0" :aria-label="`${site.name} home`">
+          <img :src="site.logo" :alt="site.name" width="140" height="56" class="brand-logo">
+        </NuxtLink>
+        <button class="navbar-toggler" type="button" :aria-expanded="open" aria-controls="main-nav" aria-label="Menu" @click="open = !open">
+          <span class="navbar-toggler-icon" />
+        </button>
+        <div id="main-nav" class="collapse navbar-collapse" :class="{ show: open }">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li v-for="l in links" :key="l.to + l.label" class="nav-item">
+              <BlockLink :to="l.to" class="nav-link">{{ l.label }}</BlockLink>
+            </li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-sm px-3 py-2">{{ site.cta.label }}</NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 </template>
 
 <style scoped>
-.top { background: var(--brand); color: #fff; font-size: .85rem; }
-.top-in { display: flex; gap: 20px; justify-content: flex-end; padding: 6px 0; }
-.top a { color: #fff; text-decoration: none; }
-.hdr { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 16px; }
-.brand img { height: 52px; width: auto; }
-nav { display: flex; align-items: center; gap: 22px; }
-nav a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .95rem; }
-nav a.router-link-exact-active:not(.join) { color: var(--brand-dark); }
-nav .join { color: #fff; padding: .55rem 1.1rem; }
-.menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; }
-.bars, .bars::before, .bars::after { display: block; width: 20px; height: 2px; background: var(--ink); margin: auto; position: relative; content: ''; }
-.bars::before { position: absolute; top: -6px; } .bars::after { position: absolute; top: 6px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (max-width: 900px) {
-  .menu-btn { display: block; }
-  nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 16px 20px; border-bottom: 1px solid var(--line); gap: 4px; }
-  nav.open { display: flex; }
-  nav a { padding: 10px 4px; }
-  .top-in { justify-content: center; }
-}
+.brand-logo { height: 52px; width: auto; }
+.nav-link { font-weight: 500; font-size: .95rem; color: var(--ink); }
+.nav-link.router-link-exact-active { color: var(--brand-dark); }
 </style>

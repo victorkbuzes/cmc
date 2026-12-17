@@ -1,3 +1,8 @@
+/* Theme on top of Bootstrap 5. Layout and components come from Bootstrap classes
+   (container, row/col, btn, card, navbar, form-control, accordion, modal…).
+   Each site's colours are set in its app.config.ts and fed into Bootstrap's variables
+   by layouts/default.vue, so .btn-primary, .bg-primary, links etc. follow the site's brand. */
+
 :root {
   --brand: #e2622d;
   --brand-dark: #b8461a;
@@ -7,95 +12,85 @@
   --ink: #1f1d1b;
   --muted: #5f5b57;
   --line: #e8e3de;
-  --bg: #ffffff;
   --bg-alt: #faf7f4;
   --radius: 14px;
-  --max: 1180px;
+
+  --bs-body-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-line-height: 1.65;
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-border-radius-lg: var(--radius);
+  --bs-heading-color: var(--ink);
 }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.65;
-}
-img { max-width: 100%; display: block; }
-a { color: var(--brand-dark); }
-h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
-h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
-h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-h3 { font-size: 1.15rem; }
-p { margin: 0 0 1em; }
+h1, h2, h3, .h1, .h2, .h3 { line-height: 1.25; font-weight: 700; }
+h1, .h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+h2, .h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+h3, .h3 { font-size: 1.15rem; }
+img { max-width: 100%; }
 
-.container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+/* ── Buttons: rounded, in the site's colours */
+.btn { --bs-btn-padding-x: 1.4rem; --bs-btn-padding-y: .75rem; --bs-btn-font-weight: 600; --bs-btn-border-radius: 999px; --bs-btn-border-width: 2px; }
+.btn-sm { --bs-btn-padding-x: .9rem; --bs-btn-padding-y: .4rem; }
+.btn-primary {
+  --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand); --bs-btn-disabled-border-color: var(--brand);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-dark); --bs-btn-border-color: var(--brand-dark);
+  --bs-btn-hover-color: var(--brand-dark); --bs-btn-hover-bg: var(--brand-soft); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-color: var(--brand-dark); --bs-btn-active-bg: var(--brand-soft); --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+.btn-light { --bs-btn-color: var(--brand-dark); --bs-btn-hover-color: var(--brand-dark); --bs-btn-bg: #fff; --bs-btn-border-color: #fff; }
+@media (max-width: 575.98px) { .btn-block-mobile { width: 100%; } }
+
+/* ── Forms: focus ring in the site's colour */
+.form-control, .form-select { padding: .7rem .9rem; border-color: #cfc8c1; border-radius: 10px; }
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--brand); box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .18);
+}
+.form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+.form-label { font-weight: 500; font-size: .92rem; }
+
+/* ── Cards */
+.card { --bs-card-border-color: var(--line); --bs-card-border-radius: var(--radius); --bs-card-spacer-x: 1.25rem; --bs-card-spacer-y: 1.1rem; overflow: hidden; }
+.card-img-top { aspect-ratio: 16 / 10; object-fit: cover; }
+.card-text { color: var(--muted); font-size: .95rem; }
+.card-title a { color: inherit; text-decoration: none; }
+
+/* ── Small extras Bootstrap does not have */
 .section { padding: clamp(48px, 7vw, 88px) 0; }
-.section.alt { background: var(--bg-alt); }
+.bg-alt { background: var(--bg-alt); }
+.bg-brand-soft { background: var(--brand-soft); }
 .eyebrow {
   display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
   text-transform: uppercase; color: var(--brand-dark); margin-bottom: .6rem;
 }
-.lead { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem;
-  border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent;
-  cursor: pointer; font: inherit; font-weight: 600; transition: background .15s, color .15s;
-}
-.btn-primary { background: var(--brand); color: #fff; }
-.btn-primary:hover { background: var(--brand-dark); }
-.btn-ghost { border-color: currentColor; color: var(--brand-dark); background: transparent; }
-.btn-ghost:hover { background: var(--brand-soft); }
-.btn-white { background: #fff; color: var(--brand-dark); }
-
-.grid { display: grid; gap: 20px; }
-.grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
-.grid-4 { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
-
-.card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  overflow: hidden; display: flex; flex-direction: column;
-}
-.card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
-.card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
-.card-body p { color: var(--muted); font-size: .95rem; margin: 0; }
-.card a.stretch { text-decoration: none; color: inherit; }
+.lead { font-size: 1.08rem; font-weight: 400; color: var(--muted); max-width: 62ch; }
 .tag {
   display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase;
   letter-spacing: .06em; color: var(--green); background: var(--green-soft);
-  padding: .2rem .6rem; border-radius: 999px; align-self: flex-start;
+  padding: .25rem .65rem; border-radius: 999px; align-self: flex-start;
 }
-
-.stat { background: var(--brand-soft); border-radius: var(--radius); padding: 20px; }
+.stat { background: var(--brand-soft); border-radius: var(--radius); padding: 20px; height: 100%; }
 .stat strong { display: block; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--brand-dark); line-height: 1.2; }
 .stat span { color: var(--muted); font-size: .92rem; }
-
-.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-.field label { font-weight: 500; font-size: .92rem; }
-.field input, .field select, .field textarea {
-  font: inherit; padding: .75rem .9rem; border: 1px solid #cfc8c1; border-radius: 10px; background: #fff;
-}
-.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--brand-soft); border-color: var(--brand); }
-.field .error { color: #b3261e; font-size: .85rem; }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; margin-bottom: 16px; }
-.check input { margin-top: .3rem; }
+.rounded-brand { border-radius: var(--radius); }
+.ratio-3x2 { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; height: auto; }
+.date { font-size: .85rem; color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.notice { border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
-.notice.ok { background: var(--green-soft); color: #1d5420; }
-.notice.err { background: #fdecea; color: #8c1d18; }
 
 .page-hero { background: var(--brand-soft); padding: clamp(40px, 6vw, 72px) 0; }
 .prose { max-width: 72ch; }
 .prose h2 { margin-top: 1.6em; }
 .prose img { border-radius: var(--radius); margin: 1.2em 0; }
 
-@media (max-width: 640px) {
-  .btn { width: 100%; justify-content: center; }
-}
-
-/* Pages built in the editor: plain text sits in a readable column, blocks go full width */
+/* ── Pages built in the editor: plain text sits in a readable column, blocks go full width */
 .page-body { padding-bottom: clamp(32px, 5vw, 64px); }
 .page-body > :not(.block) { width: min(72ch, 100% - 32px); margin-inline: auto; }
 .page-body > :not(.block):first-child { margin-top: clamp(32px, 5vw, 56px); }
@@ -104,4 +99,4 @@ p { margin: 0 0 1em; }
 .page-body > .block + :not(.block) { margin-top: clamp(32px, 5vw, 56px); }
 .page-body > .block:last-child { margin-bottom: calc(-1 * clamp(32px, 5vw, 64px)); }
 /* Two plain blocks in a row share one gap instead of two */
-.page-body > .section:not(.alt) + .section:not(.alt) { padding-top: 0; }
+.page-body > .section:not(.bg-alt) + .section:not(.bg-alt) { padding-top: 0; }

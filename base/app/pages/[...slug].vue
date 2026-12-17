@@ -22,24 +22,21 @@ useSeoMeta({
 
 <template>
   <div v-if="page">
-    <p v-if="page.published === false" class="draft">Draft: this page is hidden on the live site until “Show on website” is turned on.</p>
+    <p v-if="page.published === false" class="alert alert-warning rounded-0 border-0 text-center small py-2 mb-0">Draft: this page is hidden on the live site until “Show on website” is turned on.</p>
     <section v-if="page.banner !== false" class="page-hero">
-      <div class="container" :class="{ split: page.image }">
-        <div>
-          <span v-if="page.eyebrow" class="eyebrow">{{ page.eyebrow }}</span>
-          <h1>{{ page.title }}</h1>
-          <p v-if="page.description" class="lead">{{ page.description }}</p>
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div :class="page.image ? 'col-lg-7' : 'col-12'">
+            <span v-if="page.eyebrow" class="eyebrow">{{ page.eyebrow }}</span>
+            <h1>{{ page.title }}</h1>
+            <p v-if="page.description" class="lead mb-0">{{ page.description }}</p>
+          </div>
+          <div v-if="page.image" class="col-lg-5">
+            <img :src="page.image" :alt="page.title" class="ratio-3x2 rounded-brand" width="640" height="420">
+          </div>
         </div>
-        <img v-if="page.image" :src="page.image" :alt="page.title" width="640" height="420">
       </div>
     </section>
     <ContentRenderer :value="page" class="page-body" />
   </div>
 </template>
-
-<style scoped>
-.draft { margin: 0; background: #fff4d6; color: #6b4e00; text-align: center; padding: 8px 16px; font-size: .9rem; }
-.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.split img { border-radius: var(--radius); width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
-</style>

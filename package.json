@@ -21,6 +21,7 @@
   "dependencies": {
     "@nuxt/content": "^3.17.0",
     "better-sqlite3": "^13.2.0",
+    "bootstrap": "^5.3.3",
     "mongoose": "^9.13.6",
     "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.5",

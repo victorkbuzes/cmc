@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Page block: the newest news posts (fills itself in).
-const props = withDefaults(defineProps<{ heading?: string, count?: number, programme?: string }>(), { heading: 'Latest news', count: 3 })
+const props = withDefaults(defineProps<{ heading?: string, count?: number | string, programme?: string }>(), { heading: 'Latest news', count: 3 })
 defineStudioMeta<typeof props>({
   props: {
     heading: { label: 'Heading' },
@@ -17,26 +17,13 @@ const { data: news } = await useAsyncData(`block-news-${props.programme || 'all'
 </script>
 
 <template>
-  <section v-if="news?.length" class="block section alt">
+  <section v-if="news?.length" class="block section bg-alt">
     <div class="container">
       <h2>{{ heading }}</h2>
-      <div class="grid grid-3 list">
-        <article v-for="n in news" :key="n.path" class="card">
-          <NuxtLink v-if="n.image" :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
-          <div class="card-body">
-            <span class="date">{{ datePlace(n) }}</span>
-            <h3><NuxtLink :to="n.path" class="stretch">{{ n.title }}</NuxtLink></h3>
-          </div>
-        </article>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+        <div v-for="n in news" :key="n.path" class="col"><NewsCard :n="n" /></div>
       </div>
-      <p class="all"><NuxtLink to="/news" class="btn btn-ghost">All {{ site.labels.news.toLowerCase() }}</NuxtLink></p>
+      <p class="mt-4 mb-0"><NuxtLink to="/news" class="btn btn-outline-primary">All {{ site.labels.news.toLowerCase() }}</NuxtLink></p>
     </div>
   </section>
 </template>
-
-<style scoped>
-.list { margin-top: 20px; }
-.card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; height: auto; }
-.date { color: var(--muted); font-size: .85rem; }
-.all { margin-top: 24px; }
-</style>

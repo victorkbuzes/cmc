@@ -21,29 +21,23 @@ const playing = ref(false)
 
 <template>
   <section class="block section">
-    <div class="container narrow">
+    <div class="container" style="max-width: 900px">
       <h2 v-if="title">{{ title }}</h2>
-      <div class="frame">
+      <div class="ratio ratio-16x9 rounded-brand overflow-hidden bg-black">
         <iframe
           v-if="playing" :src="`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`" :title="title || 'Video'"
           allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
         />
-        <button v-else type="button" class="poster" :aria-label="`Play ${title || 'video'}`" @click="playing = true">
-          <img v-if="vid" :src="youtubeThumb(vid)" :alt="title || ''" loading="lazy" width="960" height="540">
-          <span class="play" aria-hidden="true">▶</span>
+        <button v-else type="button" class="btn p-0 border-0 rounded-0" :aria-label="`Play ${title || 'video'}`" @click="playing = true">
+          <img v-if="vid" :src="youtubeThumb(vid)" :alt="title || ''" class="w-100 h-100 object-fit-cover" loading="lazy" width="960" height="540">
+          <span class="play position-absolute top-50 start-50 translate-middle rounded-circle bg-primary text-white d-grid" aria-hidden="true">▶</span>
         </button>
       </div>
-      <p v-if="caption" class="cap">{{ caption }}</p>
+      <p v-if="caption" class="small text-secondary mt-2 mb-0">{{ caption }}</p>
     </div>
   </section>
 </template>
 
 <style scoped>
-.narrow { max-width: 900px; }
-.frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #111; }
-.frame iframe, .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.poster { padding: 0; cursor: pointer; background: none; }
-.poster img { width: 100%; height: 100%; object-fit: cover; }
-.play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 1.6rem; padding-left: 4px; }
-.cap { color: var(--muted); font-size: .92rem; margin-top: 10px; }
+.play { width: 72px; height: 72px; place-items: center; font-size: 1.6rem; padding-left: 4px; }
 </style>

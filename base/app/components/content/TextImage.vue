@@ -21,22 +21,17 @@ defineStudioMeta<typeof props>({
 
 <template>
   <section class="block section">
-    <div class="container in" :class="{ flip: imageSide === 'left', solo: !image }">
-      <div class="txt">
-        <h2 v-if="heading">{{ heading }}</h2>
-        <slot />
-        <p v-if="buttonText"><BlockLink :to="buttonLink" class="btn btn-primary">{{ buttonText }}</BlockLink></p>
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div :class="image ? 'col-lg-6' : 'col-lg-8'">
+          <h2 v-if="heading">{{ heading }}</h2>
+          <slot />
+          <p v-if="buttonText" class="mt-3 mb-0"><BlockLink :to="buttonLink" class="btn btn-primary btn-block-mobile">{{ buttonText }}</BlockLink></p>
+        </div>
+        <div v-if="image" class="col-lg-6" :class="{ 'order-lg-first': imageSide === 'left' }">
+          <img :src="image" :alt="heading || ''" class="ratio-3x2 rounded-brand" loading="lazy" width="720" height="480">
+        </div>
       </div>
-      <img v-if="image" :src="image" :alt="heading || ''" loading="lazy" width="720" height="480">
     </div>
   </section>
 </template>
-
-<style scoped>
-.in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.in.solo { grid-template-columns: 1fr; max-width: 72ch; }
-.in.flip img { order: -1; }
-img { border-radius: var(--radius); width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.txt :deep(p:last-child) { margin-bottom: 0; }
-@media (max-width: 800px) { .in { grid-template-columns: 1fr; } .in.flip img { order: 0; } }
-</style>

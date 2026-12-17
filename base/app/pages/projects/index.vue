@@ -19,8 +19,10 @@ useSeoMeta({
       </div>
     </section>
     <section class="section">
-      <div class="container grid grid-3">
-        <ProgrammeCard v-for="p in programmes" :key="p.stem" :p="p" />
+      <div class="container">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div v-for="p in programmes" :key="p.stem" class="col"><ProgrammeCard :p="p" /></div>
+        </div>
       </div>
     </section>
   </div>

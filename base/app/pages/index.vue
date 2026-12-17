@@ -27,24 +27,28 @@ useSeoMeta({
 
 <template>
   <div v-if="s">
-    <section class="hero">
-      <div class="container hero-in">
-        <div>
-          <span class="eyebrow">{{ s.homepage.heroLabel }}</span>
-          <h1>{{ s.homepage.heroHeading }}</h1>
-          <p class="lead">{{ s.homepage.heroText }}</p>
-          <div class="ctas">
-            <NuxtLink :to="site.cta.to" class="btn btn-primary">{{ site.cta.label }}</NuxtLink>
-            <button v-if="s.homepage.explainerVideo" class="btn btn-ghost" @click="play(s.homepage.explainerVideo, s.homepage.explainerLabel || 'Video')">▶ {{ s.homepage.explainerLabel || 'Watch the video' }}</button>
+    <section class="bg-brand-soft py-5">
+      <div class="container py-lg-4">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="eyebrow">{{ s.homepage.heroLabel }}</span>
+            <h1>{{ s.homepage.heroHeading }}</h1>
+            <p class="lead">{{ s.homepage.heroText }}</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-block-mobile">{{ site.cta.label }}</NuxtLink>
+              <button v-if="s.homepage.explainerVideo" type="button" class="btn btn-outline-primary btn-block-mobile" @click="play(s.homepage.explainerVideo, s.homepage.explainerLabel || 'Video')">▶ {{ s.homepage.explainerLabel || 'Watch the video' }}</button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img :src="s.homepage.heroImage" :alt="site.name" class="ratio-3x2 rounded-4" width="720" height="480">
           </div>
         </div>
-        <img :src="s.homepage.heroImage" :alt="site.name" class="hero-img" width="720" height="480">
       </div>
     </section>
 
     <section v-if="s.stats?.length" class="container stats-wrap">
-      <div class="grid grid-4">
-        <div v-for="st in s.stats" :key="st.label" class="stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3">
+        <div v-for="st in s.stats" :key="st.label" class="col"><div class="stat bg-white border"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></div></div>
       </div>
     </section>
 
@@ -53,21 +57,21 @@ useSeoMeta({
         <span class="eyebrow">{{ site.labels.programmes }}</span>
         <h2>{{ s.homepage.programmesHeading }}</h2>
         <p v-if="s.homepage.programmesText" class="lead">{{ s.homepage.programmesText }}</p>
-        <div class="grid grid-3" style="margin-top:28px">
-          <ProgrammeCard v-for="p in programmes" :key="p.stem" :p="p" />
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+          <div v-for="p in programmes" :key="p.stem" class="col"><ProgrammeCard :p="p" /></div>
         </div>
-        <p style="margin-top:28px"><NuxtLink to="/projects" class="btn btn-ghost">All {{ site.labels.programmes.toLowerCase() }}</NuxtLink></p>
+        <p class="mt-4"><NuxtLink to="/projects" class="btn btn-outline-primary">All {{ site.labels.programmes.toLowerCase() }}</NuxtLink></p>
       </div>
     </section>
 
-    <section v-if="s.homepage.impact?.length" class="section alt">
+    <section v-if="s.homepage.impact?.length" class="section bg-alt">
       <div class="container">
         <span class="eyebrow">Impact</span>
         <h2>{{ s.homepage.impactHeading }}</h2>
-        <div class="grid grid-3" style="margin-top:24px">
-          <NuxtLink v-for="i in s.homepage.impact" :key="i.label" :to="i.link" class="stat impact">
-            <strong>{{ i.value }}</strong><span>{{ i.label }}</span>
-          </NuxtLink>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+          <div v-for="i in s.homepage.impact" :key="i.label" class="col">
+            <NuxtLink :to="i.link" class="stat impact d-block text-decoration-none"><strong>{{ i.value }}</strong><span>{{ i.label }}</span></NuxtLink>
+          </div>
         </div>
       </div>
     </section>
@@ -76,35 +80,29 @@ useSeoMeta({
       <div class="container">
         <span class="eyebrow">{{ site.labels.stories }}</span>
         <h2>{{ s.homepage.storiesHeading }}</h2>
-        <div class="grid grid-3" style="margin-top:24px">
-          <StoryCard v-for="st in stories" :key="st!.youtubeId" :s="st!" @play="play" />
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+          <div v-for="st in stories" :key="st!.youtubeId" class="col"><StoryCard :s="st!" @play="play" /></div>
         </div>
-        <p style="margin-top:28px"><NuxtLink to="/stories" class="btn btn-ghost">More stories</NuxtLink></p>
+        <p class="mt-4"><NuxtLink to="/stories" class="btn btn-outline-primary">More stories</NuxtLink></p>
       </div>
     </section>
 
-    <section v-if="news?.length" class="section alt">
+    <section v-if="news?.length" class="section bg-alt">
       <div class="container">
         <span class="eyebrow">{{ site.labels.news }}</span>
         <h2>Latest news</h2>
-        <div class="grid grid-3" style="margin-top:24px">
-          <article v-for="n in news" :key="n.path" class="card">
-            <NuxtLink v-if="n.image" :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
-            <div class="card-body">
-              <span class="date">{{ datePlace(n) }}</span>
-              <h3><NuxtLink :to="n.path" class="stretch">{{ n.title }}</NuxtLink></h3>
-            </div>
-          </article>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+          <div v-for="n in news" :key="n.path" class="col"><NewsCard :n="n" /></div>
         </div>
-        <p style="margin-top:28px"><NuxtLink to="/news" class="btn btn-ghost">All news</NuxtLink></p>
+        <p class="mt-4"><NuxtLink to="/news" class="btn btn-outline-primary">All news</NuxtLink></p>
       </div>
     </section>
 
-    <section v-if="s.homepage.ctaHeading" class="section join">
-      <div class="container join-in">
-        <h2>{{ s.homepage.ctaHeading }}</h2>
+    <section v-if="s.homepage.ctaHeading" class="section bg-primary text-white text-center">
+      <div class="container" style="max-width: 680px">
+        <h2 class="text-white">{{ s.homepage.ctaHeading }}</h2>
         <p v-if="s.homepage.ctaText">{{ s.homepage.ctaText }}</p>
-        <NuxtLink :to="site.cta.to" class="btn btn-white">{{ site.cta.label }}</NuxtLink>
+        <NuxtLink :to="site.cta.to" class="btn btn-light">{{ site.cta.label }}</NuxtLink>
       </div>
     </section>
 
@@ -113,16 +111,8 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.hero { background: var(--brand-soft); padding: clamp(40px, 6vw, 80px) 0; }
-.hero-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-.hero-img { border-radius: 20px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .stats-wrap { margin-top: -28px; position: relative; }
-.stats-wrap .stat { background: #fff; border: 1px solid var(--line); }
-.impact { text-decoration: none; transition: transform .15s; }
+.impact { transition: transform .15s; }
 .impact:hover { transform: translateY(-2px); }
-.date { font-size: .85rem; color: var(--muted); }
-.join { background: var(--brand); color: #fff; text-align: center; }
-.join-in { max-width: 680px; }
-@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; } .stats-wrap { margin-top: 24px; } }
+@media (max-width: 991.98px) { .stats-wrap { margin-top: 24px; } }
 </style>

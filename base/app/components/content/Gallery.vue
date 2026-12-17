@@ -18,31 +18,34 @@ const current = computed(() => (open.value === null ? undefined : list.value[ope
 <template>
   <section class="block section">
     <div class="container">
-      <h2 v-if="heading">{{ heading }}</h2>
-      <div class="gal">
-        <button v-for="(im, i) in list" :key="i" type="button" @click="open = i">
-          <img :src="im.src" :alt="im.caption || heading || 'Photo'" loading="lazy" width="480" height="360">
-        </button>
+      <h2 v-if="heading" class="mb-3">{{ heading }}</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3">
+        <div v-for="(im, i) in list" :key="i" class="col">
+          <button type="button" class="btn p-0 border-0 w-100 overflow-hidden rounded-3 thumb" @click="open = i">
+            <img :src="im.src" :alt="im.caption || heading || 'Photo'" class="w-100" loading="lazy" width="480" height="360">
+          </button>
+        </div>
       </div>
     </div>
-    <div v-if="current" class="lb" role="dialog" aria-modal="true" @click.self="open = null">
-      <figure>
-        <img :src="current.src" :alt="current.caption || 'Photo'">
-        <figcaption v-if="current.caption">{{ current.caption }}</figcaption>
-      </figure>
-      <button type="button" class="x" aria-label="Close" @click="open = null">×</button>
-    </div>
+    <Teleport to="body">
+      <template v-if="current">
+        <div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" aria-label="Photo" @click.self="open = null">
+          <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+              <div class="text-end"><button type="button" class="btn-close btn-close-white mb-2" aria-label="Close" @click="open = null" /></div>
+              <img :src="current.src" :alt="current.caption || 'Photo'" class="img-fluid rounded-3 mx-auto d-block" style="max-height: 82vh">
+              <p v-if="current.caption" class="text-white text-center mt-2 mb-0">{{ current.caption }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-backdrop show" />
+      </template>
+    </Teleport>
   </section>
 </template>
 
 <style scoped>
-.gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
-.gal button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; }
-.gal img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
-.gal button:hover img { transform: scale(1.03); }
-.lb { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .86); display: grid; place-items: center; padding: 16px; }
-.lb figure { margin: 0; max-width: min(1100px, 100%); }
-.lb img { max-height: 82vh; width: auto; margin: auto; border-radius: 8px; }
-.lb figcaption { color: #eee; text-align: center; margin-top: 8px; }
-.x { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 2.2rem; cursor: pointer; }
+.thumb img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+.thumb:hover img { transform: scale(1.03); }
+.thumb { cursor: zoom-in; }
 </style>

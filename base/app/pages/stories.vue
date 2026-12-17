@@ -19,11 +19,11 @@ useSeoMeta({
       <h1>{{ site.labels.stories }}</h1>
     </div></section>
     <section class="section"><div class="container">
-      <div class="grid grid-3">
-        <StoryCard v-for="st in stories" :key="st.youtubeId" :s="st" @play="(id, t) => { video = id; title = t }" />
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div v-for="st in stories" :key="st.youtubeId" class="col"><StoryCard :s="st" @play="(id, t) => { video = id; title = t }" /></div>
       </div>
-      <p v-if="s?.social.youtube" style="margin-top:32px">
-        <a :href="s.social.youtube" target="_blank" rel="noopener" class="btn btn-ghost">More videos on YouTube</a>
+      <p v-if="s?.social.youtube" class="mt-5">
+        <a :href="s.social.youtube" target="_blank" rel="noopener" class="btn btn-outline-primary">More videos on YouTube</a>
       </p>
     </div></section>
     <VideoModal :id="video" :title="title" @close="video = null" />
