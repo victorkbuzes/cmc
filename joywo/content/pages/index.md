@@ -86,8 +86,6 @@ text: Every JoyWo table is guided by structured policy and democratic constituti
 
 ::quote
 ---
-text:
-  Table banking reflects a profound truth: women do not lack ability; they often only lack opportunity. When women gain choice and agency, they uplift themselves, their families and, ultimately, their entire communities.
 button2Link: /about#journey
 button2Text: Explore our journey
 buttonLink: /about#patron
@@ -97,6 +95,7 @@ label: Message from our Patron
 name: H.E. Mama Rachel Ruto
 quote: In 1997 in Eldoret North, I saw an elderly woman amidst the crowd without shoes, yet carrying a radiant smile. That sparked a 12-year quest for sustainable economic empowerment. On 31st August 2009, 60 women gathered under a tree, and Joyful Women was born.
 role: First Lady of Kenya & Patron of JoyWo
+text: 'Table banking reflects a profound truth: women do not lack ability; they often only lack opportunity. When women gain choice and agency, they uplift themselves, their families and, ultimately, their entire communities.'
 ---
 ::
 

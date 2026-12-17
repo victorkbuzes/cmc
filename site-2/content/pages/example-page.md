@@ -151,3 +151,10 @@ buttonLink: /contact
 
 ::stories-list{heading="Member stories"}
 ::
+
+::contact-form{:map="false"}
+::
+
+::join-form{heading="Register your interest" anchor="example-join"}
+::
+

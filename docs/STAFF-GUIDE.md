@@ -55,6 +55,12 @@ You can also open a page in the preview on the right, and the editor follows you
 
 5. To put the page in the menu, add it in **Settings → Menu** (step 6).
 
+**Every page is in the Pages folder**: Home (`index`), About, Programmes (`projects`), News, Stories,
+Contact, How to join and Privacy. Open any page in the preview and the editor shows **Page Settings**
+(the orange banner: small label, title and text) followed by the page's blocks, top to bottom.
+The Programmes, News and Stories pages list their items automatically: add a programme, news post or
+story in its folder and it appears there (and on the homepage) by itself.
+
 **The homepage is a page like any other**: **index** in the Pages folder. Its blocks are listed in the
 editor in the same order as on the site — Hero ("Promoting Women Economic Empowerment…"), Numbers,
 What is Table Banking (Steps), Video, Benefits (Cards), Patron (Quote), Programmes, Impact (Numbers),
@@ -92,6 +98,8 @@ To add a section, go to an empty line and type **/**. A menu opens; keep typing 
 | **Quote** | A message from a person (e.g. the Patron): photo, name, role, quote and longer text |
 | **Contact Details** | Address, phone, email and map, taken from Settings |
 | **Stories List** | Member video stories; pick which ones by their YouTube IDs, or show the first few |
+| **Contact Form** | The contact form, with office details beside it and a map (messages go to the dashboard inbox) |
+| **Join Form** | The "register your interest" form (entries go to the dashboard inbox) |
 
 A new block shows a dashed box saying "fill in its fields" until you do; visitors never see
 an empty block. Click a block's name to fill in its fields. Photo fields have a picker: click the small square

@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { repairWrappedYaml } from './utils/repair-yaml'
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -12,6 +13,14 @@ const studioOn = process.env.ENABLE_EDITOR === 'true'
 // Each site folder (joywo/, site-2/, site-3/) extends this with `extends: ['../base']`
 // and only adds its own content, photos, colours and settings.
 export default defineNuxtConfig({
+  // Undo the editor's broken line-wrapping of long text before content is read (see utils/repair-yaml.ts)
+  hooks: {
+    'content:file:beforeParse'(ctx) {
+      const f = ctx.file as { body?: string, extension?: string, id?: string }
+      if (typeof f.body === 'string') f.body = repairWrappedYaml(f.body, f.extension || (f.id || '').slice((f.id || '').lastIndexOf('.')))
+    },
+  },
+
   extends: ['../core'],
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/content', ...(studioOn ? ['nuxt-studio'] : [])],
@@ -53,7 +62,7 @@ export default defineNuxtConfig({
           // Only our page blocks appear in the editor's "insert block" list (not the header, footer…)
           editor: {
             components: {
-              include: ['Hero', 'Numbers', 'TextImage', 'Cards', 'YoutubeVideo', 'Gallery', 'Faq', 'CallToAction', 'LatestNews', 'ProgrammesList', 'Steps', 'Timeline', 'Quote', 'ContactDetails', 'StoriesList'],
+              include: ['Hero', 'Numbers', 'TextImage', 'Cards', 'YoutubeVideo', 'Gallery', 'Faq', 'CallToAction', 'LatestNews', 'ProgrammesList', 'Steps', 'Timeline', 'Quote', 'ContactDetails', 'StoriesList', 'ContactForm', 'JoinForm'],
             },
           },
         },

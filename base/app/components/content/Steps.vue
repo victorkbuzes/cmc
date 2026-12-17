@@ -30,7 +30,7 @@ defineStudioMeta<typeof props>({
         <h2 v-if="heading">{{ heading }}</h2>
         <p v-if="text" class="lead">{{ text }}</p>
       </div>
-      <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="row row-cols-1 g-4" :class="(items || []).length === 4 ? 'row-cols-md-2 row-cols-lg-4' : 'row-cols-md-3'">
         <div v-for="(it, i) in items || []" :key="i" class="col">
           <div class="card card-hover h-100 step"><div class="card-body">
             <span class="num">{{ String(i + 1).padStart(2, '0') }}</span>
