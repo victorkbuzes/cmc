@@ -15,7 +15,7 @@ defineStudioMeta<typeof props>({
 <template>
   <section v-if="items?.length" class="block section">
     <div class="container">
-      <h2 v-if="heading" class="mb-4">{{ heading }}</h2>
+      <div v-if="heading" class="section-header"><h2>{{ heading }}</h2></div>
       <div class="row row-cols-2 row-cols-lg-4 g-3">
         <div v-for="(it, i) in items || []" :key="i" class="col">
           <div class="stat"><strong>{{ it.value }}</strong><span>{{ it.label }}</span></div>

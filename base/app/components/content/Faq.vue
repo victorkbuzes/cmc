@@ -15,7 +15,7 @@ defineStudioMeta<typeof props>({
 <template>
   <section v-if="items?.length" class="block section">
     <div class="container" style="max-width: 820px">
-      <h2 v-if="heading" class="mb-4">{{ heading }}</h2>
+      <div v-if="heading" class="section-header"><h2>{{ heading }}</h2></div>
       <BsAccordion :items="items || []" />
     </div>
   </section>

@@ -35,16 +35,16 @@ async function submit() {
         </div>
 
         <div class="col-lg-7">
-          <div class="card"><div class="card-body p-4">
+          <div class="form-card">
             <div v-if="state === 'done'" class="alert alert-success mb-0" role="status"><strong>Message sent.</strong> We usually reply within two working days.</div>
             <form v-else novalidate @submit.prevent="submit">
               <div v-if="state === 'error'" class="alert alert-danger" role="alert">We couldn't send your message. Please try again or email {{ s?.email }}.</div>
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="c-name" class="form-label">Full name *</label>
                 <input id="c-name" v-model="form.fullName" class="form-control" :class="{ 'is-invalid': errors.fullName }" autocomplete="name">
                 <div v-if="errors.fullName" class="invalid-feedback">{{ errors.fullName[0] }}</div>
               </div>
-              <div class="row g-3 mb-3">
+              <div class="row g-3 mb-4">
                 <div class="col-md-6">
                   <label for="c-email" class="form-label">Email *</label>
                   <input id="c-email" v-model="form.email" type="email" class="form-control" :class="{ 'is-invalid': errors.email }" autocomplete="email">
@@ -56,12 +56,12 @@ async function submit() {
                   <div v-if="errors.phone" class="invalid-feedback">{{ errors.phone[0] }}</div>
                 </div>
               </div>
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="c-topic" class="form-label">Topic *</label>
                 <select id="c-topic" v-model="form.topic" class="form-select" :class="{ 'is-invalid': errors.topic }"><option value="" disabled>Choose a topic</option><option v-for="t in topics" :key="t" :value="t">{{ t }}</option></select>
                 <div v-if="errors.topic" class="invalid-feedback">{{ errors.topic[0] }}</div>
               </div>
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="c-msg" class="form-label">Message *</label>
                 <textarea id="c-msg" v-model="form.message" rows="5" class="form-control" :class="{ 'is-invalid': errors.message }" />
                 <div v-if="errors.message" class="invalid-feedback">{{ errors.message[0] }}</div>
@@ -72,9 +72,9 @@ async function submit() {
                 <label for="c-consent" class="form-check-label small">I agree that {{ site.name }} may store my details to reply, as described in the <NuxtLink to="/privacy">privacy policy</NuxtLink>. *</label>
                 <div v-if="errors.consent" class="invalid-feedback">{{ errors.consent[0] }}</div>
               </div>
-              <button type="submit" class="btn btn-primary btn-block-mobile" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send message' }}</button>
+              <button type="submit" class="btn btn-primary btn-lg w-100" :disabled="state === 'sending'">{{ state === 'sending' ? 'Sending…' : 'Send message' }}</button>
             </form>
-          </div></div>
+          </div>
         </div>
       </div>
     </div></section>

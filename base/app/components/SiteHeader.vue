@@ -16,15 +16,15 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
 </script>
 
 <template>
-  <header class="sticky-top bg-white border-bottom">
-    <div v-if="s" class="bg-primary small">
-      <div class="container d-flex gap-4 justify-content-center justify-content-lg-end py-1">
-        <a :href="`tel:${s.phone.replace(/\s/g, '')}`" class="link-light text-decoration-none">{{ s.phone }}</a>
-        <a :href="`mailto:${s.email}`" class="link-light text-decoration-none">{{ s.email }}</a>
+  <header class="site-header sticky-top">
+    <div v-if="s" class="top-bar">
+      <div class="container d-flex gap-4 justify-content-center justify-content-lg-end">
+        <a :href="`tel:${s.phone.replace(/\s/g, '')}`" class="top-link">{{ s.phone }}</a>
+        <a :href="`mailto:${s.email}`" class="top-link">{{ s.email }}</a>
       </div>
     </div>
-    <nav class="navbar navbar-expand-lg py-2" aria-label="Main">
-      <div class="container">
+    <nav class="navbar navbar-expand-lg py-0" aria-label="Main">
+      <div class="container nav-inner">
         <NuxtLink to="/" class="navbar-brand py-0" :aria-label="`${site.name} home`">
           <img :src="site.logo" :alt="site.name" width="140" height="56" class="brand-logo">
         </NuxtLink>
@@ -32,12 +32,12 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
           <span class="navbar-toggler-icon" />
         </button>
         <div id="main-nav" class="collapse navbar-collapse" :class="{ show: open }">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4 py-3 py-lg-0">
             <li v-for="l in links" :key="l.to + l.label" class="nav-item">
               <BlockLink :to="l.to" class="nav-link">{{ l.label }}</BlockLink>
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-sm px-3 py-2">{{ site.cta.label }}</NuxtLink>
+              <NuxtLink :to="site.cta.to" class="btn btn-primary btn-sm nav-cta">{{ site.cta.label }}</NuxtLink>
             </li>
           </ul>
         </div>
@@ -47,7 +47,22 @@ const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l
 </template>
 
 <style scoped>
-.brand-logo { height: 52px; width: auto; }
-.nav-link { font-weight: 500; font-size: .95rem; color: var(--ink); }
-.nav-link.router-link-exact-active { color: var(--brand-dark); }
+/* joywo.org header: gradient top bar, white bar with uppercase bold links and an orange underline */
+.top-bar { background: linear-gradient(90deg, var(--brand) 0%, var(--brand-bright) 50%, color-mix(in srgb, var(--brand), #000 8%) 100%); padding: .35rem 0; font-size: .8rem; box-shadow: 0 1px 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.top-link { color: #fff; font-weight: 600; text-decoration: none; }
+.top-link:hover { opacity: .85; text-decoration: underline; }
+.navbar { background: #fffffff5; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 2px solid color-mix(in srgb, var(--brand) 12%, transparent); }
+.nav-inner { min-height: 66px; }
+.brand-logo { height: 50px; width: auto; }
+.nav-link {
+  position: relative; padding: .4rem .2rem !important; font-size: .88rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+}
+.nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 3px; border-radius: 999px; background: var(--brand); transition: width .25s; }
+.nav-link:hover, .nav-link.router-link-exact-active { color: var(--brand); }
+.nav-link:hover::after, .nav-link.router-link-exact-active::after { width: 100%; }
+.nav-cta { text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; border-radius: 999px; }
+.navbar-toggler { border: 0; background: var(--brand-soft); border-radius: var(--radius-sm); padding: .5rem; }
+.navbar-toggler:focus { box-shadow: 0 0 0 4px var(--glow); }
+@media (max-width: 991.98px) { .nav-link::after { display: none; } }
 </style>

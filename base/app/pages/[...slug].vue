@@ -42,7 +42,7 @@ useSeoMeta({
 <template>
   <div v-if="page">
     <p v-if="page.published === false" class="alert alert-warning rounded-0 border-0 text-center small py-2 mb-0">Draft: this page is hidden on the live site until “Show on website” is turned on.</p>
-    <section v-if="page.banner !== false" class="page-hero">
+    <section v-if="page.banner !== false" class="page-hero" :class="{ 'text-start': page.image }">
       <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
           <div :class="page.image ? 'col-lg-7' : 'col-12'">
@@ -51,7 +51,7 @@ useSeoMeta({
             <p v-if="bannerText" class="lead mb-0">{{ bannerText }}</p>
           </div>
           <div v-if="page.image" class="col-lg-5">
-            <img :src="page.image" :alt="page.title" class="ratio-3x2 rounded-brand" width="640" height="420">
+            <img :src="page.image" :alt="page.title" class="ratio-3x2 rounded-brand shadow-lg" width="640" height="420">
           </div>
         </div>
       </div>
