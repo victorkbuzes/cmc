@@ -41,8 +41,11 @@ You can also open a page in the preview on the right, and the editor follows you
 
    ![Naming the new page](staff-guide/03-new-file-name.jpg)
 
-4. Open the new page and click **Page Settings** to fill in the title, the short description
-   (shown on Google and when the page is shared on WhatsApp) and, if you like, a header photo.
+4. Open the new page (go to it in the preview, e.g. `/our-partners`, and the editor follows).
+   It starts with a heading like **Our-partners file**: change it to the page's real title
+   (e.g. **Our partners**). That heading becomes the title in the banner and in Google.
+   Write the page below it. Then click **Page Settings** to check the short description
+   (shown on Google and when the page is shared on WhatsApp) and, if you like, add a header photo.
 
    ![Page settings](staff-guide/04-page-settings.jpg)
 
@@ -75,7 +78,8 @@ To add a section, go to an empty line and type **/**. A menu opens; keep typing 
 | **Latest News** | The newest news posts, filled in automatically |
 | **Programmes List** | Programme cards, filled in automatically |
 
-Click a block's name to fill in its fields. Photo fields have a picker: click the small square
+A new block shows a dashed box saying "fill in its fields" until you do; visitors never see
+an empty block. Click a block's name to fill in its fields. Photo fields have a picker: click the small square
 to choose from the Media library or upload a new photo.
 
 ![Filling in a block](staff-guide/06-block-form.jpg)
