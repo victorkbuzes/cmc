@@ -31,7 +31,7 @@ function group(files: { path: string, status: string }[]) {
   const sites = getSites()
   const bySite: Pending['bySite'] = {}
   for (const f of files) {
-    const folder = f.path.split('/')[0]
+    const folder = f.path.split('/')[0] ?? ''
     const site = sites.find(s => s.folder === folder)
     const key = site ? site.key : (['base', 'core'].includes(folder) ? 'all' : 'other')
     ;(bySite[key] ||= []).push({ file: f.path.replace(`${folder}/`, ''), status: f.status })
@@ -64,7 +64,7 @@ export async function pendingChanges(branch: string): Promise<Pending> {
   const ghCommits = cmp.files?.length ? cmp.commits.filter(c => !/^(Merge branch 'main'|Update staging-[\w-]+ with shared changes)/.test(c.commit.message)) : []
   return {
     count: ghCommits.length,
-    commits: ghCommits.slice(-30).reverse().map(c => ({ sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0], author: c.commit.author.name, date: c.commit.author.date })),
+    commits: ghCommits.slice(-30).reverse().map(c => ({ sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0] ?? '', author: c.commit.author.name, date: c.commit.author.date })),
     bySite: group((cmp.files || []).map(f => ({ path: f.filename, status: f.status }))),
   }
 }

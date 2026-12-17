@@ -66,12 +66,28 @@ The code lives on **GitLab** and runs as **Docker containers on your own server*
 | A developer changed shared code (`base/`, `core/`) on `main` | All live sites, then every staging copy |
 | A developer changed `dashboard/` on `main` | The dashboard only |
 
+Every app is **checked before it's built**. If a check fails, that app isn't deployed and the running version stays live:
+
+| Check | What it catches |
+|---|---|
+| Type check | Mistakes in the code (wrong names, missing values) |
+| Build | Anything that stops the site from building |
+| Smoke test | Starts the site and tests it like a visitor: every page in the sitemap loads, unknown pages are "not found", the live build has no editor, the Join and Contact forms reject bad input, the dashboard refuses visitors who aren't logged in |
+
+Merge requests into `main` get the same checks (without deploying), so developers see a ✅ or ❌ before merging. Run the same checks on your computer:
+
+```bash
+npm run check -- joywo            # or site-2, site-3, dashboard
+npm run check -- joywo staging    # the staging build, with the editor
+```
+
 Step-by-step setup (moving to GitLab, tokens, server, Nginx, HTTPS, pipeline variables, rollback) is in **[deploy/SERVER-SETUP.md](deploy/SERVER-SETUP.md)**.
 
 | File | Purpose |
 |---|---|
 | `Dockerfile` | Builds any app into an image: `--build-arg APP=joywo` (or site-2, site-3, dashboard) |
-| `.gitlab-ci.yml` | One build and deploy job per site, each running only when that site's files change. **Generated**: edit `scripts/generate-ci.py` |
+| `.gitlab-ci.yml` | One check, build and deploy job per site, each running only when that site's files change. **Generated**: edit `scripts/generate-ci.py` |
+| `scripts/check.mjs` | The checks: type check, build, smoke test |
 | `deploy/docker-compose.yml` | The containers on the server, their ports and settings files |
 | `deploy/nginx-websites.conf` | Domains → containers, staging password, HTTPS-ready |
 | `compose.yaml` | Runs the live setup on your computer: `docker compose up --build` |

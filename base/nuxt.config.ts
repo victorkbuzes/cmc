@@ -48,6 +48,8 @@ export default defineNuxtConfig({
             owner: process.env.STUDIO_REPOSITORY_OWNER || 'victorkbuzes',
             repo: process.env.STUDIO_REPOSITORY_REPO || 'cmc',
             branch: process.env.STUDIO_REPOSITORY_BRANCH || 'staging-joywo',
+            // Each site's editor only sees its own folder (set by the Dockerfile: the app name)
+            rootDir: process.env.STUDIO_REPOSITORY_ROOT_DIR || '',
             ...(process.env.STUDIO_GITLAB_URL ? { instanceUrl: process.env.STUDIO_GITLAB_URL } : {}),
           },
           git: { commit: { messagePrefix: '[website]' } },

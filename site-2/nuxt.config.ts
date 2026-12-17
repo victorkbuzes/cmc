@@ -9,6 +9,4 @@ export default defineNuxtConfig({
     },
   },
 
-  // Studio edits only this folder of the repository
-  studio: { repository: { rootDir: 'site-2' } },
 })
