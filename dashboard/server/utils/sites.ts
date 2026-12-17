@@ -6,11 +6,18 @@ export type Site = { key: string, name: string, folder: string, liveUrl: string,
 const LOCAL_PORTS: Record<string, number> = { 'joywo': 3000, 'site-2': 3002, 'site-3': 3003 }
 
 export function getSites(): Site[] {
-  const raw = useRuntimeConfig().dashboardSites
+  // Nuxt already turns a JSON value in NUXT_DASHBOARD_SITES into a list; accept text too.
+  const raw: unknown = useRuntimeConfig().dashboardSites
   let sites: (Omit<Site, 'editUrl' | 'branch'> & { branch?: string })[] = defaults
   if (raw) {
-    try { sites = JSON.parse(raw) }
-    catch { throw createError({ statusCode: 500, statusMessage: 'NUXT_DASHBOARD_SITES is not valid JSON' }) }
+    let list: unknown = raw
+    if (typeof raw === 'string') {
+      try { list = JSON.parse(raw) }
+      catch { list = null }
+    }
+    if (!Array.isArray(list) || !list.every(x => x && typeof x === 'object' && 'key' in x && 'folder' in x))
+      throw createError({ statusCode: 500, statusMessage: 'NUXT_DASHBOARD_SITES must be a JSON list of sites (see dashboard/.env.example)' })
+    sites = list
   }
   else if (import.meta.dev) {
     sites = defaults.map((s) => {

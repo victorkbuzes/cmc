@@ -38,6 +38,8 @@ const server = spawn(process.execPath, [`${app}/.output/server/index.mjs`], {
     NUXT_APP_SECRET: 'check-only-secret-not-used-anywhere-0123456789',
     NUXT_DASHBOARD_PASSWORD: 'check-password', NUXT_MONGODB_URI: '',
     NUXT_PUBLIC_IS_STAGING: target === 'staging' ? 'true' : 'false',
+    // Like a real server: the dashboard's site list comes from the environment
+    ...(isDashboard ? { NUXT_DASHBOARD_SITES: JSON.stringify([{ key: 'joywo', name: 'Joyful Women Organization', folder: 'joywo', liveUrl: 'https://joywo.org', stagingUrl: 'https://staging.joywo.org', color: '#e2622d' }]) } : {}),
   },
   stdio: ['ignore', 'pipe', 'pipe'],
 })
@@ -73,7 +75,9 @@ try {
     ok(login.status === 200, 'Correct username and password logs in')
     const cookie = (login.headers.getSetCookie?.() || []).map(c => c.split(';')[0]).join('; ')
     const sites = await get('/api/sites', { headers: { cookie } })
-    ok(sites.status === 200 && (await sites.json()).sites?.length > 0, 'Logged-in staff can see the websites')
+    const list = sites.status === 200 ? (await sites.json()).sites : []
+    ok(list?.[0]?.editUrl === 'https://staging.joywo.org/editor', 'Logged-in staff see the websites from NUXT_DASHBOARD_SITES', `status ${sites.status}`)
+    ok((await get('/api/status', { headers: { cookie } })).status === 200, 'Dashboard status loads (websites, inbox, waiting changes)')
   }
   else {
     const home = await get('/')
