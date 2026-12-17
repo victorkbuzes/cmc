@@ -1,17 +1,17 @@
 <script setup lang="ts">
-defineProps<{ p: { slug: string, title: string, shortTitle: string, category: string, image: string, summary: string } }>()
+defineProps<{ p: { stem: string, title: string, shortTitle: string, category: string, image: string, summary: string } }>()
 </script>
 
 <template>
   <article class="card">
-    <NuxtLink :to="`/projects/${p.slug}`" class="stretch">
+    <NuxtLink v-if="p.image" :to="`/projects/${slugOf(p)}`" class="stretch">
       <img :src="p.image" :alt="p.shortTitle" loading="lazy" width="640" height="400">
     </NuxtLink>
     <div class="card-body">
       <span class="tag">{{ p.category }}</span>
-      <h3><NuxtLink :to="`/projects/${p.slug}`" class="stretch">{{ p.shortTitle }}</NuxtLink></h3>
+      <h3><NuxtLink :to="`/projects/${slugOf(p)}`" class="stretch">{{ p.shortTitle }}</NuxtLink></h3>
       <p>{{ p.summary }}</p>
-      <NuxtLink :to="`/projects/${p.slug}`" class="more">Read more →</NuxtLink>
+      <NuxtLink :to="`/projects/${slugOf(p)}`" class="more">Read more →</NuxtLink>
     </div>
   </article>
 </template>

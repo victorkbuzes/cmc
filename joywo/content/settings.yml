@@ -17,6 +17,19 @@ address: Tourism Fund Building, Valley Road, Nairobi (opposite Integrity Centre)
 postalAddress: P.O. Box 27506-00506, Nairobi
 officeHours: Monday – Friday, 8:00 AM – 5:00 PM EAT
 mapQuery: Tourism Fund Building, Valley Road, Nairobi
+menu:
+- label: Home
+  to: /
+- label: About us
+  to: /about
+- label: Programmes
+  to: /projects
+- label: News
+  to: /news
+- label: Stories
+  to: /stories
+- label: Contact
+  to: /contact
 social:
   youtube: https://www.youtube.com/@MaMaDoingGood/videos
   facebook: ''

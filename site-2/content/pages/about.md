@@ -1,4 +1,5 @@
 ---
+eyebrow: About us
 title: About Site 2
 description: Who we are and what we do.
 ---

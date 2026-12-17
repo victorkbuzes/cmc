@@ -11,16 +11,15 @@ useSeoMeta({
   ogImage: () => absoluteUrl(n.value?.image),
   ogType: 'article',
 })
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
 </script>
 
 <template>
   <article v-if="n" class="section">
     <div class="container prose">
       <nav class="crumbs" aria-label="Breadcrumb"><NuxtLink to="/news">← All news</NuxtLink></nav>
-      <p class="date">{{ fmt(n.date) }} · {{ n.place }}</p>
+      <p class="date">{{ datePlace(n) }}</p>
       <h1>{{ n.title }}</h1>
-      <img :src="n.image" :alt="n.title" width="960" height="600">
+      <img v-if="n.image" :src="n.image" :alt="n.title" width="960" height="600">
       <ContentRenderer :value="n" />
       <p v-if="n.programme"><NuxtLink :to="`/projects/${n.programme}`">About this programme →</NuxtLink></p>
     </div>

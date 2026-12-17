@@ -53,6 +53,12 @@ export default defineNuxtConfig({
             ...(process.env.STUDIO_GITLAB_URL ? { instanceUrl: process.env.STUDIO_GITLAB_URL } : {}),
           },
           git: { commit: { messagePrefix: '[website]' } },
+          // Only our page blocks appear in the editor's "insert block" list (not the header, footer…)
+          editor: {
+            components: {
+              include: ['Hero', 'Numbers', 'TextImage', 'Cards', 'YoutubeVideo', 'Gallery', 'Faq', 'CallToAction', 'LatestNews', 'ProgrammesList'],
+            },
+          },
         },
       }
     : {}),

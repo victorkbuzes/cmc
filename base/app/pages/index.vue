@@ -7,7 +7,7 @@ const { data: programmes } = await useAsyncData('home-programmes', () =>
 const { data: news } = await useAsyncData('home-news', () =>
   queryCollection('news').order('date', 'DESC').limit(3).all())
 const { data: stories } = await useAsyncData('home-stories', async () => {
-  const all = await queryCollection('stories').where('published', '=', true).all()
+  const all = await queryCollection('stories').where('published', '=', true).where('youtubeId', '<>', '').all()
   const ids = s.value?.homepage.featuredStories || []
   return ids.map(id => all.find(x => x.youtubeId === id)).filter(Boolean)
 })
@@ -23,7 +23,6 @@ useSeoMeta({
   ogDescription: () => s.value?.description,
   ogImage: () => absoluteUrl(s.value?.homepage.heroImage),
 })
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
 </script>
 
 <template>
@@ -55,7 +54,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numer
         <h2>{{ s.homepage.programmesHeading }}</h2>
         <p v-if="s.homepage.programmesText" class="lead">{{ s.homepage.programmesText }}</p>
         <div class="grid grid-3" style="margin-top:28px">
-          <ProgrammeCard v-for="p in programmes" :key="p.slug" :p="p" />
+          <ProgrammeCard v-for="p in programmes" :key="p.stem" :p="p" />
         </div>
         <p style="margin-top:28px"><NuxtLink to="/projects" class="btn btn-ghost">All {{ site.labels.programmes.toLowerCase() }}</NuxtLink></p>
       </div>
@@ -90,9 +89,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-KE', { day: 'numer
         <h2>Latest news</h2>
         <div class="grid grid-3" style="margin-top:24px">
           <article v-for="n in news" :key="n.path" class="card">
-            <NuxtLink :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
+            <NuxtLink v-if="n.image" :to="n.path"><img :src="n.image" :alt="n.title" loading="lazy" width="640" height="400"></NuxtLink>
             <div class="card-body">
-              <span class="date">{{ fmt(n.date) }} · {{ n.place }}</span>
+              <span class="date">{{ datePlace(n) }}</span>
               <h3><NuxtLink :to="n.path" class="stretch">{{ n.title }}</NuxtLink></h3>
             </div>
           </article>

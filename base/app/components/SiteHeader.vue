@@ -4,13 +4,15 @@ const { site } = useAppConfig()
 const open = ref(false)
 const route = useRoute()
 watch(() => route.fullPath, () => (open.value = false))
-const links = site.nav || [
+// Menu comes from Settings → Menu in the editor; falls back to the site's built-in menu.
+const fallback = site.nav || [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About us' },
   { to: '/projects', label: site.labels.programmes },
   { to: '/news', label: 'News' },
   { to: '/contact', label: 'Contact' },
 ]
+const links = computed(() => (s.value?.menu?.length ? s.value.menu.filter(l => l.label && l.to) : fallback))
 </script>
 
 <template>
@@ -29,7 +31,7 @@ const links = site.nav || [
         <span class="sr">Menu</span><span class="bars" />
       </button>
       <nav id="main-nav" :class="{ open }" aria-label="Main">
-        <NuxtLink v-for="l in links" :key="l.to" :to="l.to">{{ l.label }}</NuxtLink>
+        <BlockLink v-for="l in links" :key="l.to + l.label" :to="l.to">{{ l.label }}</BlockLink>
         <NuxtLink :to="site.cta.to" class="btn btn-primary join">{{ site.cta.label }}</NuxtLink>
       </nav>
     </div>

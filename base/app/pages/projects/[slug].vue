@@ -6,14 +6,16 @@ const slug = route.params.slug as string
 const { data: s } = await useSettings()
 const { data: p } = await useAsyncData(`programme-${slug}`, async () => {
   const all = await queryCollection('programmes').where('published', '=', true).all()
-  return all.find(x => x.slug === slug) || all.find(x => x.aliases?.includes(slug)) || null
+  return all.find(x => slugOf(x) === slug)
+    // Old addresses: if a copy kept the same old addresses, the original (shortest file name) wins
+    || [...all].sort((x, y) => x.stem.length - y.stem.length).find(x => x.aliases?.includes(slug)) || null
 })
 if (!p.value) throw createError({ statusCode: 404, statusMessage: 'Programme not found', fatal: true })
 // Old or alternative address → send to the main one
-if (p.value.slug !== slug) await navigateTo(`/projects/${p.value.slug}`, { redirectCode: 301 })
+if (slugOf(p.value) !== slug) await navigateTo(`/projects/${slugOf(p.value)}`, { redirectCode: 301 })
 
 const { data: others } = await useAsyncData(`programme-others-${slug}`, () =>
-  queryCollection('programmes').where('published', '=', true).where('slug', '<>', p.value!.slug).order('order', 'ASC').limit(3).all())
+  queryCollection('programmes').where('published', '=', true).where('stem', '<>', p.value!.stem).order('order', 'ASC').limit(3).all())
 
 const video = ref<string | null>(null)
 
@@ -38,7 +40,7 @@ useSeoMeta({
           <p class="lead">{{ p.summary }}</p>
           <p v-if="p.date" class="period">{{ p.date }}</p>
         </div>
-        <img :src="p.image" :alt="p.title" width="720" height="480">
+        <img v-if="p.image" :src="p.image" :alt="p.title" width="720" height="480">
       </div>
     </section>
 
@@ -96,7 +98,7 @@ useSeoMeta({
     <section v-if="others?.length" class="section alt">
       <div class="container">
         <h2>More {{ site.labels.programmes.toLowerCase() }}</h2>
-        <div class="grid grid-3" style="margin-top:20px"><ProgrammeCard v-for="o in others" :key="o.slug" :p="o" /></div>
+        <div class="grid grid-3" style="margin-top:20px"><ProgrammeCard v-for="o in others" :key="o.stem" :p="o" /></div>
       </div>
     </section>
     <VideoModal :id="video" :title="p.title" @close="video = null" />
