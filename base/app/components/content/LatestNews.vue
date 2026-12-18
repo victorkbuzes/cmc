@@ -30,4 +30,5 @@ const { data: news } = await useAsyncData(`block-news-${props.programme || 'all'
       <p v-if="buttonText" class="mt-4 mb-0 text-center"><BlockLink :to="buttonLink" class="btn btn-outline-primary btn-lg">{{ buttonText }}</BlockLink></p>
     </div>
   </section>
+  <BlockEmpty v-else name="Latest News" message="no news posts to show yet. Add one in the News folder; it appears here by itself." />
 </template>

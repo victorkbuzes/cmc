@@ -33,4 +33,5 @@ const { data: list } = await useAsyncData(`block-programmes-${props.category || 
       <p v-if="buttonText" class="mt-4 mb-0 text-center"><BlockLink :to="buttonLink || '/projects'" class="btn btn-outline-primary btn-lg">{{ buttonText }}</BlockLink></p>
     </div>
   </section>
+  <BlockEmpty v-else name="Programmes List" message="no programmes to show yet. Add one in the Programmes folder; it appears here by itself." />
 </template>
