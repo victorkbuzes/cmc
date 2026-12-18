@@ -44,5 +44,5 @@ const title = ref('')
     </div>
     <VideoModal :id="video" :title="title" @close="video = null" />
   </section>
-  <BlockEmpty v-else name="Stories List" />
+  <BlockEmpty v-else name="Stories List" message="no stories to show yet. Add one in the Stories folder (and turn on Show on website); it appears here by itself." />
 </template>
